@@ -1,11 +1,10 @@
 ---
 import BrokerPageView from '../../components/BrokerPageView.astro';
-import { getLocalizedBrokers } from '../../i18n/brokers';
+import { getAllBrokers } from '../../i18n/brokers';
 import type { BrokerData } from '../../data/schema';
 
 export function getStaticPaths() {
-  const list = getLocalizedBrokers('en');
-  return list.map((broker) => ({
+  return getAllBrokers().map((broker) => ({
     params: { slug: broker.slug },
     props: { broker },
   }));

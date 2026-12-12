@@ -1,6 +1,6 @@
 ---
-import type { BrokerData } from '../data/schema';
-import type { Locale } from '../i18n/config';
+import type { BrokerData, Locale } from '../data/schema';
+import { getBrokerPartnerLink } from '../i18n/brokers';
 import { UI } from '../i18n/ui';
 import Icon from './Icon.astro';
 import AffiliateQr from './AffiliateQr.astro';
@@ -13,163 +13,179 @@ interface Props {
 
 const { broker, locale } = Astro.props;
 const ui = UI[locale];
-const isPartnerLinkLive = broker.partnerLink.startsWith('http');
+const extLink = getBrokerPartnerLink(broker, locale);
+const brokerTitle = broker.name as 'Exness' | 'XM' | 'HFM';
 ---
 
-<section id="account-setup" aria-labelledby="account-setup-heading" class="card-glass spotlight-card rounded-3xl p-6 space-y-5" data-reveal>
-  <div>
-    <h2 id="account-setup-heading" class="text-2xl font-bold text-text">
-      {ui.setupHeadingPrefix}{broker.name}{ui.setupHeadingSuffix}
+<section id="account-setup" aria-labelledby="account-setup-heading" class="cf-panel p-4 sm:p-5 space-y-4">
+  <div class="cf-section-head">
+    <h2 id="account-setup-heading" class="text-[17px] sm:text-[19px] font-bold text-[#1C1C1C]">
+      {ui.setupSectionTitle}
     </h2>
-    <p class="mt-1 text-sm text-muted">
-      {ui.setupSubPrefix}{broker.name}{ui.setupSubSuffix}
-    </p>
   </div>
 
-  <div role="tablist" aria-label={ui.setupHeadingPrefix} class="flex flex-wrap gap-2 border-b border-border pb-4">
+  <!-- Interactive 2-Tab Switcher (New vs Existing Account) -->
+  <div role="tablist" aria-label={ui.setupSectionTitle} class="grid grid-cols-2 gap-2 border-b border-[#EEEEEE] pb-3">
     <button
       type="button"
       role="tab"
-      id="tab-new-account"
+      id="tab-setup-new"
       aria-selected="true"
-      aria-controls="panel-new-account"
+      aria-controls="panel-setup-new"
       data-setup-tab="new"
-      class="btn-cta-lime px-4 py-2.5 rounded-xl text-sm cursor-pointer"
+      class="py-2.5 px-3 rounded-[4px] border text-[13px] font-bold bg-[#004370] text-white border-[#004370] cursor-pointer transition-colors"
     >
-      {ui.tabNewPrefix}{broker.name}{ui.tabNewSuffix}
+      {ui.setupTabNew}
     </button>
     <button
       type="button"
       role="tab"
-      id="tab-existing-account"
+      id="tab-setup-existing"
       aria-selected="false"
-      aria-controls="panel-existing-account"
+      aria-controls="panel-setup-existing"
       data-setup-tab="existing"
-      class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-elevated text-muted hover:text-text border border-border cursor-pointer transition-colors"
+      class="py-2.5 px-3 rounded-[4px] border text-[13px] font-bold bg-[#F8FAFC] text-[#333333] border-[#D6D8DB] hover:border-[#004370] cursor-pointer transition-colors"
     >
-      {ui.tabExisting}
+      {ui.setupTabExisting}
     </button>
   </div>
 
-  <div id="panel-new-account" role="tabpanel" aria-labelledby="tab-new-account" data-setup-panel="new" class="space-y-4">
-    <h3 class="text-lg font-semibold text-text">
-      {ui.opt1HeadingPrefix}{broker.name}{ui.opt1HeadingSuffix}
-    </h3>
-    <ol class="list-decimal list-inside space-y-2.5 text-sm text-muted">
-      {broker.newAccountSteps.map((step) => (
-        <li class="leading-relaxed">{step}</li>
+  <!-- Tab A: New Account -->
+  <div id="panel-setup-new" role="tabpanel" aria-labelledby="tab-setup-new" data-setup-panel="new" class="space-y-4">
+    <ol class="space-y-2.5 text-[14px] text-[#333333]">
+      {broker.newAccountSteps[locale].map((step, idx) => (
+        <li class="flex items-start gap-2.5 leading-relaxed">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-[3px] bg-[#004370] text-white text-[12px] font-bold tabular-mono shrink-0 mt-0.5">
+            {idx + 1}
+          </span>
+          <span class="min-w-0 break-words">{step}</span>
+        </li>
       ))}
     </ol>
-    <div class="pt-2 flex flex-wrap items-center justify-between gap-4">
-      <div class="flex flex-wrap items-center gap-3">
-        {isPartnerLinkLive ? (
+
+    <div class="rounded-[4px] border border-[#E5E7EB] bg-[#F8FAFC] p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="space-y-2.5 flex-1">
+        <div class="flex flex-wrap items-center gap-2.5">
           <a
-            href={broker.partnerLink}
-            rel="nofollow sponsored noopener noreferrer"
+            href={extLink}
             target="_blank"
-            class="btn-cta-lime inline-flex items-center justify-center rounded-xl px-5 py-2.5 text-sm"
+            rel="nofollow sponsored noopener noreferrer"
+            class="btn-cf-cta px-4 py-2 text-[13px]"
           >
-            {ui.partnerCtaPrefix}{broker.name}{ui.partnerCtaSuffix}
+            <span>{ui.sidebarOpenCta}</span>
           </a>
-        ) : (
-          <span class="inline-flex items-center rounded-xl bg-elevated border border-lime/35 px-4 py-2 text-xs sm:text-sm font-medium text-lime tabular-mono">
-            {ui.partnerLinkLabel} <span dir="ltr" class="ms-1.5 ltr-isolate">{broker.partnerLink}</span>
-          </span>
-        )}
-        <span class="text-xs text-muted">
-          {ui.ibCodeLabel} <strong dir="ltr" class="text-lime tabular-mono ltr-isolate">{broker.ibCode}</strong>
-        </span>
+
+          <div class="inline-flex items-center gap-1.5 rounded-[4px] border border-[#D6D8DB] bg-white px-2.5 py-1.5">
+            <span class="text-[12px] text-[#5F5F5F]">IB:</span>
+            <code class="tabular-mono text-[13px] font-bold text-[#004370]">{broker.ibCode}</code>
+            <button
+              type="button"
+              data-copy-code={broker.ibCode}
+              data-copied-text={ui.copiedLabel}
+              class="inline-flex items-center gap-1 rounded-[2px] bg-[#004370] text-white px-2 py-0.5 text-[11px] font-semibold cursor-pointer"
+            >
+              <Icon name="copy" class="w-3 h-3" />
+              <span>{ui.copyLabel}</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="text-[12px] text-[#5F5F5F] leading-snug">
+          {ui.incognitoTip}
+        </p>
       </div>
-      <AffiliateQr url={broker.partnerLink} brokerName={broker.name} size={88} />
+
+      <AffiliateQr url={extLink} brokerName={broker.name} size={78} />
     </div>
   </div>
 
-  <div id="panel-existing-account" role="tabpanel" aria-labelledby="tab-existing-account" data-setup-panel="existing" hidden class="space-y-4">
-    <h3 class="text-lg font-semibold text-text">
-      {ui.opt2HeadingPrefix}{broker.name}{ui.opt2HeadingMid} ({broker.existingAccountFlow.channel})
-    </h3>
-    <p class="text-sm text-muted">
-      <strong class="text-text">{ui.statusLabel}</strong> {broker.existingAccountFlow.supported}
-    </p>
-    <ol class="list-decimal list-inside space-y-2.5 text-sm text-muted">
-      {broker.existingAccountFlow.steps.map((step) => (
-        <li class="leading-relaxed">{step}</li>
+  <!-- Tab B: Existing Account / IB Transfer -->
+  <div id="panel-setup-existing" role="tabpanel" aria-labelledby="tab-setup-existing" data-setup-panel="existing" hidden class="space-y-4">
+    <div class="rounded-[4px] border-l-4 border-[#004370] bg-[#F8FAFC] px-3.5 py-2.5 text-[13px] text-[#1C1C1C]">
+      <strong>{broker.existingAccountFlow.channel[locale]}:</strong>{' '}
+      {broker.existingAccountFlow.supported[locale]}
+    </div>
+
+    <ol class="space-y-2.5 text-[14px] text-[#333333]">
+      {broker.existingAccountFlow.steps[locale].map((step, idx) => (
+        <li class="flex items-start gap-2.5 leading-relaxed">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-[3px] bg-[#004370] text-white text-[12px] font-bold tabular-mono shrink-0 mt-0.5">
+            {idx + 1}
+          </span>
+          <span class="min-w-0 break-words">{step}</span>
+        </li>
       ))}
     </ol>
 
-    <div class="rounded-2xl border border-border bg-well p-4 space-y-3">
-      <p class="text-xs font-medium text-lime">
-        {ui.emailLangNote}
-      </p>
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
-        <div class="text-xs text-muted space-y-1">
-          <p><strong class="text-text">{ui.sendToLabel}</strong> <span dir="ltr" class="tabular-mono text-lime ltr-isolate">{broker.existingAccountFlow.supportEmail}</span></p>
-          <p><strong class="text-text">{ui.subjectLabel}</strong> <span dir="ltr" class="ltr-isolate">{broker.existingAccountFlow.emailSubject}</span></p>
+    <!-- 1-Click English IB Transfer Email Template -->
+    <div class="rounded-[4px] border border-[#D6D8DB] bg-[#F8FAFC] p-3.5 space-y-2.5">
+      <p class="text-[12px] font-semibold text-[#004370]">{ui.emailLangNote}</p>
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-2.5 text-[12px]">
+        <div class="space-y-0.5 text-[#5F5F5F]">
+          <p>
+            <strong class="text-[#1C1C1C]">{ui.sendToLabel}</strong>{' '}
+            <code class="tabular-mono font-bold text-[#0B75B1]">{broker.existingAccountFlow.supportEmail}</code>
+          </p>
+          <p>
+            <strong class="text-[#1C1C1C]">{ui.subjectLabel}</strong>{' '}
+            <span>{broker.existingAccountFlow.emailSubject}</span>
+          </p>
         </div>
+
         <button
           type="button"
-          id="copy-ib-template-btn"
-          data-copy-text={broker.existingAccountFlow.emailTemplate}
-          data-copied-label={ui.copiedLabel}
-          data-fallback-label={ui.copyFallback}
-          class="btn-cta-lime inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs cursor-pointer"
+          data-copy-code={broker.existingAccountFlow.emailTemplate}
+          data-copied-text={ui.copiedLabel}
+          class="btn-cf-navy px-3 py-1.5 text-[12px]"
         >
           <Icon name="copy" class="w-3.5 h-3.5" />
-          <span id="copy-ib-label">{ui.copyBtnLabel}</span>
+          <span>{ui.copyEmailBtn}</span>
         </button>
       </div>
-      <!-- Email template always kept in English & LTR for fastest IB Desk processing -->
-      <pre dir="ltr" class="whitespace-pre-wrap text-left rounded-xl bg-surface border border-border p-3.5 text-xs text-text tabular-mono leading-relaxed">{broker.existingAccountFlow.emailTemplate}</pre>
+
+      <pre class="whitespace-pre-wrap break-words overflow-x-auto max-w-full rounded-[3px] border border-[#E5E7EB] bg-white p-3 text-[12px] tabular-mono text-[#1C1C1C] leading-relaxed">{broker.existingAccountFlow.emailTemplate}</pre>
     </div>
 
-    <p class="text-xs text-muted bg-elevated border border-border rounded-xl p-3.5 leading-relaxed">
-      {broker.existingAccountFlow.fallbackNote}
+    <p class="text-[12px] text-[#5F5F5F] leading-relaxed rounded-[4px] border border-[#E5E7EB] bg-white p-3">
+      {broker.existingAccountFlow.fallbackNote[locale]}
     </p>
   </div>
 
-  <!-- Live Conversion Step: Submit Trading Account ID directly to RebateLab -->
-  <div class="pt-2 border-t border-border">
-    <AccountRegisterForm locale={locale} defaultBroker={broker.name} compact={true} />
+  <!-- Step 4: Built-in Zero-Lead-Loss Account Verification Form -->
+  <div class="pt-2 border-t border-[#EEEEEE]">
+    <AccountRegisterForm locale={locale} defaultBroker={brokerTitle} compact={true} />
   </div>
 </section>
 
 <script>
-  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-setup-tab]');
-  const panels = document.querySelectorAll<HTMLElement>('[data-setup-panel]');
+  const setupTabs = document.querySelectorAll<HTMLButtonElement>('[data-setup-tab]');
+  const setupPanels = document.querySelectorAll<HTMLElement>('[data-setup-panel]');
 
-  tabs.forEach((tab) => {
+  const activateSetupTab = (target: string) => {
+    setupTabs.forEach((t) => {
+      const on = t.dataset.setupTab === target;
+      t.setAttribute('aria-selected', String(on));
+      t.classList.toggle('bg-[#004370]', on);
+      t.classList.toggle('text-white', on);
+      t.classList.toggle('border-[#004370]', on);
+      t.classList.toggle('bg-[#F8FAFC]', !on);
+      t.classList.toggle('text-[#333333]', !on);
+      t.classList.toggle('border-[#D6D8DB]', !on);
+    });
+    setupPanels.forEach((p) => {
+      p.hidden = p.dataset.setupPanel !== target;
+    });
+  };
+
+  setupTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
-      const target = tab.dataset.setupTab;
-      tabs.forEach((t) => {
-        const active = t.dataset.setupTab === target;
-        t.setAttribute('aria-selected', String(active));
-        t.classList.toggle('btn-cta-lime', active);
-        t.classList.toggle('bg-elevated', !active);
-        t.classList.toggle('text-muted', !active);
-        t.classList.toggle('border', !active);
-        t.classList.toggle('border-border', !active);
-      });
-      panels.forEach((p) => {
-        p.hidden = p.dataset.setupPanel !== target;
-      });
+      if (tab.dataset.setupTab) activateSetupTab(tab.dataset.setupTab);
     });
   });
 
-  const copyBtn = document.getElementById('copy-ib-template-btn') as HTMLButtonElement | null;
-  const copyLbl = document.getElementById('copy-ib-label');
-  if (copyBtn && copyLbl) {
-    copyBtn.addEventListener('click', async () => {
-      const text = copyBtn.dataset.copyText || '';
-      try {
-        await navigator.clipboard.writeText(text);
-        const orig = copyLbl.textContent;
-        copyLbl.textContent = copyBtn.dataset.copiedLabel || 'Copied!';
-        setTimeout(() => {
-          copyLbl.textContent = orig;
-        }, 2000);
-      } catch {
-        copyLbl.textContent = copyBtn.dataset.fallbackLabel || 'Select & Copy';
-      }
+  document.querySelectorAll<HTMLElement>('[data-jump-existing]').forEach((link) => {
+    link.addEventListener('click', () => {
+      activateSetupTab('existing');
     });
-  }
+  });
 </script>

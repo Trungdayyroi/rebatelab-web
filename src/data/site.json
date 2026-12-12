@@ -1,18 +1,47 @@
 {
   "brandName": "RebateLab",
+  "domain": "rebatelab.org",
   "siteUrl": "https://rebatelab.org",
   "defaultOgImage": "/og-default.png",
   "contactEmail": "support@rebatelab.org",
-  "author": {
-    "name": "RebateLab Research Desk",
-    "role": "Forex Brokerage & IB Structure Analyst",
-    "bio": "Specializes in retail CFD broker account structures, introducing broker (IB) rebate mechanics, regulatory entity mapping, and execution-cost audits."
+  "responseHours": {
+    "vi": "Thứ 2 – Thứ 7 · 09:00–21:00 (UTC+7)",
+    "en": "Mon – Sat · 02:00–14:00 UTC (Reply within 12h)"
   },
-  "reviewer": {
-    "name": "RebateLab Data Operations",
-    "role": "Broker Data & Compliance Verification",
-    "bio": "Audits broker account specifications, regional eligibility restrictions, and payout conditions against published broker partner documentation."
+  "editorialDesk": {
+    "name": {
+      "vi": "Ban Biên Tập Dữ Liệu RebateLab",
+      "en": "RebateLab Research & Cost Desk"
+    },
+    "role": {
+      "vi": "Phân tích Chi phí Giao dịch & Cấu trúc Đối tác IB",
+      "en": "Execution Cost & IB Structure Analysis"
+    },
+    "bio": {
+      "vi": "Tổng hợp và đối chiếu thông số tài khoản, spread gốc, chi phí ròng sau hoàn và điều kiện pháp nhân quốc tế trên Exness, XM và HFM.",
+      "en": "Compiles and audits broker account structures, raw spreads, net effective trading costs, and international entity eligibility across Exness, XM, and HFM."
+    }
   },
-  "advertisingDisclosure": "RebateLab earns introducing broker (IB) commissions from partner brokers when traders link eligible accounts through our partner links or IB codes, at no extra spread or commission cost to the trader. A portion of that commission is returned to the trader as cashback rebates.",
-  "riskWarning": "Risk Warning: CFDs and leveraged forex products are complex instruments and come with a high risk of losing money rapidly due to leverage. Rebates reduce net transaction costs on eligible closed trades but do not guarantee profits or eliminate market risk. Ensure you understand how CFDs work and whether you can afford the high risk of losing your money."
+  "verificationDesk": {
+    "name": {
+      "vi": "Bộ Phận Kiểm Chứng Đối Soát RebateLab",
+      "en": "RebateLab Data Verification Desk"
+    },
+    "role": {
+      "vi": "Kiểm tra Link No-Markup & Chính sách Ngoại lệ",
+      "en": "No-Markup Link & Exclusions Audit"
+    },
+    "bio": {
+      "vi": "Định kỳ rà soát đường dẫn chính chủ 0% Markup, chu kỳ chi trả tự động và các điều khoản loại trừ của từng sàn.",
+      "en": "Periodically verifies official zero-markup partner links, automated broker payout schedules, and trade eligibility exclusions."
+    }
+  },
+  "advertisingDisclosure": {
+    "vi": "Công bố đối tác độc lập: RebateLab là cổng thông tin so sánh và đối tác giới thiệu (IB) độc lập. Khi bạn mở tài khoản hoặc gắn mã đối tác trên Exness, XM hoặc HFM, sàn chia sẻ hoa hồng đối tác từ spread/commission tiêu chuẩn và hoàn trực tiếp một phần về tài khoản/ví của bạn với cam kết 0% Markup spread. RebateLab không phải sàn giao dịch, không giữ tiền nạp và không tư vấn đầu tư.",
+    "en": "Independent Partner Disclosure: RebateLab is an independent execution-cost comparison and introducing broker (IB) portal. When you link an eligible Exness, XM, or HFM account through our partner links or codes, the broker shares partner revenue from its standard spread or commission and returns cashback directly to you with 0% spread markup. RebateLab is not a broker, never holds client funds, and does not provide investment advice."
+  },
+  "riskWarning": {
+    "vi": "Cảnh báo rủi ro: Giao dịch Forex và CFD có sử dụng đòn bẩy tiềm ẩn mức độ rủi ro cao và có thể dẫn đến mất toàn bộ vốn đầu tư nhanh chóng. Hoàn phí giao dịch (backcom/rebate) chỉ giúp giảm chi phí giao dịch ròng trên các lệnh đóng hợp lệ, không đảm bảo lợi nhuận và không loại bỏ rủi ro thị trường. Chương trình hoàn phí không áp dụng cho khách hàng bán lẻ thuộc các khu vực bị hạn chế quy định (bao gồm EEA/EU, Vương quốc Anh UK và Hoa Kỳ).",
+    "en": "Risk Warning: CFDs and leveraged forex products are complex instruments and carry a high risk of losing money rapidly due to leverage. Trading rebates reduce net transaction costs on eligible closed trades but do not guarantee profits or eliminate market risk. IB rebate programs are not available to retail clients in restricted jurisdictions, including the EEA/EU, the United Kingdom (FCA), Australia (where restricted), and the United States."
+  }
 }

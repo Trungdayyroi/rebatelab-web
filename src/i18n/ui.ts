@@ -1,1075 +1,412 @@
-import type { Locale } from './config';
-import { UI_EXTRA } from './ui_extra';
+import type { Locale } from '../data/schema';
 
-export interface UiDictionary {
+export interface UiCopy {
+  siteTitleSuffix: string;
   homeTitle: string;
   homeDesc: string;
-  navHome: string;
-  navExplore: string;
-  navBrokers: string;
-  themeToggleLabel: string;
-  langSwitcherLabel: string;
-  menuToggleLabel: string;
-  heroBadge: string;
-  heroTitlePre: string;
-  heroTitleHighlight: string;
-  heroTitlePost: string;
-  heroSubtitle: string;
-  heroCtaPrimary: string;
-  heroCtaSecondary: string;
-  statBrokers: string;
-  statMarkup: string;
-  statTransfer: string;
-  hubTitle: string;
-  hubBadge: string;
-  hubVolumeLabel: string;
-  hubLotsUnit: string;
-  hubMonthly: string;
-  hubYearly: string;
-  hubNote: string;
-  hubCtaPrefix: string;
-  hubCtaSuffix: string;
-  marqueeItems: string[];
-  showcaseTitle: string;
-  showcaseSub: string;
-  showcaseLiveTiers: string;
-  showcaseRateReady: string;
-  showcaseRebateSchedule: string;
-  showcaseNewTitle: string;
-  showcaseNewDesc: string;
-  showcaseExistingTitle: string;
-  showcaseFooterNote: string;
-  showcaseViewBtnPrefix: string;
-  showcaseViewBtnSuffix: string;
-  showcaseEst: string;
-  showcaseFormerly: string;
-  showcaseTiers: string;
-  costTitle: string;
-  costSub: string;
-  costBadge: string;
-  costMonthlyLabel: string;
-  costReturnLabel: string;
-  costWithout: string;
-  costWith: string;
-  costAnnualSavings: string;
-  costPerYear: string;
-  costPerMonth: string;
-  costSavedPrefix: string;
-  stepsTitle: string;
-  stepsSub: string;
-  stepWord: string;
-  steps: { title: string; desc: string }[];
-  bentoTitle: string;
-  bentoSub: string;
-  bento1Title: string;
-  bento1Badge: string;
-  bento1Desc: string;
-  bento1Direct: string;
-  bento1Via: string;
-  bento2Title: string;
-  bento2Desc: string;
-  bento2Subject: string;
-  bento2Code: string;
-  bento2Copy: string;
-  bento3Title: string;
-  bento3Desc: string;
-  bento3Credited: string;
-  bento4Title: string;
-  bento4Desc: string;
-  disclosureTitle: string;
-  advertisingDisclosure: string;
-  riskWarning: string;
-  // Broker Detail Page labels
-  summaryLabelSuffix: string;
+  homeH1: string;
+  homeSub: string;
+  homeBadge: string;
+  // Comparison table
+  compareSectionTitle: string;
+  compareSectionLink: string;
+  colBroker: string;
+  colXauRebate: string;
+  colMaxRebate: string;
+  colSpreadCommitment: string;
+  colPayout: string;
+  colCode: string;
+  colAction: string;
+  upToPrefix: string;
+  perLotUnit: string;
+  viewDetailsBtn: string;
+  openAccountBtn: string;
+  copyLabel: string;
+  copiedLabel: string;
+  // No Markup Block
+  noMarkupTitle: string;
+  noMarkupSubtitle: string;
+  noMarkupColFeature: string;
+  noMarkupColClean: string;
+  noMarkupColTrap: string;
+  noMarkupRows: { feature: string; clean: string; trap: string }[];
+  noMarkupTakeaway: string;
+  // Home 3 Steps 2-Tab
+  stepsSectionTitle: string;
+  tabNewTrader: string;
+  tabExistingTrader: string;
+  newSteps: { title: string; desc: string }[];
+  existingSteps: { title: string; desc: string }[];
+  ibTransferCta: string;
+  // Home Guides Preview
+  guidesSectionTitle: string;
+  guidesAllLink: string;
+  readArticleBtn: string;
+  // Sidebar Widgets
+  sidebarCalcTitle: string;
+  sidebarCalcSub: string;
+  sidebarVolumeLabel: string;
+  sidebarLotsUnit: string;
+  sidebarMonthlyLabel: string;
+  sidebarYearlyLabel: string;
+  sidebarNetCostLabel: string;
+  sidebarPartnerCodeLabel: string;
+  sidebarCheckBoxTitle: string;
+  sidebarCheckBoxDesc: string;
+  sidebarCheckBtn: string;
+  sidebarContactBtn: string;
+  sidebarPayoutTitle: string;
+  // Broker Page Specifics
   updatedLabel: string;
-  activateCtaPrefix: string;
-  activateCtaSuffix: string;
-  openCalcCta: string;
-  checkEligibilityLink: string;
-  profileHeadingSuffix: string;
-  foundedLabel: string;
   officialSiteLabel: string;
-  alternateNamesLabel: string;
-  hqLabel: string;
-  rebateTableHeadingSuffix: string;
-  assetClassCol: string;
-  calcHeadingSuffix: string;
-  calcSubPrefix: string;
-  calcSubSuffix: string;
-  calcAccountType: string;
-  calcRateStatus: string;
-  calcMonthlyEst: string;
-  calcAnnualEst: string;
-  calcCostBarTitle: string;
-  calcStdCost: string;
-  calcNetCost: string;
-  setupHeadingPrefix: string;
-  setupHeadingSuffix: string;
-  setupSubPrefix: string;
-  setupSubSuffix: string;
-  tabNewPrefix: string;
-  tabNewSuffix: string;
-  tabExisting: string;
-  opt1HeadingPrefix: string;
-  opt1HeadingSuffix: string;
-  opt2HeadingPrefix: string;
-  opt2HeadingMid: string;
-  partnerLinkLabel: string;
-  partnerCtaPrefix: string;
-  partnerCtaSuffix: string;
-  ibCodeLabel: string;
-  statusLabel: string;
+  foundedLabel: string;
+  regulatorsLabel: string;
+  minDepositLabel: string;
+  leverageLabel: string;
+  platformsLabel: string;
+  existingQuickJump: string;
+  ratesSectionTitle: string;
+  ratesSectionNote: string;
+  colAccountTier: string;
+  colSpread: string;
+  colCommission: string;
+  colRebate: string;
+  colNotes: string;
+  setupSectionTitle: string;
+  setupTabNew: string;
+  setupTabExisting: string;
+  incognitoTip: string;
+  emailLangNote: string;
   sendToLabel: string;
   subjectLabel: string;
-  emailLangNote: string;
-  copyBtnLabel: string;
-  copiedLabel: string;
-  copyFallback: string;
-  conditionsHeadingSuffix: string;
+  copyEmailBtn: string;
+  calcSectionTitlePrefix: string;
+  calcAccountLabel: string;
+  calcRateLabel: string;
+  calcStdCostLabel: string;
+  calcNetCostLabel: string;
+  calcSavedPrefix: string;
+  calcNotEligible: string;
+  conditionsSectionTitle: string;
   payoutScheduleLabel: string;
-  minWithdrawalLabel: string;
-  withdrawalFeeLabel: string;
-  payoutMethodsLabel: string;
-  eligibleEntitiesHeading: string;
-  allRegulatorsPrefix: string;
-  allRegulatorsSuffix: string;
-  restrictedRegionsHeading: string;
-  exclusionsHeading: string;
-  faqHeadingPrefix: string;
-  faqHeadingSuffix: string;
-  eeatHeading: string;
-  writtenBy: string;
-  factCheckedBy: string;
-  authorName: string;
-  authorRole: string;
-  authorBio: string;
-  reviewerName: string;
-  reviewerRole: string;
-  reviewerBio: string;
-  adDisclosureLabel: string;
-  otherBrokersHeading: string;
-  serviceTypeLabel: string;
-  areaServedLabel: string;
+  payoutWalletLabel: string;
+  minWithdrawLabel: string;
+  feeLabel: string;
+  eligibleColTitle: string;
+  excludedColTitle: string;
+  entitiesLabel: string;
+  restrictedLabel: string;
+  faqSectionTitle: string;
+  tocTitle: string;
+  tocRates: string;
+  tocSetup: string;
+  tocCalc: string;
+  tocConditions: string;
+  tocFaq: string;
+  otherBrokersTitle: string;
+  sidebarOfficialLabel: string;
+  sidebarXauHeading: string;
+  sidebarMaxHeading: string;
+  sidebarAutoPayoutHeading: string;
+  sidebarWalletHeading: string;
+  sidebarOpenCta: string;
+  sidebarExistingCta: string;
+  sidebarDisclosureShort: string;
+  mobileRegisterCta: string;
+  // EEAT & Footer
+  eeatTitle: string;
+  compiledBy: string;
+  verifiedBy: string;
+  disclosureLabel: string;
+  footerUpdated: string;
+  footerIndependentNote: string;
 }
 
-export const UI: Record<Locale, UiDictionary> = {
-  en: {
-    homeTitle: 'RebateLab | Forex Rebates for Exness, XM, Tickmill & HFM',
-    homeDesc: 'Compare transparent forex rebate programs for Exness, XM, Tickmill, and HFM (HotForex). Includes cashback calculators, entity rules, and IB transfer guides.',
-    navHome: 'Home',
-    navExplore: 'Explore Brokers',
-    navBrokers: 'Forex Brokers',
-    themeToggleLabel: 'Toggle light and dark theme',
-    langSwitcherLabel: 'Select language',
-    menuToggleLabel: 'Toggle navigation menu',
-    heroBadge: '5 Top Brokers · Exness, XM, Tickmill, HFM & Vantage',
-    heroTitlePre: 'The Leading ',
-    heroTitleHighlight: 'Forex Rebates',
-    heroTitlePost: ' Platform For Traders',
-    heroSubtitle: 'Earn verified net client rebates on every eligible trade across Exness, XM, Tickmill, HFM, and Vantage — identical spreads, clear entity rules, and 1-click IB transfers.',
-    heroCtaPrimary: 'Explore Supported Brokers',
-    heroCtaSecondary: 'Compare Trading Costs',
-    statBrokers: 'Top Brokers',
-    statMarkup: 'Spread Markup',
-    statTransfer: 'IB Transfer',
-    hubTitle: 'How Much Could You Get Back?',
-    hubBadge: 'Sample Estimator',
-    hubVolumeLabel: 'Monthly Trading Volume',
-    hubLotsUnit: 'lots / mo',
-    hubMonthly: 'Rebate / Month',
-    hubYearly: 'Per Year',
-    hubNote: 'Sample Estimator based on $3.00/lot illustrative volume. Exact tier rates vary by broker and account type.',
-    hubCtaPrefix: 'See ',
-    hubCtaSuffix: ' Rebate Tiers',
-    marqueeItems: ['Exness Rebates', 'XM Cashback', 'Tickmill IB Program', 'HFM (HotForex) Rebates', 'Zero Spread Markup', '1-Click IB Transfer Guides', 'MT4 & MT5 Compatible', 'Regulated Entity Clarity'],
-    showcaseTitle: 'Choose Your Broker',
-    showcaseSub: 'Select any of our four supported forex brokers to inspect account tiers, new-account onboarding, and existing-account IB transfer steps.',
-    showcaseLiveTiers: 'Live Tiers',
-    showcaseRateReady: 'Rate Sheet Ready',
-    showcaseRebateSchedule: 'Rebate Schedule',
-    showcaseNewTitle: 'New Account',
-    showcaseNewDesc: 'Open a live account via our partner link with identical spreads and instant eligibility tracking.',
-    showcaseExistingTitle: 'Existing Account Transfer',
-    showcaseFooterNote: 'Full account table, calculator & 1-click IB email template inside.',
-    showcaseViewBtnPrefix: 'View ',
-    showcaseViewBtnSuffix: ' Rebates',
-    showcaseEst: 'Established',
-    showcaseFormerly: 'Formerly',
-    showcaseTiers: 'Account Tiers',
-    costTitle: 'With vs. Without Rebates',
-    costSub: 'Move the sliders to see how ongoing cashback reduces your effective trading cost while keeping identical broker spreads and execution.',
-    costBadge: 'Interactive Estimator',
-    costMonthlyLabel: 'Monthly Spread & Commission Cost',
-    costReturnLabel: 'Estimated Cashback Return',
-    costWithout: 'Without RebateLab (Standard Cost)',
-    costWith: 'With RebateLab (Net Cost)',
-    costAnnualSavings: 'Estimated Annual Savings',
-    costPerYear: '/ year',
-    costPerMonth: '/ mo',
-    costSavedPrefix: 'Saved',
-    stepsTitle: '3 Steps To Start Earning Rebates',
-    stepsSub: 'Set up once in minutes — cashback accrues automatically on every eligible trade.',
-    stepWord: 'STEP',
-    steps: [
-      { title: 'Pick Your Broker', desc: 'Select Exness, XM, Tickmill, or HFM and review eligible account types and regulatory entities.' },
-      { title: 'Connect Account or Transfer IB', desc: 'Open a new account via our partner link or copy our 1-click email template to attach an existing profile.' },
-      { title: 'Trade & Earn Cashback', desc: 'Keep identical broker spreads and execution while receiving ongoing rebates on every eligible closed lot.' },
-    ],
-    bentoTitle: 'Why Traders Choose RebateLab',
-    bentoSub: 'Built for active forex traders who want lower net trading costs without sacrificing execution quality.',
-    bento1Title: 'Zero Spread Markup',
-    bento1Badge: 'Identical Execution',
-    bento1Desc: 'Your spreads, raw commissions, and server execution stay 100% identical to opening a direct broker account.',
-    bento1Direct: 'Direct Spread (Raw)',
-    bento1Via: 'Via RebateLab (Raw)',
-    bento2Title: '1-Click IB Transfer',
-    bento2Desc: 'Already have an account? Copy our pre-written partner transfer email in one click.',
-    bento2Subject: 'Subject: Partner Change Request',
-    bento2Code: 'Partner Code:',
-    bento2Copy: 'Copy',
-    bento3Title: 'Automated Rebate Tracking',
-    bento3Desc: 'Every eligible closed lot is tracked automatically across your linked MT4 and MT5 accounts.',
-    bento3Credited: '+ Rebate Credited',
-    bento4Title: 'Regulated Entity Clarity',
-    bento4Desc: 'Know exactly which broker regulatory entities and regions qualify for cashback before you deposit or link an account.',
-    disclosureTitle: 'Transparency & Affiliate Disclosure',
-    advertisingDisclosure: 'RebateLab earns introducing broker (IB) commissions from partner brokers when traders link eligible accounts through our partner links or IB codes, and returns a major share of IB commissions as cashback with zero spread markup. All published rates reflect net client rebates (USD/lot or % of spread).',
-    riskWarning: 'Risk Warning: CFDs and leveraged forex products are complex instruments and come with a high risk of losing money rapidly due to leverage. Rebates reduce net transaction costs on eligible closed trades but do not guarantee profits or eliminate market risk. Ensure you understand how CFDs work and whether you can afford the high risk of losing your money.',
-    summaryLabelSuffix: 'Cashback Summary',
-    updatedLabel: 'Updated',
-    activateCtaPrefix: 'Activate ',
-    activateCtaSuffix: ' Rebates',
-    openCalcCta: 'Open Rebate Calculator',
-    checkEligibilityLink: 'Check Entity Eligibility & Exclusions',
-    profileHeadingSuffix: 'Broker Profile & Entity Overview',
-    foundedLabel: 'Founded',
-    officialSiteLabel: 'Official Website',
-    alternateNamesLabel: 'Former / Alternate Names',
-    hqLabel: 'Headquarters',
-    rebateTableHeadingSuffix: 'Rebate Rates by Account Type',
-    assetClassCol: 'Asset Class',
-    calcHeadingSuffix: 'Rebate Calculator',
-    calcSubPrefix: 'Slide monthly trading volume to preview estimated savings across ',
-    calcSubSuffix: ' account types.',
-    calcAccountType: 'Account Type',
-    calcRateStatus: 'Published Rate Status',
-    calcMonthlyEst: 'Estimated Monthly Cashback ($3/lot sample)',
-    calcAnnualEst: 'Estimated Annual Cashback',
-    calcCostBarTitle: 'Effective Cost Comparison ($7/lot Baseline vs. Net Cost After Sample Rebate)',
-    calcStdCost: 'Standard Broker Cost (No Rebate)',
-    calcNetCost: 'Net Cost With RebateLab',
-    setupHeadingPrefix: 'How to Activate ',
-    setupHeadingSuffix: ' Rebates (New vs. Existing Account)',
-    setupSubPrefix: 'Select the workflow matching your current ',
-    setupSubSuffix: ' profile status.',
-    tabNewPrefix: 'Open New ',
-    tabNewSuffix: ' Account',
-    tabExisting: 'Existing Account (IB Transfer)',
-    opt1HeadingPrefix: 'Option 1: Register a New ',
-    opt1HeadingSuffix: ' Account',
-    opt2HeadingPrefix: 'Option 2: Link an Existing ',
-    opt2HeadingMid: ' Account',
-    partnerLinkLabel: 'Partner Link:',
-    partnerCtaPrefix: 'Open ',
-    partnerCtaSuffix: ' Account via Partner Link',
-    ibCodeLabel: 'Partner / IB Code:',
-    statusLabel: 'Status:',
-    sendToLabel: 'Send to:',
-    subjectLabel: 'Subject:',
-    emailLangNote: 'Tip: Keep the email template in English for the fastest processing by the broker IB Desk.',
-    copyBtnLabel: '1-Click Copy Email Template',
-    copiedLabel: 'Copied to Clipboard!',
-    copyFallback: 'Select & Copy Manually',
-    conditionsHeadingSuffix: 'Payout Terms, Eligible Entities & Exclusions',
-    payoutScheduleLabel: 'Payout Schedule',
-    minWithdrawalLabel: 'Minimum Withdrawal',
-    withdrawalFeeLabel: 'Withdrawal Fee',
-    payoutMethodsLabel: 'Payout Methods',
-    eligibleEntitiesHeading: 'Eligible Regulatory Entities',
-    allRegulatorsPrefix: 'All ',
-    allRegulatorsSuffix: ' group regulators:',
-    restrictedRegionsHeading: 'Restricted Regions',
-    exclusionsHeading: 'Important Rebate Exclusions',
-    faqHeadingPrefix: 'Frequently Asked Questions About ',
-    faqHeadingSuffix: ' Rebates',
-    eeatHeading: 'Editorial Verification & Transparency',
-    writtenBy: 'Written By',
-    factCheckedBy: 'Fact-Checked By',
-    authorName: 'RebateLab Research Desk',
-    authorRole: 'Forex Brokerage & IB Structure Analyst',
-    authorBio: 'Specializes in retail CFD broker account structures, introducing broker (IB) rebate mechanics, regulatory entity mapping, and execution-cost audits.',
-    reviewerName: 'RebateLab Data Operations',
-    reviewerRole: 'Broker Data & Compliance Verification',
-    reviewerBio: 'Audits broker account specifications, regional eligibility restrictions, and payout conditions against published broker partner documentation.',
-    adDisclosureLabel: 'Advertising Disclosure:',
-    otherBrokersHeading: 'Compare Other Supported Forex Brokers',
-    serviceTypeLabel: 'Forex rebates and introducing broker cashback',
-    areaServedLabel: 'Worldwide (excluding restricted jurisdictions)',
-  },
+export const UI: Record<Locale, UiCopy> = {
   vi: {
-    homeTitle: 'RebateLab | Hoàn Phí Forex Exness, XM, Tickmill & HFM',
-    homeDesc: 'So sánh chương trình hoàn phí (backcom) minh bạch cho Exness, XM, Tickmill và HFM (HotForex). Có máy tính rebate, điều kiện pháp nhân và hướng dẫn đổi IB.',
-    navHome: 'Trang chủ',
-    navExplore: 'Chọn sàn',
-    navBrokers: 'Sàn Forex',
-    themeToggleLabel: 'Chuyển chế độ Sáng và Tối',
-    langSwitcherLabel: 'Chọn ngôn ngữ',
-    menuToggleLabel: 'Mở menu điều hướng',
-    heroBadge: '5 Sàn Cốt Lõi · Exness, XM, Tickmill, HFM & Vantage',
-    heroTitlePre: 'Nền Tảng ',
-    heroTitleHighlight: 'Hoàn Phí Forex',
-    heroTitlePost: ' Hàng Đầu Cho Trader',
-    heroSubtitle: 'Nhận hoàn phí ròng trên mọi lệnh hợp lệ tại Exness, XM, Tickmill, HFM và Vantage — không tăng spread, rõ pháp nhân và đổi mã IB 1 chạm.',
-    heroCtaPrimary: 'Khám phá 4 sàn hỗ trợ',
-    heroCtaSecondary: 'So sánh chi phí giao dịch',
-    statBrokers: 'Sàn cốt lõi',
-    statMarkup: 'Tăng Spread',
-    statTransfer: 'Đổi mã IB',
-    hubTitle: 'Bạn Có Thể Nhận Hoàn Bao Nhiêu?',
-    hubBadge: 'Ước tính mẫu',
-    hubVolumeLabel: 'Khối lượng giao dịch / tháng',
-    hubLotsUnit: 'lot / tháng',
-    hubMonthly: 'Hoàn phí / Tháng',
-    hubYearly: 'Mỗi năm',
-    hubNote: 'Ước tính minh họa dựa trên mức $3.00/lot. Mức hoàn thực tế phụ thuộc từng sàn và loại tài khoản.',
-    hubCtaPrefix: 'Xem bảng hoàn phí ',
-    hubCtaSuffix: '',
-    marqueeItems: ['Hoàn phí Exness', 'Backcom XM', 'Hoàn phí Tickmill', 'Backcom HFM (HotForex)', '0% Tăng Spread', 'Mẫu Email Đổi IB 1 Chạm', 'Hỗ trợ MT4 & MT5', 'Minh bạch Pháp nhân'],
-    showcaseTitle: 'Chọn Sàn Giao Dịch',
-    showcaseSub: 'Chọn một trong 4 sàn Forex cốt lõi để xem chi tiết loại tài khoản, hướng dẫn mở mới và quy trình chuyển mã IB cho tài khoản cũ.',
-    showcaseLiveTiers: 'Bảng hạng',
-    showcaseRateReady: 'Sẵn sàng bảng phí',
-    showcaseRebateSchedule: 'Biểu phí hoàn',
-    showcaseNewTitle: 'Mở tài khoản mới',
-    showcaseNewDesc: 'Đăng ký tài khoản live qua link đối tác với spread nguyên bản và tự động ghi nhận khối lượng.',
-    showcaseExistingTitle: 'Chuyển IB tài khoản cũ',
-    showcaseFooterNote: 'Đầy đủ bảng loại tài khoản, máy tính rebate & mẫu email đổi IB 1 chạm.',
-    showcaseViewBtnPrefix: 'Xem hoàn phí ',
-    showcaseViewBtnSuffix: '',
-    showcaseEst: 'Thành lập',
-    showcaseFormerly: 'Trước đây là',
-    showcaseTiers: 'Loại tài khoản',
-    costTitle: 'Có vs. Không Có Hoàn Phí',
-    costSub: 'Kéo thanh trượt để xem hoàn phí giúp giảm chi phí giao dịch thực tế như thế nào mà không làm thay đổi spread hay tốc độ khớp lệnh.',
-    costBadge: 'Mô phỏng tương tác',
-    costMonthlyLabel: 'Chi phí Spread & Commission / tháng',
-    costReturnLabel: 'Tỷ lệ hoàn phí ước tính',
-    costWithout: 'Không dùng RebateLab (Chi phí gốc)',
-    costWith: 'Dùng RebateLab (Chi phí thực)',
-    costAnnualSavings: 'Tiết kiệm ước tính mỗi năm',
-    costPerYear: '/ năm',
-    costPerMonth: '/ tháng',
-    costSavedPrefix: 'Tiết kiệm',
-    stepsTitle: '3 Bước Bắt Đầu Nhận Hoàn Phí',
-    stepsSub: 'Thiết lập một lần trong vài phút — tiền hoàn tự động tích lũy trên mọi lệnh đóng hợp lệ.',
-    stepWord: 'BƯỚC',
-    steps: [
-      { title: 'Chọn sàn cốt lõi', desc: 'Chọn Exness, XM, Tickmill hoặc HFM và kiểm tra loại tài khoản cùng pháp nhân đủ điều kiện.' },
-      { title: 'Mở mới hoặc Đổi mã IB', desc: 'Đăng ký qua link đối tác hoặc sao chép mẫu email 1 chạm để gắn tài khoản cũ về mã IB.' },
-      { title: 'Giao dịch & Nhận Backcom', desc: 'Giữ nguyên spread và khớp lệnh gốc của sàn trong khi nhận hoàn phí đều đặn trên từng lot.' },
+    siteTitleSuffix: 'RebateLab',
+    homeTitle: 'Hoàn Phí Forex Tự Động 2026: Exness, XM, HFM — Spread Gốc 0% Markup',
+    homeDesc: 'So sánh mức hoàn phí Forex (Backcom) minh bạch cho Exness ($3.60/lot Vàng), XM ($5.85/lot) và HFM ($5.85/lot 0% Markup). Trả tự động hằng ngày, máy tính hoàn phí & chuyển IB.',
+    homeH1: 'Hoàn Phí Giao Dịch Forex Tự Động — Spread Gốc 100% (0% Markup)',
+    homeSub: 'Cổng dữ liệu chi phí ròng và hoàn phí (Backcom) minh bạch cho 3 sàn Exness, XM và HFM. Tiền hoàn tự động hằng ngày từ hệ thống sàn, cam kết không cộng giãn spread.',
+    homeBadge: 'Spread gốc 0% Markup · Trả tự động hằng ngày',
+    compareSectionTitle: 'Bảng Đối Chiếu Hoàn Phí 3 Sàn Cốt Lõi (XAU/USD & Tối Đa)',
+    compareSectionLink: 'Xem bảng so sánh chi tiết →',
+    colBroker: 'Sàn',
+    colXauRebate: 'Hoàn Vàng (XAU)',
+    colMaxRebate: 'Mức tối đa (Up to)',
+    colSpreadCommitment: 'Cam kết Spread & Trả tiền',
+    colPayout: 'Nhận tiền tự động',
+    colCode: 'Mã đối tác',
+    colAction: 'Chi tiết',
+    upToPrefix: 'Tới ',
+    perLotUnit: '/lot',
+    viewDetailsBtn: 'Xem bảng phí',
+    openAccountBtn: 'Mở TK',
+    copyLabel: 'Chép',
+    copiedLabel: 'Đã chép',
+    noMarkupTitle: 'Tại Sao RebateLab Cam Kết 0% Markup — Không Dùng Link Giãn Spread (SP43)?',
+    noMarkupSubtitle: 'Đừng chỉ nhìn con số hoàn phí quảng cáo "$18–$20/lot". Hãy tính Chi phí ròng (Spread + Commission − Hoàn phí) thực tế sau mỗi lệnh Vàng XAU/USD.',
+    noMarkupColFeature: 'Tiêu chí chi phí thực tế',
+    noMarkupColClean: 'Link Sạch 0% Markup (RebateLab)',
+    noMarkupColTrap: 'Link Markup Giãn Spread (vd. SP43)',
+    noMarkupRows: [
+      {
+        feature: 'Spread lúc vào lệnh (XAU/USD)',
+        clean: 'Giữ nguyên 100% spread gốc của sàn',
+        trap: 'Bị cộng thêm phí ẩn vào spread ngay khi mở lệnh',
+      },
+      {
+        feature: 'Chi phí cắt lỗ / khớp SL-TP',
+        clean: 'Khớp đúng giá thị trường chuẩn của sàn',
+        trap: 'Dễ bị quét SL sớm hơn do chênh lệch Bid/Ask rộng hơn',
+      },
+      {
+        feature: 'Minh bạch trên HFM / Exness / XM',
+        clean: '1 mã đối tác duy nhất, không cài Campaign ID giãn phí',
+        trap: 'Tách 2 link; thường đặt mặc định link giãn spread để treo mức hoàn ảo',
+      },
+      {
+        feature: 'Tiền hoàn nhận về',
+        clean: 'Tiết kiệm ròng thật trên chi phí tiêu chuẩn ($3.60 – $5.85/lot XAU)',
+        trap: 'Trả trước thêm tiền spread rồi mới nhận lại một phần',
+      },
     ],
-    bentoTitle: 'Vì Sao Trader Chọn RebateLab',
-    bentoSub: 'Thiết kế cho trader chuyên nghiệp muốn tối ưu chi phí giao dịch ròng mà không đánh đổi chất lượng khớp lệnh.',
-    bento1Title: 'Không Tăng Spread (0% Markup)',
-    bento1Badge: 'Khớp lệnh nguyên bản',
-    bento1Desc: 'Spread, commission tài khoản Raw và tốc độ khớp lệnh giữ nguyên 100% như mở trực tiếp tại sàn.',
-    bento1Direct: 'Spread trực tiếp (Raw)',
-    bento1Via: 'Qua RebateLab (Raw)',
-    bento2Title: 'Đổi Mã IB Trong 1 Chạm',
-    bento2Desc: 'Đã có sẵn tài khoản? Sao chép mẫu email yêu cầu chuyển đối tác chuẩn tiếng Anh chỉ bằng 1 cú bấm.',
-    bento2Subject: 'Chủ đề: Partner Change Request',
-    bento2Code: 'Mã đối tác:',
-    bento2Copy: 'Sao chép',
-    bento3Title: 'Ghi Nhận Hoàn Phí Tự Động',
-    bento3Desc: 'Mọi lot đóng hợp lệ trên tài khoản MT4 và MT5 đã liên kết đều được theo dõi tự động.',
-    bento3Credited: '+ Đã cộng hoàn phí',
-    bento4Title: 'Minh Bạch Pháp Nhân & Vùng',
-    bento4Desc: 'Biết rõ pháp nhân quản lý và quốc gia nào đủ điều kiện nhận backcom trước khi nạp tiền hay chuyển IB.',
-    disclosureTitle: 'Minh Bạch & Công Bố Đối Tác',
-    advertisingDisclosure: 'RebateLab nhận hoa hồng giới thiệu (IB) từ các sàn đối tác khi trader liên kết tài khoản hợp lệ qua link hoặc mã IB của chúng tôi, và hoàn trả phần lớn hoa hồng IB dưới dạng cashback với cam kết 0% tăng spread. Mọi mức niêm yết đều là hoàn phí ròng thực nhận (USD/lot hoặc % spread).',
-    riskWarning: 'Cảnh báo rủi ro: CFD và ngoại hối đòn bẩy là sản phẩm tài chính phức tạp có nguy cơ mất vốn nhanh do đòn bẩy. Hoàn phí giúp giảm chi phí giao dịch ròng trên các lệnh hợp lệ nhưng không đảm bảo lợi nhuận hay loại bỏ rủi ro thị trường.',
-    summaryLabelSuffix: 'Tóm tắt hoàn phí',
+    noMarkupTakeaway: 'Toàn bộ đường dẫn đối tác trên RebateLab (Exness i5fxfd7atc · XM CHY2C · HFM 30611541) đều là link trực tiếp 0% Markup — đảm bảo spread của bạn hoàn toàn giống tài khoản mở trực tiếp.',
+    stepsSectionTitle: 'Quy Trình Kích Hoạt Hoàn Phí Trong 3 Bước',
+    tabNewTrader: 'Chưa có tài khoản sàn',
+    tabExistingTrader: 'Đã có tài khoản (Chuyển IB)',
+    newSteps: [
+      { title: '01. Mở link sạch & Copy mã IB', desc: 'Mở cửa sổ ẩn danh để tránh cookie cũ, đăng ký qua link đối tác 0% Markup hoặc nhập mã đối tác tương ứng.' },
+      { title: '02. Xác minh KYC & Mở TK Live', desc: 'Hoàn tất xác minh danh tính trong cổng khách hàng của sàn (Exness/XM/HFM) và tạo tài khoản giao dịch.' },
+      { title: '03. Xác nhận ID & Nhận tiền hằng ngày', desc: 'Gửi số tài khoản MT4/MT5 vào form kiểm tra ID để xác nhận. Tiền hoàn tự động trả mỗi ngày với mức tối thiểu $0.' },
+    ],
+    existingSteps: [
+      { title: '01. Chọn đúng cơ chế đổi IB của sàn', desc: 'Exness: gửi Partner Change · XM: mở thêm tài khoản nhập CHY2C · HFM: cập nhật Partner ID 30611541 cho Ví myHF.' },
+      { title: '02. Mở TK MT4/MT5 mới & Chuyển tiền nội bộ', desc: 'Sau khi sàn duyệt, mở tài khoản giao dịch con mới trong cùng hồ sơ và chuyển vốn nội bộ (không ảnh hưởng lệnh đang mở).' },
+      { title: '03. Gửi ID đối soát 1 lần', desc: 'Điền số tài khoản mới vào form kiểm tra ID (hoặc gửi support@rebatelab.org) để xác nhận hoàn phí tự động hoạt động.' },
+    ],
+    ibTransferCta: 'Xem trung tâm hướng dẫn chuyển IB 3 sàn →',
+    guidesSectionTitle: 'Phân Tích Chi Phí Ròng & Hướng Dẫn Thực Chiến',
+    guidesAllLink: 'Xem tất cả bài viết →',
+    readArticleBtn: 'Đọc phân tích',
+    sidebarCalcTitle: 'Máy Tính Hoàn Phí Nhanh (3 Sàn)',
+    sidebarCalcSub: 'Tính theo mức hoàn Vàng XAU/USD thực nhận',
+    sidebarVolumeLabel: 'Khối lượng XAU / tháng',
+    sidebarLotsUnit: 'lot / tháng',
+    sidebarMonthlyLabel: 'Hoàn ước tính / tháng',
+    sidebarYearlyLabel: 'Ước tính / năm',
+    sidebarNetCostLabel: 'Chi phí ròng ước tính',
+    sidebarPartnerCodeLabel: 'Mã đối tác (Copy 1 chạm)',
+    sidebarCheckBoxTitle: 'Đã Có Tài Khoản Exness / XM / HFM?',
+    sidebarCheckBoxDesc: 'Chuyển sang nhận hoàn phí không mất lịch sử giao dịch hoặc gửi số MT4/MT5 để kiểm tra đã gắn đúng mã IB hay chưa.',
+    sidebarCheckBtn: 'Hướng dẫn chuyển IB',
+    sidebarContactBtn: 'Kiểm tra ID qua Email / Form',
+    sidebarPayoutTitle: 'Lịch Trả Tự Động Hằng Ngày',
     updatedLabel: 'Cập nhật',
-    activateCtaPrefix: 'Kích hoạt hoàn phí ',
-    activateCtaSuffix: '',
-    openCalcCta: 'Mở máy tính hoàn phí',
-    checkEligibilityLink: 'Xem pháp nhân & điều kiện loại trừ',
-    profileHeadingSuffix: 'Hồ sơ sàn & Pháp nhân quản lý',
+    officialSiteLabel: 'Trang chủ sàn',
     foundedLabel: 'Thành lập',
-    officialSiteLabel: 'Website chính thức',
-    alternateNamesLabel: 'Tên gọi cũ / Khác',
-    hqLabel: 'Trụ sở chính',
-    rebateTableHeadingSuffix: 'Bảng Hoàn Phí Theo Loại Tài Khoản',
-    assetClassCol: 'Nhóm sản phẩm',
-    calcHeadingSuffix: 'Máy Tính Hoàn Phí',
-    calcSubPrefix: 'Kéo khối lượng giao dịch hàng tháng để ước tính mức tiết kiệm cho tài khoản ',
-    calcSubSuffix: '.',
-    calcAccountType: 'Loại tài khoản',
-    calcRateStatus: 'Trạng thái biểu phí chính thức',
-    calcMonthlyEst: 'Hoàn phí ước tính / tháng (mẫu $3/lot)',
-    calcAnnualEst: 'Hoàn phí ước tính / năm',
-    calcCostBarTitle: 'So sánh chi phí thực tế (Mốc $7/lot vs. Chi phí ròng sau hoàn phí mẫu)',
-    calcStdCost: 'Chi phí gốc tại sàn (Không hoàn phí)',
-    calcNetCost: 'Chi phí ròng qua RebateLab',
-    setupHeadingPrefix: 'Cách Kích Hoạt Hoàn Phí ',
-    setupHeadingSuffix: ' (Mở Mới vs. Đổi IB)',
-    setupSubPrefix: 'Chọn quy trình phù hợp với tình trạng tài khoản ',
-    setupSubSuffix: ' hiện tại của bạn.',
-    tabNewPrefix: 'Mở tài khoản ',
-    tabNewSuffix: ' mới',
-    tabExisting: 'Tài khoản cũ (Đổi mã IB)',
-    opt1HeadingPrefix: 'Cách 1: Đăng ký tài khoản ',
-    opt1HeadingSuffix: ' mới',
-    opt2HeadingPrefix: 'Cách 2: Gắn tài khoản ',
-    opt2HeadingMid: ' đã có sẵn',
-    partnerLinkLabel: 'Link đối tác:',
-    partnerCtaPrefix: 'Mở tài khoản ',
-    partnerCtaSuffix: ' qua link đối tác',
-    ibCodeLabel: 'Mã đối tác / IB:',
-    statusLabel: 'Trạng thái:',
+    regulatorsLabel: 'Giấy phép',
+    minDepositLabel: 'Nạp tối thiểu',
+    leverageLabel: 'Đòn bẩy tối đa',
+    platformsLabel: 'Nền tảng',
+    existingQuickJump: 'Đã có tài khoản? Xem cách đổi mã IB →',
+    ratesSectionTitle: 'Bảng Mức Hoàn Phí & Các Loại Tài Khoản (0% Markup)',
+    ratesSectionNote: 'Số liệu hoàn phí ròng thực nhận theo biểu phí đối tác chính thức, giữ nguyên 100% spread gốc của sàn.',
+    colAccountTier: 'Loại tài khoản',
+    colSpread: 'Spread gốc',
+    colCommission: 'Phí Commission',
+    colRebate: 'Mức hoàn tham chiếu',
+    colNotes: 'Ghi chú chi phí ròng',
+    setupSectionTitle: 'Hướng Dẫn Kích Hoạt Hoàn Phí & Kiểm Tra ID',
+    setupTabNew: 'Mở tài khoản mới (3 bước)',
+    setupTabExisting: 'Đã có tài khoản (Chuyển IB)',
+    incognitoTip: 'Mẹo tránh rớt mã IB: Luôn mở đường dẫn đăng ký trong cửa sổ Ẩn danh (Incognito / Private) và kiểm tra mã đối tác trước khi nạp tiền.',
+    emailLangNote: 'Mẫu email giữ nguyên tiếng Anh chuẩn để bộ phận IB Desk quốc tế của sàn duyệt nhanh nhất:',
     sendToLabel: 'Gửi tới:',
     subjectLabel: 'Tiêu đề:',
-    emailLangNote: 'Lưu ý: Giữ nguyên mẫu email bằng tiếng Anh dưới đây để bộ phận IB Desk của sàn duyệt nhanh nhất.',
-    copyBtnLabel: 'Sao chép mẫu Email (1 chạm)',
-    copiedLabel: 'Đã sao chép!',
-    copyFallback: 'Bôi đen để sao chép',
-    conditionsHeadingSuffix: 'Điều Kiện Chi Trả, Pháp Nhân & Ngoại Lệ',
-    payoutScheduleLabel: 'Lịch chi trả',
-    minWithdrawalLabel: 'Mức rút tối thiểu',
-    withdrawalFeeLabel: 'Phí rút tiền',
-    payoutMethodsLabel: 'Cổng thanh toán',
-    eligibleEntitiesHeading: 'Pháp nhân đủ điều kiện',
-    allRegulatorsPrefix: 'Tất cả giấy phép của tập đoàn ',
-    allRegulatorsSuffix: ':',
-    restrictedRegionsHeading: 'Khu vực hạn chế',
-    exclusionsHeading: 'Các trường hợp loại trừ quan trọng',
-    faqHeadingPrefix: 'Câu Hỏi Thường Gặp Về Hoàn Phí ',
-    faqHeadingSuffix: '',
-    eeatHeading: 'Kiểm Chứng Biên Tập & Minh Bạch Dữ Liệu',
-    writtenBy: 'Biên soạn bởi',
-    factCheckedBy: 'Kiểm chứng dữ liệu',
-    authorName: 'Nhóm Nghiên Cứu RebateLab',
-    authorRole: 'Chuyên viên Phân tích Sàn & Cấu trúc IB',
-    authorBio: 'Chuyên sâu về cấu trúc tài khoản CFD, cơ chế hoàn phí đối tác (IB), đối chiếu pháp nhân quản lý và kiểm toán chi phí khớp lệnh.',
-    reviewerName: 'Bộ phận Dữ liệu RebateLab',
-    reviewerRole: 'Kiểm chứng Dữ liệu & Tuân thủ',
-    reviewerBio: 'Đối chiếu thông số loại tài khoản, vùng hạn chế và điều kiện chi trả dựa trên tài liệu đối tác chính thức của từng sàn.',
-    adDisclosureLabel: 'Công bố quảng cáo:',
-    otherBrokersHeading: 'So Sánh Các Sàn Forex Cốt Lõi Khác',
-    serviceTypeLabel: 'Hoàn phí Forex (Backcom) và chiết khấu IB',
-    areaServedLabel: 'Toàn cầu (trừ các khu vực hạn chế)',
+    copyEmailBtn: 'Sao chép mẫu Email',
+    calcSectionTitlePrefix: 'Máy Tính Hoàn Phí & Chi Phí Ròng ',
+    calcAccountLabel: 'Chọn loại tài khoản',
+    calcRateLabel: 'Mức hoàn XAU/USD áp dụng',
+    calcStdCostLabel: 'Chi phí tiêu chuẩn ước tính / tháng',
+    calcNetCostLabel: 'Chi phí ròng sau hoàn / tháng',
+    calcSavedPrefix: 'Tiết kiệm',
+    calcNotEligible: 'Không áp dụng hoàn phí',
+    conditionsSectionTitle: 'Điều Kiện Áp Dụng & Các Lệnh Không Được Hoàn',
+    payoutScheduleLabel: 'Chu kỳ & Giờ trả',
+    payoutWalletLabel: 'Kênh nhận tiền',
+    minWithdrawLabel: 'Rút tối thiểu',
+    feeLabel: 'Phí rút hoàn',
+    eligibleColTitle: 'Điều kiện đủ để nhận hoàn',
+    excludedColTitle: 'Các trường hợp KHÔNG hoàn phí',
+    entitiesLabel: 'Pháp nhân quốc tế đủ điều kiện',
+    restrictedLabel: 'Khu vực bị hạn chế quy định',
+    faqSectionTitle: 'Câu Hỏi Thường Gặp (FAQ)',
+    tocTitle: 'Mục lục nhanh',
+    tocRates: 'Bảng hoàn phí & Tài khoản',
+    tocSetup: 'Hướng dẫn Mới / Chuyển IB',
+    tocCalc: 'Máy tính hoàn phí',
+    tocConditions: 'Điều kiện & Lệnh loại trừ',
+    tocFaq: 'Câu hỏi thường gặp (FAQ)',
+    otherBrokersTitle: 'So Sánh Nhanh 2 Sàn Còn Lại',
+    sidebarOfficialLabel: 'HOÀN PHÍ CHÍNH THỨC · 0% MARKUP',
+    sidebarXauHeading: 'Hoàn Vàng (XAU/USD)',
+    sidebarMaxHeading: 'Mức hoàn tối đa',
+    sidebarAutoPayoutHeading: 'Trả tự động',
+    sidebarWalletHeading: 'Nhận vào',
+    sidebarOpenCta: 'Mở Tài Khoản Nhận Hoàn Phí →',
+    sidebarExistingCta: 'Đã Có Tài Khoản? Đổi Mã IB',
+    sidebarDisclosureShort: 'Đối tác IB độc lập · Sàn trả tiền hoàn thẳng cho bạn, RebateLab không giữ tiền nạp.',
+    mobileRegisterCta: 'Đăng Ký →',
+    eeatTitle: 'Kiểm Chứng Dữ Liệu & Công Bố Độc Lập',
+    compiledBy: 'Tổng hợp dữ liệu',
+    verifiedBy: 'Kiểm chứng đối soát',
+    disclosureLabel: 'Công bố đối tác:',
+    footerUpdated: 'Dữ liệu bảng phí cập nhật: 12/2026',
+    footerIndependentNote: 'Cổng thông tin so sánh & hoàn phí Forex độc lập toàn cầu.',
   },
-  th: {
-    homeTitle: 'RebateLab | รีเบต Forex Exness, XM, Tickmill และ HFM',
-    homeDesc: 'เปรียบเทียบโปรแกรมรีเบต Forex ที่โปร่งใสสำหรับ Exness, XM, Tickmill และ HFM (HotForex) พร้อมเครื่องคำนวณและขั้นตอนย้าย IB ครบถ้วน',
-    navHome: 'หน้าแรก',
-    navExplore: 'เลือกโบรกเกอร์',
-    navBrokers: 'โบรกเกอร์ Forex',
-    themeToggleLabel: 'สลับโหมดสว่างและมืด',
-    langSwitcherLabel: 'เลือกภาษา',
-    menuToggleLabel: 'เปิดเมนูนำทาง',
-    heroBadge: '5 โบรกเกอร์ชั้นนำ · Exness, XM, Tickmill, HFM & Vantage',
-    heroTitlePre: 'แพลตฟอร์ม ',
-    heroTitleHighlight: 'รีเบต Forex',
-    heroTitlePost: ' ชั้นนำสำหรับเทรดเดอร์',
-    heroSubtitle: 'รับเงินคืนค่าเทรดสุทธิทุกออเดอร์กับ Exness, XM, Tickmill, HFM และ Vantage — สเปรดเท่าเดิม ไม่บวกเพิ่ม พร้อมคู่มือย้าย IB',
-    heroCtaPrimary: 'ดูโบรกเกอร์ที่รองรับ',
-    heroCtaSecondary: 'เปรียบเทียบต้นทุนเทรด',
-    statBrokers: 'โบรกเกอร์หลัก',
-    statMarkup: 'บวกสเปรดเพิ่ม',
-    statTransfer: 'ย้ายรหัส IB',
-    hubTitle: 'คุณจะได้รับเงินคืนประมาณเท่าไร?',
-    hubBadge: 'ตัวประมาณการตัวอย่าง',
-    hubVolumeLabel: 'ปริมาณการเทรดต่อเดือน',
-    hubLotsUnit: 'ล็อต / เดือน',
-    hubMonthly: 'รีเบต / เดือน',
-    hubYearly: 'ต่อปี',
-    hubNote: 'ประมาณการตัวอย่างที่ $3.00/ล็อต อัตราจริงขึ้นอยู่กับโบรกเกอร์และประเภทบัญชี',
-    hubCtaPrefix: 'ดูตารางรีเบต ',
-    hubCtaSuffix: '',
-    marqueeItems: ['รีเบต Exness', 'แคชแบ็ก XM', 'โปรแกรม IB Tickmill', 'รีเบต HFM (HotForex)', 'ไม่บวกสเปรดเพิ่ม', 'อีเมลย้าย IB คลิกเดียว', 'รองรับ MT4 และ MT5', 'ชัดเจนเรื่องใบอนุญาต'],
-    showcaseTitle: 'เลือกโบรกเกอร์ของคุณ',
-    showcaseSub: 'เลือก 1 ใน 4 โบรกเกอร์หลักเพื่อดูประเภทบัญชี ขั้นตอนเปิดบัญชีใหม่ และวิธีย้ายรหัส IB สำหรับบัญชีเดิม',
-    showcaseLiveTiers: 'ดูระดับบัญชี',
-    showcaseRateReady: 'พร้อมตารางอัตรา',
-    showcaseRebateSchedule: 'ตารางรีเบต',
-    showcaseNewTitle: 'เปิดบัญชีใหม่',
-    showcaseNewDesc: 'สมัครบัญชีจริงผ่านลิงก์พาร์ทเนอร์โดยได้สเปรดเท่าเดิมและระบบติดตามล็อตอัตโนมัติ',
-    showcaseExistingTitle: 'ย้าย IB บัญชีเดิม',
-    showcaseFooterNote: 'มีตารางประเภทบัญชี เครื่องคำนวณ และเทมเพลตอีเมลย้าย IB ครบในหน้าเดียว',
-    showcaseViewBtnPrefix: 'ดูรีเบต ',
-    showcaseViewBtnSuffix: '',
-    showcaseEst: 'ก่อตั้งปี',
-    showcaseFormerly: 'เดิมชื่อ',
-    showcaseTiers: 'ประเภทบัญชี',
-    costTitle: 'เทรดแบบมี vs ไม่มีรีเบต',
-    costSub: 'เลื่อนแถบเพื่อดูว่ารีเบตช่วยลดต้นทุนค่าเทรดสุทธิได้อย่างไรโดยสเปรดและการส่งคำสั่งยังคงเหมือนเดิม',
-    costBadge: 'จำลองต้นทุน',
-    costMonthlyLabel: 'ต้นทุนสเปรดและคอมมิชชั่นต่อเดือน',
-    costReturnLabel: 'สัดส่วนเงินคืนโดยประมาณ',
-    costWithout: 'ไม่มี RebateLab (ต้นทุนปกติ)',
-    costWith: 'มี RebateLab (ต้นทุนสุทธิ)',
-    costAnnualSavings: 'ประหยัดโดยประมาณต่อปี',
-    costPerYear: '/ ปี',
-    costPerMonth: '/ เดือน',
-    costSavedPrefix: 'ประหยัด',
-    stepsTitle: '3 ขั้นตอนเริ่มต้นรับรีเบต',
-    stepsSub: 'ตั้งค่าเพียงครั้งเดียวในไม่กี่นาที — เงินคืนจะสะสมอัตโนมัติในทุกออเดอร์ที่เข้าเงื่อนไข',
-    stepWord: 'ขั้นที่',
-    steps: [
-      { title: 'เลือกโบรกเกอร์หลัก', desc: 'เลือก Exness, XM, Tickmill หรือ HFM พร้อมตรวจสอบประเภทบัญชีและนิติบุคคลที่เข้าเกณฑ์' },
-      { title: 'เปิดบัญชีหรือย้าย IB', desc: 'เปิดบัญชีใหม่ผ่านลิงก์พาร์ทเนอร์ หรือคัดลอกอีเมลย้าย IB ในคลิกเดียวสำหรับบัญชีเดิม' },
-      { title: 'เทรดและรับเงินคืน', desc: 'เทรดด้วยสเปรดและเงื่อนไขเดิมทุกประการ พร้อมรับรีเบตจากทุกล็อตที่ปิดออเดอร์' },
+  en: {
+    siteTitleSuffix: 'RebateLab',
+    homeTitle: 'Automated Forex Rebates 2026: Exness, XM, HFM — 0% Spread Markup',
+    homeDesc: 'Transparent forex cashback comparison for Exness ($3.60/lot Gold), XM ($5.85/lot), and HFM ($5.85/lot guaranteed 0% Markup). Daily automated payouts, rebate calculator & IB transfer guides.',
+    homeH1: 'Automated Forex Trading Rebates — 100% Original Spreads (0% Markup)',
+    homeSub: 'Independent execution-cost and cashback data portal covering Exness, XM, and HFM. Automated daily payouts straight from your broker with zero spread markup.',
+    homeBadge: '0% Spread Markup · Automated Daily Broker Payouts',
+    compareSectionTitle: '3 Core Brokers Side-by-Side (XAU/USD & Max Rebate)',
+    compareSectionLink: 'Open full comparison table →',
+    colBroker: 'Broker',
+    colXauRebate: 'Gold (XAU/USD)',
+    colMaxRebate: 'Max Rate (Up to)',
+    colSpreadCommitment: 'Spread & Payout Guarantee',
+    colPayout: 'Auto Payout',
+    colCode: 'Partner Code',
+    colAction: 'Details',
+    upToPrefix: 'Up to ',
+    perLotUnit: '/lot',
+    viewDetailsBtn: 'Rate Sheet',
+    openAccountBtn: 'Open',
+    copyLabel: 'Copy',
+    copiedLabel: 'Copied',
+    noMarkupTitle: 'Why RebateLab Guarantees 0% Markup — Avoiding Spread-Markup Links (SP43)',
+    noMarkupSubtitle: 'Look beyond inflated "$18–$20/lot" rebate headlines. Measure true Net Cost (Spread + Commission minus Cashback) on every XAU/USD trade.',
+    noMarkupColFeature: 'Execution Cost Factor',
+    noMarkupColClean: 'Clean 0% Markup Link (RebateLab)',
+    noMarkupColTrap: 'Spread-Markup Campaign Link (e.g. SP43)',
+    noMarkupRows: [
+      {
+        feature: 'Entry Spread (XAU/USD)',
+        clean: '100% identical to direct broker spreads',
+        trap: 'Extra hidden spread added onto every order at entry',
+      },
+      {
+        feature: 'Stop-Loss / Execution Accuracy',
+        clean: 'Unchanged market Bid/Ask feed from broker',
+        trap: 'Wider Bid/Ask increases premature SL triggers',
+      },
+      {
+        feature: 'Link Transparency (HFM / Exness / XM)',
+        clean: 'Single verified partner ID, zero markup campaign code',
+        trap: 'Often defaults to markup campaign to inflate headline rebate',
+      },
+      {
+        feature: 'Net Cashback Benefit',
+        clean: 'True net savings off standard costs ($3.60 – $5.85/lot Gold)',
+        trap: 'You overpay spread upfront just to get part of it back',
+      },
     ],
-    bentoTitle: 'ทำไมเทรดเดอร์ถึงเลือก RebateLab',
-    bentoSub: 'ออกแบบมาเพื่อเทรดเดอร์ที่ต้องการลดต้นทุนสุทธิโดยไม่ลดทอนคุณภาพการส่งคำสั่ง',
-    bento1Title: 'ไม่บวกสเปรดเพิ่ม (0% Markup)',
-    bento1Badge: 'เงื่อนไขเทรดเหมือนเดิม',
-    bento1Desc: 'สเปรด ค่าคอมมิชชั่นบัญชี Raw และความเร็วในการส่งคำสั่งเหมือนเปิดบัญชีตรงกับโบรกเกอร์ 100%',
-    bento1Direct: 'สเปรดตรง (Raw)',
-    bento1Via: 'ผ่าน RebateLab (Raw)',
-    bento2Title: 'ย้ายรหัส IB ในคลิกเดียว',
-    bento2Desc: 'มีบัญชีอยู่แล้วใช่ไหม? คัดลอกเทมเพลตอีเมลขอย้ายพาร์ทเนอร์ภาษาอังกฤษได้ทันที',
-    bento2Subject: 'หัวข้อ: Partner Change Request',
-    bento2Code: 'รหัสพาร์ทเนอร์:',
-    bento2Copy: 'คัดลอก',
-    bento3Title: 'ติดตามรีเบตอัตโนมัติ',
-    bento3Desc: 'ทุกล็อตที่ปิดออเดอร์เข้าเงื่อนไขบนบัญชี MT4 และ MT5 จะถูกบันทึกโดยอัตโนมัติ',
-    bento3Credited: '+ เครดิตรีเบตแล้ว',
-    bento4Title: 'ชัดเจนเรื่องใบอนุญาตและภูมิภาค',
-    bento4Desc: 'ตรวจสอบนิติบุคคลและภูมิภาคที่รับรีเบตได้ชัดเจนก่อนฝากเงินหรือเชื่อมต่อบัญชี',
-    disclosureTitle: 'ความโปร่งใสและการเปิดเผยข้อมูลพาร์ทเนอร์',
-    advertisingDisclosure: 'RebateLab ได้รับค่าคอมมิชชั่น IB จากโบรกเกอร์พาร์ทเนอร์เมื่อเทรดเดอร์เชื่อมต่อบัญชีที่เข้าเกณฑ์ผ่านลิงก์หรือรหัส IB และคืนส่วนแบ่งหลักของค่าคอมมิชชั่น IB เป็นแคชแบ็กโดยไม่มีการบวกสเปรดเพิ่ม อัตราที่แสดงทั้งหมดคือรีเบตสุทธิที่ลูกค้าได้รับจริง (USD/lot หรือ % ของสเปรด)',
-    riskWarning: 'คำเตือนความเสี่ยง: สัญญาซื้อขายส่วนต่าง (CFD) และฟอเร็กซ์ที่มีเลเวอเรจมีความเสี่ยงสูงและอาจสูญเสียเงินลงทุนอย่างรวดเร็ว รีเบตช่วยลดต้นทุนค่าเทรดสุทธิแต่ไม่ได้รับประกันผลกำไร',
-    summaryLabelSuffix: 'สรุปรีเบต',
-    updatedLabel: 'อัปเดต',
-    activateCtaPrefix: 'เปิดใช้งานรีเบต ',
-    activateCtaSuffix: '',
-    openCalcCta: 'เปิดเครื่องคำนวณรีเบต',
-    checkEligibilityLink: 'ตรวจสอบใบอนุญาตและข้อยกเว้น',
-    profileHeadingSuffix: 'ข้อมูลโบรกเกอร์และนิติบุคคล',
-    foundedLabel: 'ก่อตั้งปี',
-    officialSiteLabel: 'เว็บไซต์ทางการ',
-    alternateNamesLabel: 'ชื่อเดิม / ชื่อเรียกอื่น',
-    hqLabel: 'สำนักงานใหญ่',
-    rebateTableHeadingSuffix: 'ตารางอัตรารีเบตตามประเภทบัญชี',
-    assetClassCol: 'ประเภทสินทรัพย์',
-    calcHeadingSuffix: 'เครื่องคำนวณรีเบต',
-    calcSubPrefix: 'เลื่อนปริมาณการเทรดรายเดือนเพื่อดูประมาณการเงินคืนของบัญชี ',
-    calcSubSuffix: '',
-    calcAccountType: 'ประเภทบัญชี',
-    calcRateStatus: 'สถานะอัตราทางการ',
-    calcMonthlyEst: 'เงินคืนประมาณต่อเดือน (ตัวอย่าง $3/ล็อต)',
-    calcAnnualEst: 'เงินคืนประมาณต่อปี',
-    calcCostBarTitle: 'เปรียบเทียบต้นทุนสุทธิ (ฐาน $7/ล็อต เทียบกับต้นทุนหลังหักรีเบตตัวอย่าง)',
-    calcStdCost: 'ต้นทุนปกติของโบรกเกอร์ (ไม่มีรีเบต)',
-    calcNetCost: 'ต้นทุนสุทธิผ่าน RebateLab',
-    setupHeadingPrefix: 'วิธีเปิดใช้งานรีเบต ',
-    setupHeadingSuffix: ' (บัญชีใหม่ vs บัญชีเดิม)',
-    setupSubPrefix: 'เลือกขั้นตอนที่ตรงกับสถานะบัญชี ',
-    setupSubSuffix: ' ปัจจุบันของคุณ',
-    tabNewPrefix: 'เปิดบัญชี ',
-    tabNewSuffix: ' ใหม่',
-    tabExisting: 'บัญชีเดิม (ย้ายรหัส IB)',
-    opt1HeadingPrefix: 'วิธีที่ 1: สมัครบัญชี ',
-    opt1HeadingSuffix: ' ใหม่',
-    opt2HeadingPrefix: 'วิธีที่ 2: เชื่อมต่อบัญชี ',
-    opt2HeadingMid: ' ที่มีอยู่แล้ว',
-    partnerLinkLabel: 'ลิงก์พาร์ทเนอร์:',
-    partnerCtaPrefix: 'เปิดบัญชี ',
-    partnerCtaSuffix: ' ผ่านลิงก์พาร์ทเนอร์',
-    ibCodeLabel: 'รหัสพาร์ทเนอร์ / IB:',
-    statusLabel: 'สถานะ:',
-    sendToLabel: 'ส่งไปที่:',
-    subjectLabel: 'หัวข้ออีเมล:',
-    emailLangNote: 'คำแนะนำ: ควรส่งอีเมลเป็นภาษาอังกฤษตามเทมเพลตด้านล่างเพื่อให้ฝ่าย IB Desk อนุมัติได้เร็วที่สุด',
-    copyBtnLabel: 'คัดลอกเทมเพลตอีเมล (1 คลิก)',
-    copiedLabel: 'คัดลอกเรียบร้อย!',
-    copyFallback: 'เลือกข้อความเพื่อคัดลอก',
-    conditionsHeadingSuffix: 'เงื่อนไขการจ่าย นิติบุคคล และข้อยกเว้น',
-    payoutScheduleLabel: 'รอบการจ่ายเงิน',
-    minWithdrawalLabel: 'ยอดถอนขั้นต่ำ',
-    withdrawalFeeLabel: 'ค่าธรรมเนียมถอน',
-    payoutMethodsLabel: 'ช่องทางการจ่าย',
-    eligibleEntitiesHeading: 'นิติบุคคลที่เข้าเกณฑ์',
-    allRegulatorsPrefix: 'ใบอนุญาตทั้งหมดของกลุ่ม ',
-    allRegulatorsSuffix: ':',
-    restrictedRegionsHeading: 'ภูมิภาคที่จำกัดสิทธิ์',
-    exclusionsHeading: 'ข้อยกเว้นสำคัญของรีเบต',
-    faqHeadingPrefix: 'คำถามที่พบบ่อยเกี่ยวกับรีเบต ',
-    faqHeadingSuffix: '',
-    eeatHeading: 'การตรวจสอบข้อมูลและความโปร่งใส',
-    writtenBy: 'เขียนโดย',
-    factCheckedBy: 'ตรวจสอบข้อเท็จจริงโดย',
-    authorName: 'ทีมวิจัย RebateLab',
-    authorRole: 'นักวิเคราะห์โครงสร้างโบรกเกอร์และ IB',
-    authorBio: 'เชี่ยวชาญโครงสร้างบัญชี CFD กลไกรีเบต IB การตรวจสอบนิติบุคคลกำกับดูแล และการวิเคราะห์ต้นทุนการเทรด',
-    reviewerName: 'ฝ่ายปฏิบัติการข้อมูล RebateLab',
-    reviewerRole: 'ตรวจสอบข้อมูลและการปฏิบัติตามกฎระเบียบ',
-    reviewerBio: 'ตรวจสอบข้อมูลประเภทบัญชี ข้อจำกัดภูมิภาค และเงื่อนไขการจ่ายตามเอกสารพาร์ทเนอร์ของโบรกเกอร์',
-    adDisclosureLabel: 'การเปิดเผยข้อมูลพาร์ทเนอร์:',
-    otherBrokersHeading: 'เปรียบเทียบโบรกเกอร์หลักอื่น ๆ',
-    serviceTypeLabel: 'รีเบต Forex และแคชแบ็ก IB',
-    areaServedLabel: 'ทั่วโลก (ยกเว้นภูมิภาคที่จำกัดสิทธิ์)',
-  },
-  id: {
-    homeTitle: 'RebateLab | Rebate Forex Exness, XM, Tickmill & HFM',
-    homeDesc: 'Bandingkan program rebate forex transparan untuk Exness, XM, Tickmill, dan HFM (HotForex). Tersedia kalkulator cashback, aturan entitas, dan panduan pindah IB.',
-    navHome: 'Beranda',
-    navExplore: 'Pilih Broker',
-    navBrokers: 'Broker Forex',
-    themeToggleLabel: 'Ubah mode terang dan gelap',
-    langSwitcherLabel: 'Pilih bahasa',
-    menuToggleLabel: 'Buka menu navigasi',
-    heroBadge: '5 Broker Utama · Exness, XM, Tickmill, HFM & Vantage',
-    heroTitlePre: 'Platform ',
-    heroTitleHighlight: 'Rebate Forex',
-    heroTitlePost: ' Terdepan Untuk Trader',
-    heroSubtitle: 'Dapatkan cashback bersih di setiap lot memenuhi syarat pada Exness, XM, Tickmill, HFM, dan Vantage — tanpa markup spread dan panduan pindah IB 1 klik.',
-    heroCtaPrimary: 'Lihat 4 Broker Utama',
-    heroCtaSecondary: 'Bandingkan Biaya Trading',
-    statBrokers: 'Broker Utama',
-    statMarkup: 'Markup Spread',
-    statTransfer: 'Pindah IB',
-    hubTitle: 'Berapa Rebate Yang Bisa Anda Terima?',
-    hubBadge: 'Simulasi Sampel',
-    hubVolumeLabel: 'Volume Trading Bulanan',
-    hubLotsUnit: 'lot / bln',
-    hubMonthly: 'Rebate / Bulan',
-    hubYearly: 'Per Tahun',
-    hubNote: 'Simulasi sampel berdasarkan ilustrasi $3.00/lot. Tarif aktual bergantung pada broker dan tipe akun.',
-    hubCtaPrefix: 'Lihat Tarif Rebate ',
-    hubCtaSuffix: '',
-    marqueeItems: ['Rebate Exness', 'Cashback XM', 'Program IB Tickmill', 'Rebate HFM (HotForex)', '0% Markup Spread', 'Template Pindah IB 1 Klik', 'Kompatibel MT4 & MT5', 'Kejelasan Entitas Regulasi'],
-    showcaseTitle: 'Pilih Broker Anda',
-    showcaseSub: 'Pilih salah satu dari empat broker forex utama kami untuk meninjau tipe akun, pendaftaran baru, dan langkah pindah kode IB akun lama.',
-    showcaseLiveTiers: 'Lihat Tipe',
-    showcaseRateReady: 'Tabel Siap',
-    showcaseRebateSchedule: 'Jadwal Rebate',
-    showcaseNewTitle: 'Akun Baru',
-    showcaseNewDesc: 'Buka akun live melalui tautan mitra kami dengan spread identik dan pelacakan volume otomatis.',
-    showcaseExistingTitle: 'Pindah IB Akun Lama',
-    showcaseFooterNote: 'Tabel akun lengkap, kalkulator & template email pindah IB 1 klik tersedia di dalam.',
-    showcaseViewBtnPrefix: 'Lihat Rebate ',
-    showcaseViewBtnSuffix: '',
-    showcaseEst: 'Didirikan',
-    showcaseFormerly: 'Sebelumnya',
-    showcaseTiers: 'Tipe Akun',
-    costTitle: 'Dengan vs. Tanpa Rebate',
-    costSub: 'Geser slider untuk melihat bagaimana cashback menurunkan biaya trading bersih Anda tanpa mengubah spread atau eksekusi broker.',
-    costBadge: 'Simulator Interaktif',
-    costMonthlyLabel: 'Biaya Spread & Komisi Bulanan',
-    costReturnLabel: 'Perkiraan Persentase Cashback',
-    costWithout: 'Tanpa RebateLab (Biaya Standar)',
-    costWith: 'Dengan RebateLab (Biaya Bersih)',
-    costAnnualSavings: 'Perkiraan Penghematan Tahunan',
-    costPerYear: '/ tahun',
-    costPerMonth: '/ bln',
-    costSavedPrefix: 'Hemat',
-    stepsTitle: '3 Langkah Mulai Mendapatkan Rebate',
-    stepsSub: 'Atur sekali dalam hitungan menit — cashback terakumulasi otomatis di setiap transaksi memenuhi syarat.',
-    stepWord: 'LANGKAH',
-    steps: [
-      { title: 'Pilih Broker Utama', desc: 'Pilih Exness, XM, Tickmill, atau HFM lalu tinjau tipe akun dan entitas regulasi yang memenuhi syarat.' },
-      { title: 'Buka Akun atau Pindah IB', desc: 'Daftar lewat tautan mitra kami atau salin template email 1 klik untuk menghubungkan akun lama.' },
-      { title: 'Trading & Terima Cashback', desc: 'Pertahankan spread dan eksekusi asli broker sambil menerima rebate dari setiap lot tertutup.' },
+    noMarkupTakeaway: 'Every partner link on RebateLab (Exness i5fxfd7atc · XM CHY2C · HFM 30611541) uses strictly 0% Markup attribution — keeping your spreads identical to opening directly.',
+    stepsSectionTitle: 'Activate Automated Cashback in 3 Steps',
+    tabNewTrader: 'New Broker Account',
+    tabExistingTrader: 'Existing Account (IB Transfer)',
+    newSteps: [
+      { title: '01. Open Clean Link & Copy IB Code', desc: 'Use a private/incognito window to avoid stale cookies, register via our 0% Markup link, and keep the partner code handy.' },
+      { title: '02. Complete KYC & Open Live Account', desc: 'Verify identity inside your chosen broker portal (Exness, XM, or HFM) under an eligible international entity.' },
+      { title: '03. Verify Account ID & Earn Daily', desc: 'Submit your MT4/MT5 account ID in our verification form. Broker Auto-Rebate pays automatically every day ($0 minimum).' },
     ],
-    bentoTitle: 'Mengapa Trader Memilih RebateLab',
-    bentoSub: 'Dirancang untuk trader forex aktif yang ingin menekan biaya trading bersih tanpa mengorbankan kualitas eksekusi.',
-    bento1Title: 'Tanpa Markup Spread (0%)',
-    bento1Badge: 'Eksekusi Identik',
-    bento1Desc: 'Spread, komisi akun Raw, dan kecepatan server Anda tetap 100% identik dengan membuka akun langsung di broker.',
-    bento1Direct: 'Spread Langsung (Raw)',
-    bento1Via: 'Via RebateLab (Raw)',
-    bento2Title: 'Pindah IB Dalam 1 Klik',
-    bento2Desc: 'Sudah punya akun? Salin template email permintaan pindah mitra berbahasa Inggris dalam satu klik.',
-    bento2Subject: 'Subjek: Partner Change Request',
-    bento2Code: 'Kode Mitra:',
-    bento2Copy: 'Salin',
-    bento3Title: 'Pelacakan Rebate Otomatis',
-    bento3Desc: 'Setiap lot tertutup yang memenuhi syarat pada akun MT4 dan MT5 terhubung dilacak otomatis.',
-    bento3Credited: '+ Rebate Dikreditkan',
-    bento4Title: 'Kejelasan Entitas Regulasi',
-    bento4Desc: 'Ketahui secara pasti entitas regulasi dan wilayah mana yang berhak menerima cashback sebelum deposit.',
-    disclosureTitle: 'Transparansi & Pengungkapan Afiliasi',
-    advertisingDisclosure: 'RebateLab menerima komisi introducing broker (IB) dari broker mitra saat trader menautkan akun yang memenuhi syarat melalui tautan atau kode IB kami, dan mengembalikan sebagian besar komisi IB sebagai cashback tanpa markup spread. Semua angka yang dipublikasikan adalah rebate bersih klien (USD/lot atau % spread).',
-    riskWarning: 'Peringatan Risiko: CFD dan produk forex dengan leverage adalah instrumen kompleks dengan risiko tinggi kehilangan dana secara cepat. Rebate menurunkan biaya transaksi bersih tetapi tidak menjamin keuntungan atau menghilangkan risiko pasar.',
-    summaryLabelSuffix: 'Ringkasan Cashback',
-    updatedLabel: 'Diperbarui',
-    activateCtaPrefix: 'Aktifkan Rebate ',
-    activateCtaSuffix: '',
-    openCalcCta: 'Buka Kalkulator Rebate',
-    checkEligibilityLink: 'Cek Kelayakan Entitas & Pengecualian',
-    profileHeadingSuffix: 'Profil Broker & Entitas Regulasi',
-    foundedLabel: 'Didirikan',
-    officialSiteLabel: 'Situs Resmi',
-    alternateNamesLabel: 'Nama Lama / Alternatif',
-    hqLabel: 'Kantor Pusat',
-    rebateTableHeadingSuffix: 'Tarif Rebate Berdasarkan Tipe Akun',
-    assetClassCol: 'Kelas Aset',
-    calcHeadingSuffix: 'Kalkulator Rebate',
-    calcSubPrefix: 'Geser volume bulanan untuk simulasi penghematan di seluruh tipe akun ',
-    calcSubSuffix: '.',
-    calcAccountType: 'Tipe Akun',
-    calcRateStatus: 'Status Tarif Resmi',
-    calcMonthlyEst: 'Estimasi Cashback Bulanan (sampel $3/lot)',
-    calcAnnualEst: 'Estimasi Cashback Tahunan',
-    calcCostBarTitle: 'Perbandingan Biaya Efektif (Basis $7/lot vs. Biaya Bersih Setelah Sampel Rebate)',
-    calcStdCost: 'Biaya Broker Standar (Tanpa Rebate)',
-    calcNetCost: 'Biaya Bersih Dengan RebateLab',
-    setupHeadingPrefix: 'Cara Mengaktifkan Rebate ',
-    setupHeadingSuffix: ' (Akun Baru vs. Akun Lama)',
-    setupSubPrefix: 'Pilih alur yang sesuai dengan status akun ',
-    setupSubSuffix: ' Anda saat ini.',
-    tabNewPrefix: 'Buka Akun ',
-    tabNewSuffix: ' Baru',
-    tabExisting: 'Akun Lama (Pindah IB)',
-    opt1HeadingPrefix: 'Opsi 1: Daftar Akun ',
-    opt1HeadingSuffix: ' Baru',
-    opt2HeadingPrefix: 'Opsi 2: Hubungkan Akun ',
-    opt2HeadingMid: ' Yang Sudah Ada',
-    partnerLinkLabel: 'Tautan Mitra:',
-    partnerCtaPrefix: 'Buka Akun ',
-    partnerCtaSuffix: ' via Tautan Mitra',
-    ibCodeLabel: 'Kode Mitra / IB:',
-    statusLabel: 'Status:',
-    sendToLabel: 'Kirim ke:',
-    subjectLabel: 'Subjek:',
-    emailLangNote: 'Tips: Pertahankan isi email dalam bahasa Inggris di bawah ini agar diproses paling cepat oleh IB Desk broker.',
-    copyBtnLabel: 'Salin Template Email (1 Klik)',
-    copiedLabel: 'Berhasil Disalin!',
-    copyFallback: 'Pilih & Salin Manual',
-    conditionsHeadingSuffix: 'Ketentuan Pembayaran, Entitas & Pengecualian',
-    payoutScheduleLabel: 'Jadwal Pembayaran',
-    minWithdrawalLabel: 'Minimum Penarikan',
-    withdrawalFeeLabel: 'Biaya Penarikan',
-    payoutMethodsLabel: 'Metode Pembayaran',
-    eligibleEntitiesHeading: 'Entitas Regulasi Memenuhi Syarat',
-    allRegulatorsPrefix: 'Semua regulator grup ',
-    allRegulatorsSuffix: ':',
-    restrictedRegionsHeading: 'Wilayah Terbatas',
-    exclusionsHeading: 'Pengecualian Rebate Penting',
-    faqHeadingPrefix: 'Pertanyaan Umum Tentang Rebate ',
-    faqHeadingSuffix: '',
-    eeatHeading: 'Verifikasi Editorial & Transparansi',
-    writtenBy: 'Ditulis Oleh',
-    factCheckedBy: 'Diverifikasi Oleh',
-    authorName: 'Tim Riset RebateLab',
-    authorRole: 'Analis Struktur Broker Forex & IB',
-    authorBio: 'Berfokus pada struktur akun broker CFD ritel, mekanisme rebate IB, pemetaan entitas regulasi, dan audit biaya eksekusi.',
-    reviewerName: 'Operasi Data RebateLab',
-    reviewerRole: 'Verifikasi Data & Kepatuhan Broker',
-    reviewerBio: 'Mengaudit spesifikasi akun broker, batasan wilayah, dan syarat pembayaran berdasarkan dokumentasi resmi mitra broker.',
-    adDisclosureLabel: 'Pengungkapan Iklan:',
-    otherBrokersHeading: 'Bandingkan Broker Forex Utama Lainnya',
-    serviceTypeLabel: 'Rebate forex dan cashback introducing broker',
-    areaServedLabel: 'Seluruh dunia (kecuali yurisdiksi terbatas)',
-  },
-  es: {
-    homeTitle: 'RebateLab | Rebates Forex Exness, XM, Tickmill y HFM',
-    homeDesc: 'Compara rebates forex transparentes para Exness, XM, Tickmill y HFM (HotForex). Incluye calculadora de cashback, entidades elegibles y guía de cambio de IB.',
-    navHome: 'Inicio',
-    navExplore: 'Ver Brókers',
-    navBrokers: 'Brókers Forex',
-    themeToggleLabel: 'Cambiar tema claro y oscuro',
-    langSwitcherLabel: 'Seleccionar idioma',
-    menuToggleLabel: 'Abrir menú de navegación',
-    heroBadge: '5 Brókers Top · Exness, XM, Tickmill, HFM y Vantage',
-    heroTitlePre: 'La Plataforma Líder de ',
-    heroTitleHighlight: 'Rebates Forex',
-    heroTitlePost: ' Para Traders',
-    heroSubtitle: 'Recibe cashback neto en cada lote elegible en Exness, XM, Tickmill, HFM y Vantage — spreads idénticos, reglas claras y transferencia IB en 1 clic.',
-    heroCtaPrimary: 'Explorar Brókers',
-    heroCtaSecondary: 'Comparar Costes',
-    statBrokers: 'Brókers Top',
-    statMarkup: 'Recargo Spread',
-    statTransfer: 'Cambio de IB',
-    hubTitle: '¿Cuánto Podrías Recuperar?',
-    hubBadge: 'Estimador de Muestra',
-    hubVolumeLabel: 'Volumen Mensual',
-    hubLotsUnit: 'lotes / mes',
-    hubMonthly: 'Rebate / Mes',
-    hubYearly: 'Por Año',
-    hubNote: 'Estimación ilustrativa basada en $3.00/lote. Las tarifas reales dependen del bróker y tipo de cuenta.',
-    hubCtaPrefix: 'Ver Tarifas de ',
-    hubCtaSuffix: '',
-    marqueeItems: ['Rebates Exness', 'Cashback XM', 'Programa IB Tickmill', 'Rebates HFM (HotForex)', '0% Recargo en Spread', 'Cambio de IB en 1 Clic', 'Compatible MT4 y MT5', 'Claridad Regulatoria'],
-    showcaseTitle: 'Elige Tu Bróker',
-    showcaseSub: 'Selecciona cualquiera de nuestros cuatro brókers principales para revisar tipos de cuenta, alta nueva y pasos para cambiar tu código IB.',
-    showcaseLiveTiers: 'Ver Niveles',
-    showcaseRateReady: 'Tabla Lista',
-    showcaseRebateSchedule: 'Tabla de Rebates',
-    showcaseNewTitle: 'Cuenta Nueva',
-    showcaseNewDesc: 'Abre una cuenta real con nuestro enlace de socio manteniendo spreads idénticos y seguimiento automático.',
-    showcaseExistingTitle: 'Cuenta Existente (Cambio IB)',
-    showcaseFooterNote: 'Tabla completa por cuenta, calculadora y plantilla de correo IB en 1 clic.',
-    showcaseViewBtnPrefix: 'Ver Rebates ',
-    showcaseViewBtnSuffix: '',
-    showcaseEst: 'Fundado',
-    showcaseFormerly: 'Antes',
-    showcaseTiers: 'Tipos de Cuenta',
-    costTitle: 'Con vs. Sin Rebates',
-    costSub: 'Mueve los controles para visualizar cómo el cashback continuo reduce tu coste neto sin alterar spreads ni ejecución.',
-    costBadge: 'Simulador Interactivo',
-    costMonthlyLabel: 'Coste Mensual en Spread y Comisión',
-    costReturnLabel: 'Retorno de Cashback Estimado',
-    costWithout: 'Sin RebateLab (Coste Estándar)',
-    costWith: 'Con RebateLab (Coste Neto)',
-    costAnnualSavings: 'Ahorro Anual Estimado',
-    costPerYear: '/ año',
-    costPerMonth: '/ mes',
-    costSavedPrefix: 'Ahorro',
-    stepsTitle: '3 Pasos Para Empezar a Ganar Rebates',
-    stepsSub: 'Configúralo una vez en minutos — el cashback se acumula automáticamente en cada operación elegible.',
-    stepWord: 'PASO',
-    steps: [
-      { title: 'Elige Tu Bróker', desc: 'Selecciona Exness, XM, Tickmill o HFM y verifica los tipos de cuenta y entidades reguladas elegibles.' },
-      { title: 'Vincula o Transfiere IB', desc: 'Regístrate mediante nuestro enlace de socio o copia la plantilla en 1 clic para vincular tu cuenta actual.' },
-      { title: 'Opera y Recibe Cashback', desc: 'Mantén los mismos spreads y ejecución del bróker mientras acumulas rebates por cada lote cerrado.' },
+    existingSteps: [
+      { title: '01. Follow Broker-Specific IB Flow', desc: 'Exness: Partner Change request · XM: Additional Account with CHY2C · HFM: Set myHF Wallet Partner ID 30611541.' },
+      { title: '02. Open Fresh Sub-Account & Transfer Internally', desc: 'Once approved, create a new MT4/MT5 account inside the same portal and move funds internally without closing existing positions.' },
+      { title: '03. Submit ID Once for Confirmation', desc: 'Send your new MT4/MT5 ID via our form (or support@rebatelab.org) to confirm automated daily rebate tracking.' },
     ],
-    bentoTitle: 'Por Qué Los Traders Eligen RebateLab',
-    bentoSub: 'Diseñado para traders activos que buscan reducir costes netos sin sacrificar la calidad de ejecución.',
-    bento1Title: 'Cero Recargo en Spread',
-    bento1Badge: 'Ejecución Idéntica',
-    bento1Desc: 'Tus spreads, comisiones Raw y velocidad de ejecución siguen siendo 100% idénticos a abrir cuenta directa.',
-    bento1Direct: 'Spread Directo (Raw)',
-    bento1Via: 'Vía RebateLab (Raw)',
-    bento2Title: 'Cambio de IB en 1 Clic',
-    bento2Desc: '¿Ya tienes cuenta? Copia nuestra plantilla de correo en inglés para solicitar cambio de socio en un clic.',
-    bento2Subject: 'Asunto: Partner Change Request',
-    bento2Code: 'Código Socio:',
-    bento2Copy: 'Copiar',
-    bento3Title: 'Seguimiento Automático',
-    bento3Desc: 'Cada lote cerrado elegible en tus cuentas MT4 y MT5 vinculadas se registra automáticamente.',
-    bento3Credited: '+ Rebate Acreditado',
-    bento4Title: 'Claridad de Entidades Reguladas',
-    bento4Desc: 'Conoce qué entidades reguladoras y regiones califican para cashback antes de depositar o vincular cuenta.',
-    disclosureTitle: 'Transparencia y Divulgación de Afiliados',
-    advertisingDisclosure: 'RebateLab recibe comisiones de bróker introductor (IB) cuando los traders vinculan cuentas elegibles mediante nuestros enlaces o códigos IB, y devuelve una parte mayoritaria de las comisiones IB como cashback con cero sobrecargo en el spread. Todas las tarifas publicadas son rebates netos al cliente (USD/lote o % del spread).',
-    riskWarning: 'Advertencia de Riesgo: Los CFD y productos forex apalancados son instrumentos complejos con alto riesgo de perder dinero rápidamente. Los rebates reducen el coste neto de transacción pero no garantizan ganancias ni eliminan el riesgo de mercado.',
-    summaryLabelSuffix: 'Resumen de Cashback',
-    updatedLabel: 'Actualizado',
-    activateCtaPrefix: 'Activar Rebates ',
-    activateCtaSuffix: '',
-    openCalcCta: 'Abrir Calculadora',
-    checkEligibilityLink: 'Ver Entidades y Exclusiones',
-    profileHeadingSuffix: 'Perfil del Bróker y Entidades',
-    foundedLabel: 'Fundado',
-    officialSiteLabel: 'Sitio Oficial',
-    alternateNamesLabel: 'Nombres Anteriores',
-    hqLabel: 'Sede',
-    rebateTableHeadingSuffix: 'Tarifas de Rebate por Tipo de Cuenta',
-    assetClassCol: 'Clase de Activo',
-    calcHeadingSuffix: 'Calculadora de Rebates',
-    calcSubPrefix: 'Desliza tu volumen mensual para simular el ahorro en las cuentas de ',
-    calcSubSuffix: '.',
-    calcAccountType: 'Tipo de Cuenta',
-    calcRateStatus: 'Estado de Tarifa Oficial',
-    calcMonthlyEst: 'Cashback Mensual Estimado (muestra $3/lote)',
-    calcAnnualEst: 'Cashback Anual Estimado',
-    calcCostBarTitle: 'Comparación de Coste Efectivo (Base $7/lote vs. Coste Neto con Rebate Muestra)',
-    calcStdCost: 'Coste Estándar (Sin Rebate)',
-    calcNetCost: 'Coste Neto Con RebateLab',
-    setupHeadingPrefix: 'Cómo Activar Rebates en ',
-    setupHeadingSuffix: ' (Nueva vs. Existente)',
-    setupSubPrefix: 'Elige el proceso según el estado actual de tu cuenta de ',
-    setupSubSuffix: '.',
-    tabNewPrefix: 'Abrir Cuenta ',
-    tabNewSuffix: ' Nueva',
-    tabExisting: 'Cuenta Existente (Cambio IB)',
-    opt1HeadingPrefix: 'Opción 1: Registrar Cuenta ',
-    opt1HeadingSuffix: ' Nueva',
-    opt2HeadingPrefix: 'Opción 2: Vincular Cuenta ',
-    opt2HeadingMid: ' Existente',
-    partnerLinkLabel: 'Enlace de Socio:',
-    partnerCtaPrefix: 'Abrir Cuenta ',
-    partnerCtaSuffix: ' vía Enlace de Socio',
-    ibCodeLabel: 'Código IB / Socio:',
-    statusLabel: 'Estado:',
-    sendToLabel: 'Enviar a:',
-    subjectLabel: 'Asunto:',
-    emailLangNote: 'Consejo: Mantén el correo en inglés tal como aparece abajo para agilizar la aprobación del departamento IB.',
-    copyBtnLabel: 'Copiar Plantilla en 1 Clic',
-    copiedLabel: '¡Copiado al Portapapeles!',
-    copyFallback: 'Selecciona y Copia Manualmente',
-    conditionsHeadingSuffix: 'Condiciones de Pago, Entidades y Exclusiones',
-    payoutScheduleLabel: 'Frecuencia de Pago',
-    minWithdrawalLabel: 'Retiro Mínimo',
-    withdrawalFeeLabel: 'Comisión de Retiro',
-    payoutMethodsLabel: 'Métodos de Pago',
-    eligibleEntitiesHeading: 'Entidades Reguladas Elegibles',
-    allRegulatorsPrefix: 'Todos los reguladores del grupo ',
-    allRegulatorsSuffix: ':',
-    restrictedRegionsHeading: 'Regiones Restringidas',
-    exclusionsHeading: 'Exclusiones Importantes del Rebate',
-    faqHeadingPrefix: 'Preguntas Frecuentes Sobre Rebates de ',
-    faqHeadingSuffix: '',
-    eeatHeading: 'Verificación Editorial y Transparencia',
-    writtenBy: 'Escrito Por',
-    factCheckedBy: 'Verificado Por',
-    authorName: 'Equipo de Análisis RebateLab',
-    authorRole: 'Analista de Brókers Forex y Estructura IB',
-    authorBio: 'Especializado en estructuras de cuentas CFD, mecánica de rebates IB, mapeo de entidades reguladoras y auditoría de costes.',
-    reviewerName: 'Operaciones de Datos RebateLab',
-    reviewerRole: 'Verificación de Datos y Cumplimiento',
-    reviewerBio: 'Audita especificaciones de cuentas, restricciones regionales y condiciones de pago frente a la documentación oficial de cada bróker.',
-    adDisclosureLabel: 'Divulgación Publicitaria:',
-    otherBrokersHeading: 'Compara Otros Brókers Forex Principales',
-    serviceTypeLabel: 'Rebates forex y cashback de bróker introductor',
-    areaServedLabel: 'Mundial (excluyendo jurisdicciones restringidas)',
+    ibTransferCta: 'Open 3-Broker IB Transfer Center →',
+    guidesSectionTitle: 'Execution Cost Analysis & Practical Trader Guides',
+    guidesAllLink: 'Browse all guides →',
+    readArticleBtn: 'Read analysis',
+    sidebarCalcTitle: 'Quick Rebate Estimator (3 Brokers)',
+    sidebarCalcSub: 'Calculated from verified XAU/USD net rates',
+    sidebarVolumeLabel: 'Monthly XAU Volume',
+    sidebarLotsUnit: 'lots / mo',
+    sidebarMonthlyLabel: 'Est. Monthly Rebate',
+    sidebarYearlyLabel: 'Est. Annual',
+    sidebarNetCostLabel: 'Est. Net Spread Cost',
+    sidebarPartnerCodeLabel: 'Partner Code (1-Tap Copy)',
+    sidebarCheckBoxTitle: 'Already Have an Exness, XM, or HFM Account?',
+    sidebarCheckBoxDesc: 'Move to automated rebates without losing your profile, or verify whether your MT4/MT5 account ID is linked properly.',
+    sidebarCheckBtn: 'IB Transfer Guide',
+    sidebarContactBtn: 'Verify ID via Email / Form',
+    sidebarPayoutTitle: 'Automated Daily Payout Schedule',
+    updatedLabel: 'Updated',
+    officialSiteLabel: 'Official Site',
+    foundedLabel: 'Founded',
+    regulatorsLabel: 'Regulators',
+    minDepositLabel: 'Min Deposit',
+    leverageLabel: 'Max Leverage',
+    platformsLabel: 'Platforms',
+    existingQuickJump: 'Already have an account? See IB transfer steps →',
+    ratesSectionTitle: 'Rebate Schedule & Account Tiers (0% Markup)',
+    ratesSectionNote: 'Verified net client rebate figures published on 100% original broker spreads with zero markup.',
+    colAccountTier: 'Account Type',
+    colSpread: 'Base Spread',
+    colCommission: 'Commission',
+    colRebate: 'Reference Rebate',
+    colNotes: 'Net Cost Notes',
+    setupSectionTitle: 'Activation Steps & Account ID Verification',
+    setupTabNew: 'New Account (3 Steps)',
+    setupTabExisting: 'Existing Account (IB Transfer)',
+    incognitoTip: 'Cookie tip: Always open the partner registration link in a Private/Incognito window and confirm the partner code before funding.',
+    emailLangNote: 'Keep the transfer template in standard English for fastest processing by the broker IB Desk:',
+    sendToLabel: 'Send To:',
+    subjectLabel: 'Subject:',
+    copyEmailBtn: 'Copy Email Template',
+    calcSectionTitlePrefix: 'Rebate & Net Cost Calculator — ',
+    calcAccountLabel: 'Select Account Type',
+    calcRateLabel: 'Applied XAU/USD Rate',
+    calcStdCostLabel: 'Est. Standard Cost / mo',
+    calcNetCostLabel: 'Est. Net Cost After Rebate / mo',
+    calcSavedPrefix: 'Saved',
+    calcNotEligible: 'Not eligible for rebates',
+    conditionsSectionTitle: 'Eligibility Conditions & Excluded Trades',
+    payoutScheduleLabel: 'Payout Cycle & Time',
+    payoutWalletLabel: 'Credited To',
+    minWithdrawLabel: 'Min Payout',
+    feeLabel: 'Payout Fee',
+    eligibleColTitle: 'Qualifying Trade Criteria',
+    excludedColTitle: 'Excluded / Non-Eligible Cases',
+    entitiesLabel: 'Eligible International Entities',
+    restrictedLabel: 'Restricted Retail Jurisdictions',
+    faqSectionTitle: 'Frequently Asked Questions',
+    tocTitle: 'On This Page',
+    tocRates: 'Rebate Schedule & Tiers',
+    tocSetup: 'New Account & IB Transfer',
+    tocCalc: 'Rebate Calculator',
+    tocConditions: 'Conditions & Exclusions',
+    tocFaq: 'Frequently Asked Questions',
+    otherBrokersTitle: 'Compare the Other 2 Brokers',
+    sidebarOfficialLabel: 'VERIFIED REBATE · 0% MARKUP',
+    sidebarXauHeading: 'Gold (XAU/USD)',
+    sidebarMaxHeading: 'Maximum Rate',
+    sidebarAutoPayoutHeading: 'Auto Payout',
+    sidebarWalletHeading: 'Paid To',
+    sidebarOpenCta: 'Open Account & Activate Rebates →',
+    sidebarExistingCta: 'Existing Account? Transfer IB',
+    sidebarDisclosureShort: 'Independent IB portal · Brokers credit cashback directly to you; RebateLab never holds deposits.',
+    mobileRegisterCta: 'Open Account →',
+    eeatTitle: 'Data Verification & Independent Disclosure',
+    compiledBy: 'Data Compiled By',
+    verifiedBy: 'Verified By',
+    disclosureLabel: 'Partner Disclosure:',
+    footerUpdated: 'Rebate schedules verified: 12/2026',
+    footerIndependentNote: 'Independent global forex cashback & execution-cost transparency portal.',
   },
-  ar: {
-    homeTitle: 'RebateLab | كاش باك فوركس Exness و XM و Tickmill و HFM',
-    homeDesc: 'قارن برامج استرداد عمولات الفوركس بشفافية لشركات Exness و XM و Tickmill و HFM (HotForex) مع حاسبة الكاش باك ودليل نقل رمز الشريك IB.',
-    navHome: 'الرئيسية',
-    navExplore: 'استكشف الوسطاء',
-    navBrokers: 'وسطاء الفوركس',
-    themeToggleLabel: 'تبديل الوضع الفاتح والداكن',
-    langSwitcherLabel: 'اختر اللغة',
-    menuToggleLabel: 'فتح قائمة التنقل',
-    heroBadge: '5 وسطاء رئيسيون · Exness و XM و Tickmill و HFM و Vantage',
-    heroTitlePre: 'المنصة الرائدة لـ ',
-    heroTitleHighlight: 'استرداد عمولات الفوركس',
-    heroTitlePost: ' للمتداولين',
-    heroSubtitle: 'احصل على كاش باك صافي على كل صفقة مؤهلة لدى Exness و XM و Tickmill و HFM و Vantage — نفس السبريد دون زيادة، مع وضوح التراخيص ونقل IB بنقرة واحدة.',
-    heroCtaPrimary: 'استكشف الوسطاء المدعومين',
-    heroCtaSecondary: 'قارن تكاليف التداول',
-    statBrokers: 'وسطاء رئيسيون',
-    statMarkup: 'زيادة سبريد',
-    statTransfer: 'نقل رمز IB',
-    hubTitle: 'كم يمكنك استرداده شهرياً؟',
-    hubBadge: 'محاكي تجريبي',
-    hubVolumeLabel: 'حجم التداول الشهري',
-    hubLotsUnit: 'لوت / شهر',
-    hubMonthly: 'الكاش باك / شهر',
-    hubYearly: 'سنوياً',
-    hubNote: 'تقدير توضيحي بناءً على $3.00 لكل لوت. تختلف النسب الفعلية حسب الوسيط ونوع الحساب.',
-    hubCtaPrefix: 'عرض مستويات كاش باك ',
-    hubCtaSuffix: '',
-    marqueeItems: ['كاش باك Exness', 'استرداد عمولات XM', 'برنامج IB لدى Tickmill', 'كاش باك HFM (HotForex)', '0% زيادة في السبريد', 'نموذج نقل IB بنقرة واحدة', 'يدعم MT4 و MT5', 'شفافية الهيئات الرقابية'],
-    showcaseTitle: 'اختر وسيطك',
-    showcaseSub: 'اختر أحد الوسطاء الأربعة المدعومين لمراجعة أنواع الحسابات وخطوات فتح حساب جديد أو نقل الحساب الحالي تحت رمز الشريك IB.',
-    showcaseLiveTiers: 'عرض الحسابات',
-    showcaseRateReady: 'جدول النسب جاهز',
-    showcaseRebateSchedule: 'جدول الكاش باك',
-    showcaseNewTitle: 'حساب جديد',
-    showcaseNewDesc: 'افتح حساباً حقيقياً عبر رابط الشريك بنفس السبريد الأصلي مع تتبع تلقائي لحجم التداول.',
-    showcaseExistingTitle: 'نقل حساب حالي (IB)',
-    showcaseFooterNote: 'جدول الحسابات الكامل والحاسبة ونموذج البريد الجاهز للنسخ بالداخل.',
-    showcaseViewBtnPrefix: 'عرض كاش باك ',
-    showcaseViewBtnSuffix: '',
-    showcaseEst: 'تأسست عام',
-    showcaseFormerly: 'سابقاً',
-    showcaseTiers: 'أنواع حسابات',
-    costTitle: 'مع الكاش باك مقابل بدونه',
-    costSub: 'حرّك المؤشرات لمشاهدة كيف يخفض الكاش باك المستمر تكلفة التداول الصافية مع بقاء السبريد وسرعة التنفيذ كما هي.',
-    costBadge: 'محاكي تفاعلي',
-    costMonthlyLabel: 'تكلفة السبريد والعمولة الشهرية',
-    costReturnLabel: 'نسبة الكاش باك التقديرية',
-    costWithout: 'بدون RebateLab (التكلفة القياسية)',
-    costWith: 'مع RebateLab (التكلفة الصافية)',
-    costAnnualSavings: 'التوفير السنوي التقديري',
-    costPerYear: '/ سنة',
-    costPerMonth: '/ شهر',
-    costSavedPrefix: 'توفير',
-    stepsTitle: '3 خطوات لبدء ربح الكاش باك',
-    stepsSub: 'إعداد لمرة واحدة في دقائق — يتراكم الكاش باك تلقائياً على كل صفقة مغلقة مؤهلة.',
-    stepWord: 'خطوة',
-    steps: [
-      { title: 'اختر الوسيط المناسب', desc: 'اختر Exness أو XM أو Tickmill أو HFM وراجع أنواع الحسابات والهيئات الرقابية المؤهلة.' },
-      { title: 'افتح حساباً أو انقل IB', desc: 'سجّل عبر رابط الشريك أو انسخ نموذج البريد بنقرة واحدة لربط حسابك الحالي.' },
-      { title: 'تداول واحصل على الكاش باك', desc: 'حافظ على نفس السبريد والتنفيذ الأصلي للوسيط مع استرداد نقدي على كل لوت مؤهل.' },
-    ],
-    bentoTitle: 'لماذا يختار المتداولون RebateLab',
-    bentoSub: 'مصممة للمتداولين النشطين الراغبين في خفض تكاليف التداول الصافية دون المساس بجودة التنفيذ.',
-    bento1Title: 'بدون أي زيادة في السبريد',
-    bento1Badge: 'تنفيذ مطابق للأصل',
-    bento1Desc: 'تبقى فروق الأسعار وعمولات حسابات Raw وسرعة الخوادم مطابقة 100% للحساب المباشر لدى الوسيط.',
-    bento1Direct: 'السبريد المباشر (Raw)',
-    bento1Via: 'عبر RebateLab (Raw)',
-    bento2Title: 'نقل رمز IB بنقرة واحدة',
-    bento2Desc: 'لديك حساب بالفعل؟ انسخ نموذج البريد الجاهز باللغة الإنجليزية لطلب نقل الشريك فوراً.',
-    bento2Subject: 'الموضوع: Partner Change Request',
-    bento2Code: 'رمز الشريك:',
-    bento2Copy: 'نسخ',
-    bento3Title: 'تتبع تلقائي للكاش باك',
-    bento3Desc: 'يتم احتساب كل لوت مغلق مؤهل تلقائياً عبر حسابات MT4 و MT5 المرتبطة.',
-    bento3Credited: '+ تم إضافة كاش باك',
-    bento4Title: 'وضوح الهيئات الرقابية',
-    bento4Desc: 'تعرّف مسبقاً على التراخيص والجهات الرقابية والمناطق المؤهلة للكاش باك قبل الإيداع.',
-    disclosureTitle: 'الشفافية وإفصاح الشراكة',
-    advertisingDisclosure: 'تحصل RebateLab على عمولة وسيط معرّف (IB) من الوسطاء الشركاء عند ربط الحسابات المؤهلة عبر روابطنا أو رموز الشريك، وتعيد الحصة الأكبر من عمولات IB ككاش باك دون أي زيادة على السبريد. تعكس جميع المستويات المنشورة صافي الكاش باك للعميل (دولار/لوت أو % من السبريد).',
-    riskWarning: 'تحذير المخاطر: عقود الفروقات (CFD) وتداول الفوركس بالرافعة المالية أدوات معقدة تنطوي على مخاطر عالية لخسارة رأس المال بسرعة. يخفض الكاش باك تكلفة التداول الصافية لكنه لا يضمن الأرباح ولا يزيل مخاطر السوق.',
-    summaryLabelSuffix: 'ملخص الكاش باك',
-    updatedLabel: 'آخر تحديث',
-    activateCtaPrefix: 'تفعيل كاش باك ',
-    activateCtaSuffix: '',
-    openCalcCta: 'افتح حاسبة الكاش باك',
-    checkEligibilityLink: 'تحقق من التراخيص والاستثناءات',
-    profileHeadingSuffix: 'ملف الوسيط والهيئات الرقابية',
-    foundedLabel: 'سنة التأسيس',
-    officialSiteLabel: 'الموقع الرسمي',
-    alternateNamesLabel: 'الأسماء السابقة / البديلة',
-    hqLabel: 'المقر الرئيسي',
-    rebateTableHeadingSuffix: 'جدول نسب الكاش باك حسب نوع الحساب',
-    assetClassCol: 'فئة الأصل',
-    calcHeadingSuffix: 'حاسبة الكاش باك',
-    calcSubPrefix: 'حرّك حجم التداول الشهري لمعاينة التوفير التقديري عبر حسابات ',
-    calcSubSuffix: '.',
-    calcAccountType: 'نوع الحساب',
-    calcRateStatus: 'حالة النسب الرسمية',
-    calcMonthlyEst: 'الكاش باك الشهري التقديري (نموذج $3/لوت)',
-    calcAnnualEst: 'الكاش باك السنوي التقديري',
-    calcCostBarTitle: 'مقارنة التكلفة الفعلية (أساس $7/لوت مقابل التكلفة الصافية بعد الكاش باك)',
-    calcStdCost: 'التكلفة القياسية للوسيط (بدون كاش باك)',
-    calcNetCost: 'التكلفة الصافية عبر RebateLab',
-    setupHeadingPrefix: 'كيفية تفعيل كاش باك ',
-    setupHeadingSuffix: ' (حساب جديد مقابل حالي)',
-    setupSubPrefix: 'اختر الخطوات المناسبة لحالة حسابك الحالي في ',
-    setupSubSuffix: '.',
-    tabNewPrefix: 'فتح حساب ',
-    tabNewSuffix: ' جديد',
-    tabExisting: 'حساب حالي (نقل رمز IB)',
-    opt1HeadingPrefix: 'الخيار 1: تسجيل حساب ',
-    opt1HeadingSuffix: ' جديد',
-    opt2HeadingPrefix: 'الخيار 2: ربط حساب ',
-    opt2HeadingMid: ' حالي',
-    partnerLinkLabel: 'رابط الشريك:',
-    partnerCtaPrefix: 'افتح حساب ',
-    partnerCtaSuffix: ' عبر رابط الشريك',
-    ibCodeLabel: 'رمز الشريك / IB:',
-    statusLabel: 'الحالة:',
-    sendToLabel: 'أرسل إلى:',
-    subjectLabel: 'الموضوع:',
-    emailLangNote: 'ملاحظة: يُنصح بإرسال نموذج البريد باللغة الإنجليزية أدناه لضمان أسرع معالجة من فريق الشركاء IB Desk.',
-    copyBtnLabel: 'نسخ نموذج البريد (بنقرة واحدة)',
-    copiedLabel: 'تم النسخ بنجاح!',
-    copyFallback: 'حدد النص وانسخه يدوياً',
-    conditionsHeadingSuffix: 'شروط الدفع والتراخيص والاستثناءات',
-    payoutScheduleLabel: 'جدول الدفع',
-    minWithdrawalLabel: 'الحد الأدنى للسحب',
-    withdrawalFeeLabel: 'رسوم السحب',
-    payoutMethodsLabel: 'وسائل الدفع',
-    eligibleEntitiesHeading: 'الهيئات الرقابية المؤهلة',
-    allRegulatorsPrefix: 'جميع هيئات الرقابة لمجموعة ',
-    allRegulatorsSuffix: ':',
-    restrictedRegionsHeading: 'المناطق المقيدة',
-    exclusionsHeading: 'استثناءات الكاش باك المهمة',
-    faqHeadingPrefix: 'الأسئلة الشائعة حول كاش باك ',
-    faqHeadingSuffix: '',
-    eeatHeading: 'التحقق التحريري والشفافية',
-    writtenBy: 'إعداد',
-    factCheckedBy: 'تدقيق البيانات',
-    authorName: 'فريق أبحاث RebateLab',
-    authorRole: 'محلل هياكل وسطاء الفوركس و IB',
-    authorBio: 'متخصص في هياكل حسابات عقود الفروقات وآليات كاش باك الشركاء وتدقيق التراخيص وتكاليف التنفيذ.',
-    reviewerName: 'عمليات بيانات RebateLab',
-    reviewerRole: 'التحقق من البيانات والامتثال',
-    reviewerBio: 'يدقق مواصفات حسابات الوسطاء والقيود الإقليمية وشروط الدفع استناداً إلى وثائق الشراكة الرسمية.',
-    adDisclosureLabel: 'إفصاح الشراكة:',
-    otherBrokersHeading: 'قارن وسطاء الفوركس الرئيسيين الآخرين',
-    serviceTypeLabel: 'استرداد عمولات الفوركس وكاش باك الشريك IB',
-    areaServedLabel: 'عالمياً (باستثناء المناطق المقيدة)',
-  },
-  ...UI_EXTRA,
 };

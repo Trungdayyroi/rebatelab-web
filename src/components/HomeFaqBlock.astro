@@ -1,63 +1,19 @@
 ---
-import type { Locale } from '../i18n/config';
-import { getHomeFaq } from '../i18n/home_faq';
-import Icon from './Icon.astro';
+import type { Locale } from '../data/schema';
+import { HOME_FAQ } from '../i18n/home_faq';
+import FaqSection from './FaqSection.astro';
 
 interface Props {
   locale: Locale;
 }
 
 const { locale } = Astro.props;
-const content = getHomeFaq(locale);
+const content = HOME_FAQ[locale];
 ---
 
-<section id="home-faq" aria-labelledby="home-faq-heading" class="space-y-8" data-reveal>
-  <!-- Compact 3-Metric Commitment Strip (Zero fake UI) -->
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-    {content.commitments.map((c) => (
-      <div class="card-glass rounded-2xl p-5 space-y-1.5">
-        <p dir="ltr" class="text-2xl font-bold text-lime tabular-mono ltr-isolate">{c.value}</p>
-        <p class="text-sm font-bold text-text">{c.label}</p>
-        <p class="text-xs text-muted leading-relaxed">{c.detail}</p>
-      </div>
-    ))}
-  </div>
-
-  <!-- Conversion-Barrier Interactive FAQ Accordion (Synced with FAQPage JSON-LD) -->
-  <div class="space-y-4">
-    <div>
-      <h2 id="home-faq-heading" class="text-2xl sm:text-3xl font-bold text-text">
-        {content.heading}
-      </h2>
-      <p class="mt-1.5 text-sm text-muted max-w-3xl">
-        {content.sub}
-      </p>
-    </div>
-
-    <div class="space-y-3" data-faq-accordion>
-      {content.faqs.map((item, idx) => (
-        <details
-          open={idx === 0}
-          class="group card-glass rounded-2xl overflow-hidden transition-colors open:border-lime/40"
-        >
-          <summary class="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer list-none select-none text-start hover:bg-elevated/50 transition-colors">
-            <h3 class="text-sm sm:text-base font-semibold text-text leading-snug">
-              {item.question}
-            </h3>
-            <span
-              aria-hidden="true"
-              class="inline-flex items-center justify-center w-7 h-7 rounded-lg border border-border bg-elevated text-lime shrink-0 transition-transform duration-200 group-open:rotate-180"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4">
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </span>
-          </summary>
-          <div class="px-5 pb-5 pt-1 border-t border-border/60 text-sm text-muted leading-relaxed">
-            {item.answer}
-          </div>
-        </details>
-      ))}
-    </div>
-  </div>
-</section>
+<FaqSection
+  heading={content.heading}
+  sub={content.sub}
+  faqs={content.faqs}
+  sectionId="home-faq"
+/>

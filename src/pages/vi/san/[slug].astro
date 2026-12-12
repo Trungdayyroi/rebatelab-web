@@ -1,0 +1,20 @@
+---
+import BrokerPageView from '../../../components/BrokerPageView.astro';
+import { getAllBrokers } from '../../../i18n/brokers';
+import type { BrokerData } from '../../../data/schema';
+
+export function getStaticPaths() {
+  return getAllBrokers().map((broker) => ({
+    params: { slug: broker.slug },
+    props: { broker },
+  }));
+}
+
+interface Props {
+  broker: BrokerData;
+}
+
+const { broker } = Astro.props;
+---
+
+<BrokerPageView broker={broker} locale="vi" />

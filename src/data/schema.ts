@@ -1,34 +1,54 @@
-export interface RebateRow {
-  assetClass: string;
-  rates: Record<string, string>;
+export type Locale = 'en' | 'vi';
+
+export type BrokerSlug = 'exness' | 'xm' | 'hfm';
+
+export type RouteKey =
+  | 'home'
+  | 'compare'
+  | 'ib-transfer'
+  | 'broker-exness'
+  | 'broker-xm'
+  | 'broker-hfm'
+  | 'tools'
+  | 'tool-rebate-calc'
+  | 'tool-position-size'
+  | 'tool-market-hours'
+  | 'about'
+  | 'contact'
+  | 'risk-disclaimer'
+  | 'privacy'
+  | 'terms'
+  | 'guides'
+  | 'guide-markup-trap'
+  | 'guide-xau-cost'
+  | 'guide-dns-access';
+
+export interface LocalizedText {
+  vi: string;
+  en: string;
 }
 
-export interface AccountCalcSpec {
-  calcMode: 'fixed' | 'spread_pct' | 'estimate' | 'on_request';
-  /** USD/lot for fixed/estimate, or percentage (e.g. 18 for 18%) for spread_pct, or 0 for on_request */
-  calcRatePerLot: number;
-  /** Typical spread/commission cost in USD per standard lot for accurate Net Cost comparison */
-  typicalSpreadUsdPerLot: number;
-  /** Short transparent note explaining what the calculator estimate represents */
-  calcNote: string;
+export interface BrokerAccountTier {
+  name: string;
+  spreadInfo: LocalizedText;
+  commissionInfo: LocalizedText;
+  xauRebateLabel: LocalizedText;
+  /** Numeric USD/lot estimate for XAU/USD calculator when applicable (0 if not rebate-eligible like Shares) */
+  calcXauRatePerLot: number;
+  /** Typical all-in trading cost (spread + commission) in USD/lot for Net Cost guard */
+  typicalCostUsdPerLot: number;
+  eligible: boolean;
+  note: LocalizedText;
 }
 
-export interface HeroCalcSpec {
-  calcMode: 'fixed' | 'spread_pct' | 'estimate';
-  /** Effective USD/lot used by the HeroVisualHub estimator */
-  ratePerLot: number;
-  /** Short transparent note displayed under the HeroVisualHub terminal chart */
-  note: string;
-}
-
-export interface ExistingAccountFlow {
-  supported: string;
-  channel: string;
+export interface BrokerExistingFlow {
+  supported: LocalizedText;
+  channel: LocalizedText;
   supportEmail: string;
-  steps: string[];
+  steps: { vi: string[]; en: string[] };
   emailSubject: string;
   emailTemplate: string;
-  fallbackNote: string;
+  fallbackNote: LocalizedText;
 }
 
 export interface BrokerFaq {
@@ -37,55 +57,81 @@ export interface BrokerFaq {
 }
 
 export interface BrokerData {
-  slug: string;
+  slug: BrokerSlug;
+  routeKey: 'broker-exness' | 'broker-xm' | 'broker-hfm';
   name: string;
   alternateNames: string[];
   officialUrl: string;
   foundedYear: number;
-  headquarters: string;
+  headquarters: LocalizedText;
   regulators: string[];
-  eligibleEntities: string[];
-  restrictedRegions: string[];
-  seoTitle: string;
-  metaDescription: string;
-  h1: string;
-  directAnswer: string;
-  overview: string;
-  accountTypes: string[];
-  rebateUnitNote: string;
-  rebateMatrix: RebateRow[];
-  /** SSOT calculator specifications keyed by accountType */
-  accountCalc: Record<string, AccountCalcSpec>;
-  /** SSOT hero estimator specification */
-  heroCalc: HeroCalcSpec;
-  partnerLink: string;
+  minDeposit: string;
+  maxLeverage: string;
+  platforms: string[];
   ibCode: string;
-  payoutFrequency: string;
-  payoutMethods: string;
+  partnerLinks: {
+    vi: string;
+    en: string;
+  };
+  /** SSOT XAU/USD rebate per standard lot from verified partner schedule */
+  xauRebatePerLot: number;
+  /** SSOT max rebate per standard lot depending on instrument */
+  maxRebatePerLot: number;
+  /** Typical reference XAU/USD spread cost in USD/lot (for Net Cost comparison) */
+  typicalXauSpreadUsd: number;
+  noMarkupHighlight: boolean;
+  noMarkupBadge: LocalizedText;
+  payoutSchedule: LocalizedText;
+  payoutWallet: LocalizedText;
   minWithdrawal: string;
   withdrawalFee: string;
-  exclusions: string[];
-  newAccountSteps: string[];
-  existingAccountFlow: ExistingAccountFlow;
-  faqs: BrokerFaq[];
+  accountTiers: BrokerAccountTier[];
+  eligibleEntities: string[];
+  restrictedRegions: { vi: string[]; en: string[] };
+  eligibleRules: { vi: string[]; en: string[] };
+  exclusionRules: { vi: string[]; en: string[] };
+  newAccountSteps: { vi: string[]; en: string[] };
+  existingAccountFlow: BrokerExistingFlow;
+  seo: {
+    vi: { title: string; description: string; h1: string; directAnswer: string; overview: string };
+    en: { title: string; description: string; h1: string; directAnswer: string; overview: string };
+  };
+  faqs: {
+    vi: BrokerFaq[];
+    en: BrokerFaq[];
+  };
+  datePublished: string;
   lastUpdated: string;
 }
 
 export interface SiteConfig {
   brandName: string;
+  domain: string;
   siteUrl: string;
   defaultOgImage: string;
   contactEmail: string;
-  author: {
-    name: string;
-    role: string;
-    bio: string;
+  responseHours: LocalizedText;
+  editorialDesk: {
+    name: LocalizedText;
+    role: LocalizedText;
+    bio: LocalizedText;
   };
-  reviewer: {
-    name: string;
-    role: string;
-    bio: string;
+  verificationDesk: {
+    name: LocalizedText;
+    role: LocalizedText;
+    bio: LocalizedText;
   };
-  advertisingDisclosure: string;
-  riskWarning: string;
+  advertisingDisclosure: LocalizedText;
+  riskWarning: LocalizedText;
+}
+
+export interface TickerBaseline {
+  updatedStamp: LocalizedText;
+  items: {
+    id: 'xauusd' | 'eurusd' | 'usdvnd';
+    label: string;
+    value: string;
+    changeText: string;
+    direction: 'up' | 'down' | 'flat';
+  }[];
 }

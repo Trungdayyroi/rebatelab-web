@@ -1,56 +1,45 @@
 ---
+import type { BrokerSlug } from '../data/schema';
+
 interface Props {
-  slug: string;
-  size?: 'sm' | 'md' | 'lg' | 'xl';
+  slug: BrokerSlug;
+  size?: 'sm' | 'md' | 'lg';
 }
 
 const { slug, size = 'md' } = Astro.props;
 
-const dims: Record<'sm' | 'md' | 'lg' | 'xl', { box: string; px: number }> = {
-  sm: { box: 'w-7 h-7 rounded-lg', px: 28 },
-  md: { box: 'w-10 h-10 rounded-xl', px: 40 },
-  lg: { box: 'w-12 h-12 rounded-xl', px: 48 },
-  xl: { box: 'w-14 h-14 rounded-2xl', px: 56 },
+const dims: Record<'sm' | 'md' | 'lg', { box: string; px: number }> = {
+  sm: { box: 'w-7 h-7 rounded-[4px]', px: 28 },
+  md: { box: 'w-9 h-9 rounded-[4px]', px: 36 },
+  lg: { box: 'w-12 h-12 rounded-[4px]', px: 48 },
 };
 
-const metaMap: Record<string, { file: string; alt: string; frame: string; imgClass: string }> = {
-  'exness-rebates': {
+const metaMap: Record<BrokerSlug, { file: string; alt: string; frame: string; imgClass: string }> = {
+  exness: {
     file: '/images/brokers/exness.png',
-    alt: 'Exness official logo',
-    frame: 'bg-[#FFCF01] border-[#FFCF01]/50 p-0.5',
-    imgClass: 'w-full h-full object-contain rounded-full',
+    alt: 'Exness logo',
+    frame: 'bg-[#FFCF01] border-[#E5E7EB] p-0.5',
+    imgClass: 'w-full h-full object-contain',
   },
-  'xm-rebates': {
+  xm: {
     file: '/images/brokers/xm.png',
-    alt: 'XM official logo',
-    frame: 'bg-[#090a08] border-border-soft overflow-hidden',
+    alt: 'XM logo',
+    frame: 'bg-[#111111] border-[#E5E7EB] overflow-hidden',
     imgClass: 'w-full h-full object-cover',
   },
-  'tickmill-rebates': {
-    file: '/images/brokers/tickmill.png',
-    alt: 'Tickmill official logo',
-    frame: 'bg-[#FFFFFF] border-border-soft p-1',
-    imgClass: 'w-full h-full object-contain',
-  },
-  'hfm-rebates': {
+  hfm: {
     file: '/images/brokers/hfm.png',
-    alt: 'HFM (HotForex) official logo',
-    frame: 'bg-[#1D1D1B] border-border-soft overflow-hidden',
+    alt: 'HFM (HotForex) logo',
+    frame: 'bg-[#1D1D1B] border-[#E5E7EB] overflow-hidden',
     imgClass: 'w-full h-full object-cover',
-  },
-  'vantage-rebates': {
-    file: '/images/brokers/vantage.svg',
-    alt: 'Vantage Markets official logo',
-    frame: 'bg-[#FFFFFF] border-border-soft p-1.5',
-    imgClass: 'w-full h-full object-contain',
   },
 };
 
 const d = dims[size];
-const m = metaMap[slug] ?? metaMap['exness-rebates'];
+const m = metaMap[slug];
 ---
 
-<span class={`inline-flex items-center justify-center shrink-0 border shadow-xs ${d.box} ${m.frame}`}>
+<span class={`inline-flex items-center justify-center shrink-0 border ${d.box} ${m.frame}`}>
   <img
     src={m.file}
     alt={m.alt}

@@ -1,70 +1,103 @@
 ---
+import type { Locale, RouteKey } from '../data/schema';
 import site from '../data/site.json';
-import { LOCALE_META, getLocalizedPath, type Locale } from '../i18n/config';
+import { LOCALE_META, getLocalizedPath } from '../i18n/config';
 import { NAV_LABELS } from '../i18n/nav';
 import { buildOrganizationNode } from '../data/orgSchema';
 
-interface Props {
-  kind: 'how-it-works' | 'tools' | 'support';
-  locale: Locale;
-  title: string;
-  description: string;
-  basePath: string;
-  breadcrumbName: string;
-  howToSteps?: { name: string; text: string }[];
-  appDescription?: string;
-  faqs?: { question: string; answer: string }[];
+interface BreadcrumbItem {
+  name: string;
+  href: string;
 }
 
-const { kind, locale, title, description, basePath, breadcrumbName, howToSteps, appDescription, faqs } = Astro.props;
+interface Props {
+  kind: 'home' | 'compare' | 'ib-transfer' | 'tools-hub' | 'tool' | 'about' | 'contact' | 'legal' | 'guides-hub' | 'article';
+  locale: Locale;
+  routeKey: RouteKey;
+  title: string;
+  description: string;
+  dateModified?: string;
+  datePublished?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  faqs?: { question: string; answer: string }[];
+  appDescription?: string;
+}
+
+const {
+  kind,
+  locale,
+  routeKey,
+  title,
+  description,
+  dateModified = '2026-12-12',
+  datePublished = '2026-12-01',
+  breadcrumbs = [],
+  faqs = [],
+  appDescription,
+} = Astro.props;
+
 const htmlLang = LOCALE_META[locale].htmlLang;
 const nav = NAV_LABELS[locale];
 const origin = site.siteUrl.replace(/\/$/, '');
-const homeUrl = `${origin}${getLocalizedPath(locale, '/')}`;
-const pageUrl = `${origin}${getLocalizedPath(locale, basePath)}`;
+const homeUrl = `${origin}${getLocalizedPath(locale, 'home')}`;
+const pageUrl = `${origin}${getLocalizedPath(locale, routeKey)}`;
 const orgId = `${origin}/#organization`;
 const webpageId = `${pageUrl}#webpage`;
 const breadcrumbId = `${pageUrl}#breadcrumb`;
 
-const graph: Record<string, unknown>[] = [
-  {
-    '@type': kind === 'support' ? 'ContactPage' : 'WebPage',
-    '@id': webpageId,
+const pageType =
+  kind === 'contact'
+    ? 'ContactPage'
+    : kind === 'about'
+      ? 'AboutPage'
+      : kind === 'compare' || kind === 'tools-hub' || kind === 'guides-hub'
+        ? 'CollectionPage'
+        : 'WebPage';
+
+const graph: Record<string, unknown>[] = [buildOrganizationNode()];
+
+if (kind === 'home') {
+  graph.push({
+    '@type': 'WebSite',
+    '@id': `${pageUrl}#website`,
     url: pageUrl,
-    name: title,
+    name: site.brandName,
     description,
     inLanguage: htmlLang,
-    isPartOf: { '@id': orgId },
-    breadcrumb: { '@id': breadcrumbId },
-  },
-  {
+    publisher: { '@id': orgId },
+  });
+}
+
+graph.push({
+  '@type': pageType,
+  '@id': webpageId,
+  url: pageUrl,
+  name: title,
+  description,
+  inLanguage: htmlLang,
+  datePublished,
+  dateModified,
+  isPartOf: { '@id': orgId },
+  ...(breadcrumbs.length > 0 ? { breadcrumb: { '@id': breadcrumbId } } : {}),
+});
+
+if (breadcrumbs.length > 0) {
+  graph.push({
     '@type': 'BreadcrumbList',
     '@id': breadcrumbId,
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: nav.home, item: homeUrl },
-      { '@type': 'ListItem', position: 2, name: breadcrumbName, item: pageUrl },
+      ...breadcrumbs.map((b, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 2,
+        name: b.name,
+        item: b.href.startsWith('http') ? b.href : `${origin}${b.href}`,
+      })),
     ],
-  },
-  buildOrganizationNode(),
-];
-
-if (kind === 'how-it-works' && howToSteps && howToSteps.length > 0) {
-  graph.push({
-    '@type': 'HowTo',
-    '@id': `${pageUrl}#howto`,
-    name: title,
-    description,
-    inLanguage: htmlLang,
-    step: howToSteps.map((s, idx) => ({
-      '@type': 'HowToStep',
-      position: idx + 1,
-      name: s.name,
-      text: s.text,
-    })),
   });
 }
 
-if (kind === 'tools') {
+if (kind === 'tool') {
   graph.push({
     '@type': 'WebApplication',
     '@id': `${pageUrl}#webapp`,
@@ -74,16 +107,28 @@ if (kind === 'tools') {
     operatingSystem: 'Web',
     inLanguage: htmlLang,
     description: appDescription || description,
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'USD',
-    },
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     provider: { '@id': orgId },
   });
 }
 
-if (kind === 'support' && faqs && faqs.length > 0) {
+if (kind === 'article') {
+  graph.push({
+    '@type': 'Article',
+    '@id': `${pageUrl}#article`,
+    headline: title,
+    description,
+    inLanguage: htmlLang,
+    datePublished,
+    dateModified,
+    author: { '@id': orgId },
+    publisher: { '@id': orgId },
+    mainEntityOfPage: { '@id': webpageId },
+    image: `${origin}${site.defaultOgImage}`,
+  });
+}
+
+if (faqs.length > 0) {
   graph.push({
     '@type': 'FAQPage',
     '@id': `${pageUrl}#faq`,

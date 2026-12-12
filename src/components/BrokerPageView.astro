@@ -1,19 +1,20 @@
 ---
+import type { BrokerData, Locale } from '../data/schema';
+import { getAllBrokers } from '../i18n/brokers';
+import { getLocalizedPath } from '../i18n/config';
+import { NAV_LABELS } from '../i18n/nav';
+import { UI } from '../i18n/ui';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BrokerSchema from './BrokerSchema.astro';
 import BrokerBadge from './BrokerBadge.astro';
+import BrokerSidebarCard from './BrokerSidebarCard.astro';
+import MobileStickyCta from './MobileStickyCta.astro';
 import RebateTable from './RebateTable.astro';
-import RebateCalculator from './RebateCalculator.astro';
 import AccountSetupTabs from './AccountSetupTabs.astro';
+import RebateCalculator from './RebateCalculator.astro';
 import ConditionsBlock from './ConditionsBlock.astro';
 import FaqSection from './FaqSection.astro';
 import EeatFooterBlock from './EeatFooterBlock.astro';
-import Icon from './Icon.astro';
-import site from '../data/site.json';
-import { getLocalizedPath, type Locale } from '../i18n/config';
-import { UI } from '../i18n/ui';
-import { getLocalizedBrokers } from '../i18n/brokers';
-import type { BrokerData } from '../data/schema';
 
 interface Props {
   broker: BrokerData;
@@ -22,152 +23,199 @@ interface Props {
 
 const { broker, locale } = Astro.props;
 const ui = UI[locale];
-const allBrokers = getLocalizedBrokers(locale);
-const otherBrokers = allBrokers.filter((b) => b.slug !== broker.slug);
-const basePath = `/brokers/${broker.slug}/`;
-const homeHref = getLocalizedPath(locale, '/');
+const nav = NAV_LABELS[locale];
+const seo = broker.seo[locale];
+const otherBrokers = getAllBrokers().filter((b) => b.slug !== broker.slug);
+const homeHref = getLocalizedPath(locale, 'home');
+const compareHref = getLocalizedPath(locale, 'compare');
 ---
 
 <BaseLayout
-  title={broker.seoTitle}
-  description={broker.metaDescription}
-  basePath={basePath}
+  title={seo.title}
+  description={seo.description}
+  routeKey={broker.routeKey}
   locale={locale}
   ogType="article"
+  hasMobileStickyBar={true}
 >
-  <BrokerSchema slot="head" broker={broker} site={site} locale={locale} />
+  <BrokerSchema slot="head" broker={broker} locale={locale} />
 
-  <div class="relative overflow-hidden bg-tech-grid border-b border-border">
-    <div aria-hidden="true" class="pointer-events-none absolute -top-24 -start-24 w-96 h-96 rounded-full bg-lime blur-[120px]" style="opacity: var(--rl-ambient-opacity)"></div>
-    <div aria-hidden="true" class="pointer-events-none absolute top-10 -end-24 w-96 h-96 rounded-full bg-mint blur-[120px]" style="opacity: var(--rl-ambient-opacity)"></div>
-
-    <div class="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6">
-      <nav aria-label="Breadcrumb" class="text-xs text-muted">
-        <ol class="flex flex-wrap items-center gap-2">
-          <li><a href={homeHref} class="hover:text-lime transition-colors">{ui.navHome}</a></li>
+  <div class="max-w-[1140px] mx-auto px-4 py-4 sm:py-5 space-y-4">
+    <!-- Breadcrumb Row (Level 2 points to REAL /vi/so-sanh-hoan-phi/ or /compare/ page — 0 fragments!) -->
+    <div class="flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#5F5F5F] pb-2 border-b border-[#E5E7EB]">
+      <nav aria-label="Breadcrumb">
+        <ol class="flex flex-wrap items-center gap-1.5">
+          <li><a href={homeHref} class="text-[#0B75B1] hover:underline">{nav.home}</a></li>
           <li aria-hidden="true">/</li>
-          <li><a href={`${homeHref}#choose-broker`} class="hover:text-lime transition-colors">{ui.navBrokers}</a></li>
+          <li><a href={compareHref} class="text-[#0B75B1] hover:underline">{nav.compare}</a></li>
           <li aria-hidden="true">/</li>
-          <li aria-current="page" class="font-medium text-text">{broker.h1}</li>
+          <li aria-current="page" class="font-semibold text-[#1C1C1C]">{broker.name}</li>
         </ol>
       </nav>
+      <span class="tabular-mono text-[11px] text-[#767676]">
+        {ui.updatedLabel}: <time datetime={broker.lastUpdated}>{broker.lastUpdated}</time>
+      </span>
+    </div>
 
-      <header class="space-y-5">
-        <div class="flex items-center gap-3.5">
-          <BrokerBadge slug={broker.slug} size="lg" />
-          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-text">
-            {broker.h1}
-          </h1>
-        </div>
-
-        <!-- Direct Answer 45-60 words Summary Box -->
-        <div class="card-glass rounded-2xl border-lime/35 p-5 space-y-2.5">
-          <div class="flex items-center justify-between gap-2 border-b border-border pb-2 text-xs tabular-mono text-lime">
-            <span class="inline-flex items-center gap-1.5">
-              <Icon name="terminal" class="w-3.5 h-3.5" />
-              {broker.name} — {ui.summaryLabelSuffix}
-            </span>
-            <span class="text-muted">
-              {ui.updatedLabel} <span dir="ltr" class="ltr-isolate">{broker.lastUpdated}</span>
-            </span>
+    <!-- CafeF 2-Column Money Page Layout (70% Deep Content / 30% Sticky Backcom Conversion Engine) -->
+    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_336px] gap-6 items-start">
+      <!-- LEFT COLUMN (~70%) -->
+      <article class="space-y-5 min-w-0">
+        <!-- 1. Broker Executive Profile & Direct Answer Summary -->
+        <header class="cf-panel p-4 sm:p-5 space-y-3.5 border-t-[3px] border-t-[#004370]">
+          <div class="flex items-start gap-3">
+            <BrokerBadge slug={broker.slug} size="lg" />
+            <div class="space-y-1 min-w-0">
+              <h1 class="text-[21px] sm:text-[25px] font-bold tracking-tight leading-[1.25] text-[#1C1C1C]">
+                {seo.h1}
+              </h1>
+              <p class="text-[12px] text-[#5F5F5F]">
+                <a
+                  href="#account-setup"
+                  data-jump-existing
+                  class="font-semibold text-[#0B75B1] hover:underline"
+                >
+                  {ui.existingQuickJump}
+                </a>
+              </p>
+            </div>
           </div>
-          <p class="text-sm sm:text-base text-text leading-relaxed">
-            {broker.directAnswer}
-          </p>
+
+          <!-- Direct Answer Summary Box (45-60 words GEO ready) -->
+          <div class="rounded-[4px] border-l-4 border-[#0E8A38] bg-[#F8FAFC] px-3.5 py-3 text-[14px] text-[#1C1C1C] leading-relaxed">
+            {seo.directAnswer}
+          </div>
+
+          <p class="text-[13px] text-[#5F5F5F] leading-relaxed">{seo.overview}</p>
+
+          <!-- Compact 1-Row Hairline Specs Bar -->
+          <dl class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-3 border-t border-[#EEEEEE] text-[12px]">
+            <div>
+              <dt class="text-[11px] text-[#767676] uppercase">{ui.foundedLabel}</dt>
+              <dd class="mt-0.5 tabular-mono font-bold text-[#1C1C1C]">{broker.foundedYear}</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] text-[#767676] uppercase">{ui.regulatorsLabel}</dt>
+              <dd class="mt-0.5 font-semibold text-[#1C1C1C] truncate">{broker.regulators.slice(0, 3).join(', ')}</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] text-[#767676] uppercase">{ui.minDepositLabel}</dt>
+              <dd class="mt-0.5 tabular-mono font-bold text-[#1C1C1C]">{broker.minDeposit}</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] text-[#767676] uppercase">{ui.leverageLabel}</dt>
+              <dd class="mt-0.5 tabular-mono font-bold text-[#1C1C1C]">{broker.maxLeverage}</dd>
+            </div>
+          </dl>
+        </header>
+
+        <!-- Mobile Immediate Conversion Box Right Under H1 (Matches Blueprint 4.3B Mobile Spec) -->
+        <div class="lg:hidden">
+          <BrokerSidebarCard broker={broker} locale={locale} />
         </div>
 
-        <div class="flex flex-wrap items-center gap-3 pt-1">
-          <a
-            href="#account-setup"
-            class="btn-cta-lime inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm"
-          >
-            <span>{ui.activateCtaPrefix}{broker.name}{ui.activateCtaSuffix}</span>
-            <Icon name="arrow-right" class="w-4 h-4 rtl:rotate-180" />
-          </a>
-          <a
-            href="#rebate-calculator"
-            class="inline-flex items-center gap-2 rounded-xl border border-border bg-elevated px-5 py-2.5 text-sm font-semibold text-text hover:border-lime/50 transition-colors"
-          >
-            <Icon name="calculator" class="w-4 h-4 text-lime" />
-            <span>{ui.openCalcCta}</span>
-          </a>
-          <a
-            href="#conditions-exclusions"
-            class="text-sm font-medium text-muted hover:text-lime underline underline-offset-4 px-2 py-1 transition-colors"
-          >
-            {ui.checkEligibilityLink}
-          </a>
+        <!-- 2. Rebate Table & Account Tiers (0% Markup) -->
+        <RebateTable broker={broker} locale={locale} />
+
+        <!-- 3. 2-Tab Activation Guide (New Account / Existing Account IB Transfer) + Verification Form -->
+        <AccountSetupTabs broker={broker} locale={locale} />
+
+        <!-- 4. Broker-Specific SSOT Rebate & Net Cost Calculator -->
+        <RebateCalculator broker={broker} locale={locale} />
+
+        <!-- 5. Eligibility Conditions & Exclusions (2-Column Hairline) -->
+        <ConditionsBlock broker={broker} locale={locale} />
+
+        <!-- 6. Deep Broker FAQ Accordion (Synced with FAQPage JSON-LD) -->
+        <FaqSection
+          heading={`${ui.faqSectionTitle} — ${broker.name}`}
+          faqs={broker.faqs[locale]}
+          sectionId="faq"
+        />
+
+        <!-- 7. E-E-A-T Data Verification & Independent Disclosure -->
+        <EeatFooterBlock locale={locale} lastUpdated={broker.lastUpdated} />
+      </article>
+
+      <!-- RIGHT STICKY SIDEBAR (~30% / 336px) -->
+      <div class="space-y-4 lg:sticky lg:top-[58px]">
+        <!-- A. Desktop Sticky Conversion Card -->
+        <div class="hidden lg:block">
+          <BrokerSidebarCard broker={broker} locale={locale} />
         </div>
-      </header>
+
+        <!-- B. On-This-Page Quick Table of Contents -->
+        <nav aria-label={ui.tocTitle} class="cf-panel p-4 space-y-2 hidden lg:block">
+          <p class="text-[12px] font-bold uppercase tracking-wider text-[#1C1C1C] border-b border-[#EEEEEE] pb-1.5">
+            {ui.tocTitle}
+          </p>
+          <ul class="space-y-1.5 text-[13px] text-[#0B75B1]">
+            <li><a href="#rebate-rates" class="hover:underline">{ui.tocRates}</a></li>
+            <li><a href="#account-setup" class="hover:underline">{ui.tocSetup}</a></li>
+            <li><a href="#rebate-calculator" class="hover:underline">{ui.tocCalc}</a></li>
+            <li><a href="#conditions-exclusions" class="hover:underline">{ui.tocConditions}</a></li>
+            <li><a href="#faq" class="hover:underline">{ui.tocFaq}</a></li>
+          </ul>
+        </nav>
+
+        <!-- C. Quick Compare the Other 2 Brokers -->
+        <section class="cf-panel p-4 space-y-2.5">
+          <h2 class="text-[13px] font-bold uppercase tracking-wider text-[#1C1C1C] border-b border-[#EEEEEE] pb-1.5">
+            {ui.otherBrokersTitle}
+          </h2>
+          <div class="divide-y divide-[#EEEEEE]">
+            {otherBrokers.map((other) => (
+              <a
+                href={getLocalizedPath(locale, other.routeKey)}
+                class="py-2.5 first:pt-0.5 last:pb-0 flex items-center justify-between gap-2 group"
+              >
+                <div class="flex items-center gap-2 min-w-0">
+                  <BrokerBadge slug={other.slug} size="sm" />
+                  <div class="min-w-0">
+                    <p class="text-[13px] font-bold text-[#1C1C1C] group-hover:text-[#0B75B1]">{other.name}</p>
+                    <p class="text-[11px] text-[#767676] truncate">IB: {other.ibCode}</p>
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <p class="tabular-mono text-[13px] font-bold text-[#16803C]">${other.xauRebatePerLot.toFixed(2)}/lot</p>
+                  <p class="text-[10px] text-[#767676] tabular-mono">{ui.upToPrefix}${other.maxRebatePerLot.toFixed(2)}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+          <a
+            href={compareHref}
+            class="block text-center text-[12px] font-semibold text-[#0B75B1] hover:underline pt-1.5 border-t border-[#EEEEEE]"
+          >
+            {ui.compareSectionLink}
+          </a>
+        </section>
+      </div>
     </div>
   </div>
 
-  <article class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
-    <section aria-labelledby="overview-heading" class="card-glass spotlight-card rounded-2xl p-6 space-y-4">
-      <h2 id="overview-heading" class="text-xl font-bold text-text">
-        {broker.name} — {ui.profileHeadingSuffix}
-      </h2>
-      <p class="text-sm text-muted leading-relaxed">{broker.overview}</p>
-      <dl class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 border-t border-border text-sm">
-        <div>
-          <dt class="text-xs font-semibold uppercase tracking-wider text-muted">{ui.foundedLabel}</dt>
-          <dd dir="ltr" class="mt-1 font-medium text-text tabular-mono ltr-isolate">{broker.foundedYear}</dd>
-        </div>
-        <div>
-          <dt class="text-xs font-semibold uppercase tracking-wider text-muted">{ui.officialSiteLabel}</dt>
-          <dd class="mt-1">
-            <a
-              href={broker.officialUrl}
-              rel="noopener noreferrer"
-              target="_blank"
-              dir="ltr"
-              class="font-medium text-lime hover:underline tabular-mono ltr-isolate"
-            >
-              {broker.officialUrl}
-            </a>
-          </dd>
-        </div>
-        <div>
-          <dt class="text-xs font-semibold uppercase tracking-wider text-muted">
-            {broker.alternateNames.length > 0 ? ui.alternateNamesLabel : ui.hqLabel}
-          </dt>
-          <dd class="mt-1 font-medium text-text">
-            {broker.alternateNames.length > 0 ? broker.alternateNames.join(', ') : broker.headquarters}
-          </dd>
-        </div>
-      </dl>
-    </section>
-
-    <RebateTable broker={broker} locale={locale} />
-
-    <RebateCalculator broker={broker} locale={locale} />
-
-    <AccountSetupTabs broker={broker} locale={locale} />
-
-    <ConditionsBlock broker={broker} locale={locale} />
-
-    <FaqSection broker={broker} locale={locale} />
-
-    <EeatFooterBlock broker={broker} locale={locale} />
-
-    <section aria-labelledby="other-brokers-heading" class="space-y-4 pt-2" data-reveal>
-      <h2 id="other-brokers-heading" class="text-xl font-bold text-text">
-        {ui.otherBrokersHeading}
-      </h2>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        {otherBrokers.map((other) => (
-          <a
-            href={getLocalizedPath(locale, `/brokers/${other.slug}/`)}
-            class="card-glass spotlight-card rounded-2xl p-4 flex items-center gap-3"
-          >
-            <BrokerBadge slug={other.slug} size="md" />
-            <div>
-              <p class="font-semibold text-text text-sm">{other.h1}</p>
-              <p class="text-xs text-muted">{other.accountTypes.join(' · ')}</p>
-            </div>
-          </a>
-        ))}
-      </div>
-    </section>
-  </article>
+  <!-- Mobile 56px Compact Sticky Bottom Bar -->
+  <MobileStickyCta broker={broker} locale={locale} />
 </BaseLayout>
+
+<script>
+  // Bind copy buttons inside BrokerSidebarCard & MobileStickyCta
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-code]').forEach((btn) => {
+    if (btn.dataset.copyBound === '1') return;
+    btn.dataset.copyBound = '1';
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copyCode || '';
+      const span = btn.querySelector('span');
+      const orig = span ? span.textContent : '';
+      try {
+        await navigator.clipboard.writeText(text);
+        if (span) span.textContent = btn.dataset.copiedText || 'Copied';
+        setTimeout(() => {
+          if (span && orig) span.textContent = orig;
+        }, 1600);
+      } catch {
+        // ignore clipboard denial
+      }
+    });
+  });
+</script>

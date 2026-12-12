@@ -1,0 +1,29 @@
+{
+  "updatedStamp": {
+    "vi": "Cập nhật: 12/2026 · 0% Markup",
+    "en": "Updated: 12/2026 · 0% Markup"
+  },
+  "items": [
+    {
+      "id": "xauusd",
+      "label": "XAU/USD",
+      "value": "2,684.50",
+      "changeText": "+0.38%",
+      "direction": "up"
+    },
+    {
+      "id": "eurusd",
+      "label": "EUR/USD",
+      "value": "1.0542",
+      "changeText": "+0.12%",
+      "direction": "up"
+    },
+    {
+      "id": "usdvnd",
+      "label": "USD/VND",
+      "value": "25,420",
+      "changeText": "+0.04%",
+      "direction": "flat"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+---
+import type { BrokerData, Locale } from '../data/schema';
+import { getBrokerPartnerLink } from '../i18n/brokers';
+import { UI } from '../i18n/ui';
+import Icon from './Icon.astro';
+
+interface Props {
+  broker: BrokerData;
+  locale: Locale;
+}
+
+const { broker, locale } = Astro.props;
+const ui = UI[locale];
+const extLink = getBrokerPartnerLink(broker, locale);
+---
+
+<aside class="cf-panel overflow-hidden">
+  <!-- Top Navy Official Header -->
+  <div class="bg-[#004370] text-white px-4 py-2.5 flex items-center justify-between gap-2">
+    <span class="text-[11px] font-bold uppercase tracking-[0.03em]">
+      {ui.sidebarOfficialLabel}
+    </span>
+    <span class="inline-flex items-center gap-1 rounded-[2px] bg-[#0E8A38] px-1.5 py-0.5 text-[10px] font-bold text-white">
+      0% MKP
+    </span>
+  </div>
+
+  <div class="p-4 space-y-3.5">
+    <!-- Hero Gold Rebate Number -->
+    <div class="rounded-[4px] border border-[#BBF7D0] bg-[#ECFDF3] p-3 text-center space-y-1">
+      <p class="text-[12px] font-semibold text-[#333333]">{ui.sidebarXauHeading}</p>
+      <p class="tabular-mono text-[28px] font-bold text-[#16803C] leading-none">
+        ${broker.xauRebatePerLot.toFixed(2)}<span class="text-[14px] font-semibold text-[#5F5F5F]"> / lot</span>
+      </p>
+      <p class="text-[12px] font-medium text-[#333333]">
+        {ui.sidebarMaxHeading}:{' '}
+        <strong class="tabular-mono text-[#1C1C1C]">
+          {ui.upToPrefix}${broker.maxRebatePerLot.toFixed(2)}/lot
+        </strong>
+      </p>
+    </div>
+
+    <!-- Payout Key Facts -->
+    <dl class="divide-y divide-[#EEEEEE] text-[12px]">
+      <div class="py-1.5 flex items-center justify-between gap-2">
+        <dt class="text-[#5F5F5F]">{ui.sidebarAutoPayoutHeading}</dt>
+        <dd class="font-semibold text-[#1C1C1C] text-right">{broker.payoutSchedule[locale]}</dd>
+      </div>
+      <div class="py-1.5 flex items-center justify-between gap-2">
+        <dt class="text-[#5F5F5F]">{ui.sidebarWalletHeading}</dt>
+        <dd class="font-semibold text-[#1C1C1C] text-right">{broker.payoutWallet[locale]}</dd>
+      </div>
+      <div class="py-1.5 flex items-center justify-between gap-2">
+        <dt class="text-[#5F5F5F]">{ui.minWithdrawLabel} / {ui.feeLabel}</dt>
+        <dd class="tabular-mono font-bold text-[#16803C]">{broker.minWithdrawal} · {broker.withdrawalFee}</dd>
+      </div>
+    </dl>
+
+    <!-- 1-Tap IB Code Copy Box -->
+    <div class="space-y-1">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-[#5F5F5F]">
+        {ui.sidebarPartnerCodeLabel}
+      </p>
+      <div class="flex items-center justify-between gap-2 rounded-[4px] border border-[#D6D8DB] bg-[#F8FAFC] px-3 py-2">
+        <code class="tabular-mono text-[15px] font-bold text-[#004370]">{broker.ibCode}</code>
+        <button
+          type="button"
+          data-copy-code={broker.ibCode}
+          data-copied-text={ui.copiedLabel}
+          class="inline-flex items-center gap-1 rounded-[3px] bg-[#004370] hover:bg-[#003152] text-white px-2.5 py-1 text-[11px] font-semibold cursor-pointer transition-colors"
+        >
+          <Icon name="copy" class="w-3.5 h-3.5" />
+          <span>{ui.copyLabel}</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 2 Conversion CTAs (New vs Existing) -->
+    <div class="space-y-2 pt-0.5">
+      <a
+        href={extLink}
+        target="_blank"
+        rel="nofollow sponsored noopener noreferrer"
+        class="btn-cf-cta w-full py-2.5 px-3 text-[13px]"
+      >
+        {ui.sidebarOpenCta}
+      </a>
+      <a
+        href="#account-setup"
+        data-jump-existing
+        class="btn-cf-outline w-full py-2 px-3 text-[12px]"
+      >
+        {ui.sidebarExistingCta}
+      </a>
+    </div>
+
+    <p class="text-[11px] text-[#767676] leading-snug pt-2 border-t border-[#EEEEEE]">
+      {ui.sidebarDisclosureShort}
+    </p>
+  </div>
+</aside>

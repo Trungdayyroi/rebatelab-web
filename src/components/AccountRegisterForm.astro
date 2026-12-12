@@ -1,48 +1,55 @@
 ---
-import type { Locale } from '../i18n/config';
+import type { Locale } from '../data/schema';
+import site from '../data/site.json';
 import { FORM_STRINGS } from '../i18n/form';
 import Icon from './Icon.astro';
 
 interface Props {
   locale: Locale;
-  defaultBroker?: string;
+  defaultBroker?: 'Exness' | 'XM' | 'HFM';
   compact?: boolean;
 }
 
 const { locale, defaultBroker = 'Exness', compact = false } = Astro.props;
 const t = FORM_STRINGS[locale];
-const endpoint = (import.meta.env.PUBLIC_FORM_ENDPOINT || '').trim();
-const brokerOptions = ['Exness', 'XM', 'Tickmill', 'HFM', 'Vantage'];
-const formId = compact ? 'broker-register-form' : 'register-form';
+const brokerOptions: ('Exness' | 'XM' | 'HFM')[] = ['Exness', 'XM', 'HFM'];
+const formId = compact ? 'broker-verify-form' : 'account-verify-form';
+const customEndpoint = (import.meta.env.PUBLIC_FORM_ENDPOINT || '').trim();
+const endpoint = customEndpoint || '/api/register';
 ---
 
 <section
   id={formId}
   aria-labelledby={`${formId}-heading`}
-  class={`rounded-2xl border border-lime/30 bg-well/90 ${compact ? 'p-5' : 'card-glass p-6 sm:p-8'} space-y-4`}
-  data-register-form-wrap
+  class="rounded-[4px] border border-[#D6D8DB] bg-[#F8FAFC] p-4 sm:p-5 space-y-4"
+  data-verify-form-wrap
   data-endpoint={endpoint}
-  data-success-msg={t.successMsg}
-  data-mailto-msg={t.mailtoOpenedMsg}
+  data-locale={locale}
+  data-contact-email={site.contactEmail}
+  data-submit-text={t.submitBtn}
+  data-submitting-text={t.submittingBtn}
+  data-delivered-msg={t.deliveredMsg}
+  data-copied-manual={t.copiedManualBtn}
+  data-copy-manual={t.copyManualBtn}
 >
   <div class="space-y-1">
-    <h3 id={`${formId}-heading`} class={`${compact ? 'text-lg' : 'text-xl sm:text-2xl'} font-bold text-text`}>
+    <h3 id={`${formId}-heading`} class="text-[16px] sm:text-[17px] font-bold text-[#004370]">
       {t.heading}
     </h3>
-    <p class="text-xs sm:text-sm text-muted leading-relaxed">{t.sub}</p>
+    <p class="text-[13px] text-[#5F5F5F] leading-relaxed">{t.sub}</p>
   </div>
 
-  <form class="space-y-4" data-account-register-form>
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+  <form class="space-y-3" data-verify-form>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
       <div>
-        <label for={`${formId}-broker`} class="block text-xs font-semibold text-muted mb-1">
+        <label for={`${formId}-broker`} class="block text-[12px] font-semibold text-[#333333] mb-1">
           {t.brokerLabel}
         </label>
         <select
           id={`${formId}-broker`}
           name="broker"
           required
-          class="w-full rounded-xl border border-border bg-elevated px-3.5 py-2.5 text-sm text-text focus:border-lime focus:outline-none"
+          class="w-full rounded-[4px] border border-[#D6D8DB] bg-white px-3 py-2 text-[14px] text-[#1C1C1C] focus:border-[#004370] focus:outline-none"
         >
           {brokerOptions.map((b) => (
             <option value={b} selected={b === defaultBroker}>{b}</option>
@@ -51,7 +58,7 @@ const formId = compact ? 'broker-register-form' : 'register-form';
       </div>
 
       <div>
-        <label for={`${formId}-account`} class="block text-xs font-semibold text-muted mb-1">
+        <label for={`${formId}-account`} class="block text-[12px] font-semibold text-[#333333] mb-1">
           {t.accountIdLabel}
         </label>
         <input
@@ -59,14 +66,15 @@ const formId = compact ? 'broker-register-form' : 'register-form';
           name="account_id"
           type="text"
           required
-          dir="ltr"
+          minlength="3"
+          maxlength="40"
           placeholder={t.accountIdPlaceholder}
-          class="w-full rounded-xl border border-border bg-elevated px-3.5 py-2.5 text-sm text-text tabular-mono focus:border-lime focus:outline-none"
+          class="w-full rounded-[4px] border border-[#D6D8DB] bg-white px-3 py-2 text-[14px] text-[#1C1C1C] tabular-mono focus:border-[#004370] focus:outline-none"
         />
       </div>
 
       <div>
-        <label for={`${formId}-email`} class="block text-xs font-semibold text-muted mb-1">
+        <label for={`${formId}-email`} class="block text-[12px] font-semibold text-[#333333] mb-1">
           {t.emailLabel}
         </label>
         <input
@@ -74,128 +82,228 @@ const formId = compact ? 'broker-register-form' : 'register-form';
           name="email"
           type="email"
           required
-          dir="ltr"
           placeholder={t.emailPlaceholder}
-          class="w-full rounded-xl border border-border bg-elevated px-3.5 py-2.5 text-sm text-text focus:border-lime focus:outline-none"
+          class="w-full rounded-[4px] border border-[#D6D8DB] bg-white px-3 py-2 text-[14px] text-[#1C1C1C] focus:border-[#004370] focus:outline-none"
         />
       </div>
 
       <div>
-        <label for={`${formId}-telegram`} class="block text-xs font-semibold text-muted mb-1">
-          {t.telegramLabel}
+        <label for={`${formId}-type`} class="block text-[12px] font-semibold text-[#333333] mb-1">
+          {t.typeLabel}
         </label>
-        <input
-          id={`${formId}-telegram`}
-          name="telegram"
-          type="text"
-          dir="ltr"
-          placeholder={t.telegramPlaceholder}
-          class="w-full rounded-xl border border-border bg-elevated px-3.5 py-2.5 text-sm text-text focus:border-lime focus:outline-none"
-        />
+        <select
+          id={`${formId}-type`}
+          name="request_type"
+          class="w-full rounded-[4px] border border-[#D6D8DB] bg-white px-3 py-2 text-[14px] text-[#1C1C1C] focus:border-[#004370] focus:outline-none"
+        >
+          <option value="new">{t.typeNew}</option>
+          <option value="transfer">{t.typeTransfer}</option>
+          <option value="high-volume">{t.typeHighVol}</option>
+        </select>
       </div>
     </div>
 
     <div>
-      <label for={`${formId}-type`} class="block text-xs font-semibold text-muted mb-1">
-        {t.typeLabel}
+      <label for={`${formId}-note`} class="block text-[12px] font-semibold text-[#333333] mb-1">
+        {t.noteLabel}
       </label>
-      <select
-        id={`${formId}-type`}
-        name="request_type"
-        data-request-type-select
-        class="w-full rounded-xl border border-border bg-elevated px-3.5 py-2.5 text-sm text-text focus:border-lime focus:outline-none"
-      >
-        <option value="standard">{t.typeStandard}</option>
-        <option value="vip">{t.typeVip}</option>
-      </select>
+      <input
+        id={`${formId}-note`}
+        name="note"
+        type="text"
+        maxlength="300"
+        placeholder={t.notePlaceholder}
+        class="w-full rounded-[4px] border border-[#D6D8DB] bg-white px-3 py-2 text-[13px] text-[#1C1C1C] focus:border-[#004370] focus:outline-none"
+      />
     </div>
 
     <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
       <button
         type="submit"
-        class="btn-cta-lime inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm cursor-pointer"
+        data-submit-btn
+        class="btn-cf-cta px-4 py-2.5 text-[13px]"
       >
         <span>{t.submitBtn}</span>
-        <Icon name="arrow-right" class="w-4 h-4 rtl:rotate-180" />
+        <Icon name="arrow-right" class="w-4 h-4" />
       </button>
 
-      <p class="text-xs text-muted">
-        {t.mailtoFallback}{' '}
+      <p class="text-[12px] text-[#5F5F5F]">
+        {t.directEmailLabel}{' '}
         <a
-          href={`mailto:support@rebatelab.org?subject=${encodeURIComponent(`RebateLab Account Registration (${defaultBroker})`)}`}
-          dir="ltr"
-          class="font-semibold text-lime hover:underline tabular-mono ltr-isolate"
+          href={`mailto:${site.contactEmail}?subject=${encodeURIComponent(`RebateLab Account Check (${defaultBroker})`)}`}
+          class="font-semibold text-[#0B75B1] hover:underline tabular-mono"
         >
-          support@rebatelab.org
+          {site.contactEmail}
         </a>
       </p>
     </div>
 
-    <p data-form-status role="status" aria-live="polite" hidden class="rounded-xl border border-lime/40 bg-lime/10 px-4 py-2.5 text-xs font-medium text-lime"></p>
-    <p class="text-[11px] text-muted leading-relaxed">{t.privacyNote}</p>
+    <!-- Real Server-Confirmed Delivery Status (ONLY shown when API returns delivered: true) -->
+    <div
+      data-delivered-box
+      role="status"
+      aria-live="polite"
+      hidden
+      class="rounded-[4px] border border-[#BBF7D0] bg-[#ECFDF3] p-3 text-[13px] font-medium text-[#16803C]"
+    >
+      {t.deliveredMsg}
+    </div>
+
+    <!-- Zero-Lead-Loss Mailto + 1-Tap Manual Copy Fallback (Shown whenever API is not configured or fails) -->
+    <div
+      data-fallback-box
+      role="status"
+      aria-live="polite"
+      hidden
+      class="rounded-[4px] border border-[#004370] bg-white p-3.5 space-y-2.5"
+    >
+      <p class="text-[13px] font-bold text-[#004370]">{t.fallbackTitle}</p>
+      <p class="text-[12px] text-[#5F5F5F] leading-relaxed">{t.fallbackDesc}</p>
+      <pre
+        data-fallback-preview
+        class="whitespace-pre-wrap rounded-[3px] border border-[#EEEEEE] bg-[#F8FAFC] p-2.5 text-[12px] tabular-mono text-[#1C1C1C] leading-snug"
+      ></pre>
+      <div class="flex flex-wrap items-center gap-2">
+        <a
+          data-fallback-mailto
+          href={`mailto:${site.contactEmail}`}
+          class="btn-cf-cta px-3.5 py-2 text-[12px]"
+        >
+          <Icon name="mail" class="w-3.5 h-3.5" />
+          <span>{t.openMailtoBtn}</span>
+        </a>
+        <button
+          type="button"
+          data-fallback-copy
+          class="btn-cf-navy px-3.5 py-2 text-[12px]"
+        >
+          <Icon name="copy" class="w-3.5 h-3.5" />
+          <span>{t.copyManualBtn}</span>
+        </button>
+      </div>
+    </div>
+
+    <p class="text-[11px] text-[#767676] leading-relaxed">{t.privacyNote}</p>
   </form>
 </section>
 
 <script>
-  // Auto-select VIP option when arriving via ?type=vip
-  const params = new URLSearchParams(window.location.search);
-  const reqType = params.get('type');
-  if (reqType === 'vip') {
-    document.querySelectorAll<HTMLSelectElement>('[data-request-type-select]').forEach((sel) => {
-      sel.value = 'vip';
-    });
-  }
+  document.querySelectorAll<HTMLElement>('[data-verify-form-wrap]').forEach((wrap) => {
+    if (wrap.dataset.formBound === '1') return;
+    wrap.dataset.formBound = '1';
 
-  document.querySelectorAll<HTMLElement>('[data-register-form-wrap]').forEach((wrap) => {
-    const form = wrap.querySelector<HTMLFormElement>('[data-account-register-form]');
-    const statusEl = wrap.querySelector<HTMLElement>('[data-form-status]');
-    const endpoint = wrap.dataset.endpoint || '';
-    const successMsg = wrap.dataset.successMsg || 'Submitted!';
-    const mailtoMsg = wrap.dataset.mailtoMsg || 'Email draft opened.';
+    const form = wrap.querySelector<HTMLFormElement>('[data-verify-form]');
+    const submitBtn = wrap.querySelector<HTMLButtonElement>('[data-submit-btn]');
+    const deliveredBox = wrap.querySelector<HTMLElement>('[data-delivered-box]');
+    const fallbackBox = wrap.querySelector<HTMLElement>('[data-fallback-box]');
+    const fallbackPreview = wrap.querySelector<HTMLElement>('[data-fallback-preview]');
+    const fallbackMailto = wrap.querySelector<HTMLAnchorElement>('[data-fallback-mailto]');
+    const fallbackCopy = wrap.querySelector<HTMLButtonElement>('[data-fallback-copy]');
+
+    const endpoint = wrap.dataset.endpoint || '/api/register';
+    const locale = wrap.dataset.locale || 'en';
+    const contactEmail = wrap.dataset.contactEmail || 'support@rebatelab.org';
+    const submitLabel = wrap.dataset.submitText || 'Submit';
+    const submittingLabel = wrap.dataset.submittingText || 'Submitting...';
+    const copyLabel = wrap.dataset.copyManual || 'Copy Details';
+    const copiedLabel = wrap.dataset.copiedManual || 'Copied!';
+
+    let lastManualText = '';
+
+    fallbackCopy?.addEventListener('click', async () => {
+      if (!lastManualText) return;
+      const span = fallbackCopy.querySelector('span');
+      try {
+        await navigator.clipboard.writeText(lastManualText);
+        if (span) span.textContent = copiedLabel;
+        setTimeout(() => {
+          if (span) span.textContent = copyLabel;
+        }, 2000);
+      } catch {
+        // user can select preview text directly
+      }
+    });
 
     form?.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (deliveredBox) deliveredBox.hidden = true;
+      if (fallbackBox) fallbackBox.hidden = true;
+
       const fd = new FormData(form);
-      const broker = String(fd.get('broker') || '');
-      const accountId = String(fd.get('account_id') || '');
-      const email = String(fd.get('email') || '');
-      const telegram = String(fd.get('telegram') || 'N/A');
-      const requestType = String(fd.get('request_type') || 'standard');
+      const broker = String(fd.get('broker') || '').trim();
+      const accountId = String(fd.get('account_id') || '').trim();
+      const email = String(fd.get('email') || '').trim();
+      const requestType = String(fd.get('request_type') || 'new').trim();
+      const note = String(fd.get('note') || '').trim();
 
-      if (endpoint && endpoint.startsWith('http')) {
-        try {
-          const res = await fetch(endpoint, {
-            method: 'POST',
-            headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-            body: JSON.stringify({ broker, account_id: accountId, email, telegram, request_type: requestType }),
-          });
-          if (res.ok) {
-            if (statusEl) {
-              statusEl.textContent = successMsg;
-              statusEl.hidden = false;
+      const btnSpan = submitBtn?.querySelector('span');
+      if (submitBtn) submitBtn.disabled = true;
+      if (btnSpan) btnSpan.textContent = submittingLabel;
+
+      let delivered = false;
+      try {
+        const ctrl = new AbortController();
+        const timer = window.setTimeout(() => ctrl.abort(), 5000);
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            broker,
+            account_id: accountId,
+            email,
+            request_type: requestType,
+            note,
+            locale,
+          }),
+          signal: ctrl.signal,
+        });
+        window.clearTimeout(timer);
+        if (res.ok) {
+          const ct = res.headers.get('content-type') || '';
+          if (ct.includes('application/json')) {
+            const json = await res.json();
+            if (json && json.delivered === true) {
+              delivered = true;
             }
-            form.reset();
-            return;
           }
-        } catch {
-          // Fall through to mailto fallback
         }
+      } catch {
+        delivered = false;
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (btnSpan) btnSpan.textContent = submitLabel;
       }
 
-      const subject = `RebateLab ${requestType === 'vip' ? 'VIP Tier Request' : 'Account Registration'} — ${broker} (#${accountId})`;
-      const body = [
+      if (delivered) {
+        if (deliveredBox) deliveredBox.hidden = false;
+        form.reset();
+        return;
+      }
+
+      // Anti-lead-loss fallback: NEVER fake success — prepare pre-filled mailto + manual copy
+      const subject = `RebateLab Account Check — ${broker} (#${accountId})`;
+      const bodyLines = [
         `Broker: ${broker}`,
-        `Trading Account ID: ${accountId}`,
-        `Email: ${email}`,
-        `Telegram: ${telegram}`,
-        `Request Type: ${requestType === 'vip' ? 'High-Volume / EA VIP Tier' : 'Standard Net Cashback'}`,
-      ].join('\n');
+        `MT4/MT5 Account ID: ${accountId}`,
+        `Contact Email: ${email}`,
+        `Request Type: ${requestType}`,
+      ];
+      if (note) bodyLines.push(`Note: ${note}`);
+      const bodyText = bodyLines.join('\n');
+      const mailtoHref = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
 
-      window.location.href = `mailto:support@rebatelab.org?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      if (statusEl) {
-        statusEl.textContent = mailtoMsg;
-        statusEl.hidden = false;
-      }
+      lastManualText = `To: ${contactEmail}\nSubject: ${subject}\n\n${bodyText}`;
+      if (fallbackPreview) fallbackPreview.textContent = lastManualText;
+      if (fallbackMailto) fallbackMailto.href = mailtoHref;
+      if (fallbackBox) fallbackBox.hidden = false;
+
+      // Attempt to launch user mail client cleanly without losing page state
+      const anchor = document.createElement('a');
+      anchor.href = mailtoHref;
+      anchor.style.display = 'none';
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
     });
   });
 </script>

@@ -7,87 +7,74 @@ import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import '@fontsource/jetbrains-mono/700.css';
 import '../styles/global.css';
+
+import type { Locale, RouteKey } from '../data/schema';
 import site from '../data/site.json';
-import ThemeToggle from '../components/ThemeToggle.astro';
-import LanguageSwitcher from '../components/LanguageSwitcher.astro';
-import BrokerBadge from '../components/BrokerBadge.astro';
-import { LOCALE_META, getLocalizedPath, getHreflangLinks, type Locale } from '../i18n/config';
-import { UI } from '../i18n/ui';
+import { LOCALE_META, getLocalizedPath, getHreflangLinks } from '../i18n/config';
 import { NAV_LABELS } from '../i18n/nav';
+import { UI } from '../i18n/ui';
+import TopTicker from '../components/TopTicker.astro';
+import LanguageSwitcher from '../components/LanguageSwitcher.astro';
+import Icon from '../components/Icon.astro';
 
 interface Props {
   title: string;
   description: string;
-  basePath: string;
+  routeKey: RouteKey;
   locale: Locale;
   ogType?: 'website' | 'article';
-  noHreflang?: boolean;
+  hasMobileStickyBar?: boolean;
 }
 
-const { title, description, basePath, locale, ogType = 'website', noHreflang = false } = Astro.props;
+const {
+  title,
+  description,
+  routeKey,
+  locale,
+  ogType = 'website',
+  hasMobileStickyBar = false,
+} = Astro.props;
+
 const meta = LOCALE_META[locale];
-const ui = UI[locale];
 const nav = NAV_LABELS[locale];
+const ui = UI[locale];
 const origin = site.siteUrl.replace(/\/$/, '');
-const localizedPath = getLocalizedPath(locale, basePath);
+const localizedPath = getLocalizedPath(locale, routeKey);
 const canonicalUrl = `${origin}${localizedPath}`;
 const ogImageUrl = `${origin}${site.defaultOgImage}`;
-const hreflangs = getHreflangLinks(origin, basePath);
+const hreflangs = getHreflangLinks(origin, routeKey);
 
-const homeHref = getLocalizedPath(locale, '/');
-const howHref = getLocalizedPath(locale, '/how-it-works/');
-const toolsHref = getLocalizedPath(locale, '/tools/');
-const supportHref = getLocalizedPath(locale, '/support/');
-const brokerItems = [
-  { slug: 'exness-rebates', name: 'Exness', href: getLocalizedPath(locale, '/brokers/exness-rebates/') },
-  { slug: 'xm-rebates', name: 'XM', href: getLocalizedPath(locale, '/brokers/xm-rebates/') },
-  { slug: 'tickmill-rebates', name: 'Tickmill', href: getLocalizedPath(locale, '/brokers/tickmill-rebates/') },
-  { slug: 'hfm-rebates', name: 'HFM (HotForex)', href: getLocalizedPath(locale, '/brokers/hfm-rebates/') },
-  { slug: 'vantage-rebates', name: 'Vantage', href: getLocalizedPath(locale, '/brokers/vantage-rebates/') },
+const navLinks: { key: RouteKey; label: string; href: string }[] = [
+  { key: 'home', label: nav.home, href: getLocalizedPath(locale, 'home') },
+  { key: 'broker-exness', label: 'Exness', href: getLocalizedPath(locale, 'broker-exness') },
+  { key: 'broker-xm', label: 'XM', href: getLocalizedPath(locale, 'broker-xm') },
+  { key: 'broker-hfm', label: 'HFM', href: getLocalizedPath(locale, 'broker-hfm') },
+  { key: 'compare', label: nav.compare, href: getLocalizedPath(locale, 'compare') },
+  { key: 'ib-transfer', label: nav.ibTransfer, href: getLocalizedPath(locale, 'ib-transfer') },
+  { key: 'tools', label: nav.tools, href: getLocalizedPath(locale, 'tools') },
+  { key: 'guides', label: nav.guides, href: getLocalizedPath(locale, 'guides') },
 ];
 
-const extraFontMap: Partial<Record<Locale, string>> = {
-  th: 'https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap',
-  ar: 'https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap',
-  ja: 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap',
-  zh: 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap',
-  ko: 'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap',
+const isActive = (k: RouteKey) => {
+  if (k === routeKey) return true;
+  if (k === 'tools' && routeKey.startsWith('tool-')) return true;
+  if (k === 'guides' && routeKey.startsWith('guide-')) return true;
+  return false;
 };
-const extraFontUrl = extraFontMap[locale] ?? null;
 ---
 
 <!doctype html>
-<html lang={meta.htmlLang} dir={meta.dir} data-theme="dark">
+<html lang={meta.htmlLang} dir="ltr">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
-    {!noHreflang && hreflangs.map((item) => (
+    {hreflangs.map((item) => (
       <link rel="alternate" hreflang={item.hreflang} href={item.href} />
     ))}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-
-    <!-- Anti-FOUC Theme Initialization (default: dark) -->
-    <script is:inline>
-      (function () {
-        try {
-          var saved = localStorage.getItem('rebatelab-theme');
-          if (saved === 'light' || saved === 'dark') {
-            document.documentElement.dataset.theme = saved;
-          }
-        } catch (e) {}
-      })();
-    </script>
-
-    {extraFontUrl && (
-      <>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link rel="stylesheet" href={extraFontUrl} />
-      </>
-    )}
 
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={site.brandName} />
@@ -106,272 +93,213 @@ const extraFontUrl = extraFontMap[locale] ?? null;
 
     <slot name="head" />
   </head>
-  <body class="min-h-screen flex flex-col bg-canvas text-text antialiased selection:bg-lime/30 selection:text-text">
-    <div class="sticky top-3 z-50 px-4 sm:px-6 lg:px-8">
-      <header class="floating-header relative overflow-visible max-w-[1360px] mx-auto rounded-2xl border border-border backdrop-blur-xl">
-        <div class="px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-          <a href={homeHref} class="flex items-center gap-2.5 font-bold text-text tracking-tight shrink-0">
+  <body class={`min-h-screen flex flex-col bg-white lg:bg-[#F5F6F8] text-[#333333] antialiased ${hasMobileStickyBar ? 'pb-16 lg:pb-0' : ''}`}>
+    <!-- 1. CafeF Market Reference Top Ticker -->
+    <TopTicker locale={locale} />
+
+    <!-- 2. Flat Navy Finance Navigation Bar (#004370, 44px, 0px radius) -->
+    <header class="sticky top-0 z-40 w-full bg-[#004370] text-white border-b border-[#003152]">
+      <div class="max-w-[1140px] mx-auto px-4 h-[44px] flex items-center justify-between gap-3">
+        <div class="flex items-center gap-4 min-w-0">
+          <a
+            href={getLocalizedPath(locale, 'home')}
+            class="inline-flex items-center gap-2 font-bold tracking-tight text-white shrink-0"
+          >
             <img
               src="/favicon.svg"
               alt="RebateLab logo"
-              width="28"
-              height="28"
+              width="22"
+              height="22"
               loading="eager"
               fetchpriority="high"
-              class="w-7 h-7"
+              class="w-[22px] h-[22px] rounded-[3px]"
             />
-            <span class="font-[family-name:var(--font-display)] text-base sm:text-lg ltr-isolate">
-              Rebate<span class="text-lime">Lab</span>
+            <span class="text-[15px] font-bold tracking-tight">
+              REBATELAB<span class="text-[#8CD99B] font-normal">.ORG</span>
             </span>
           </a>
 
-          <!-- 5-Item International Desktop Navigation -->
-          <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-7 text-sm font-medium text-muted">
-            <a href={homeHref} class={`hover:text-lime transition-colors ${basePath === '/' ? 'text-text font-semibold' : ''}`}>
-              {nav.home}
-            </a>
-
-            <!-- Brokers Dropdown (Hover on Desktop + Click/Tap + Esc) -->
-            <div class="relative" id="brokers-dropdown" data-brokers-dropdown>
-              <button
-                type="button"
-                id="brokers-menu-btn"
-                aria-haspopup="true"
-                aria-expanded="false"
-                aria-controls="brokers-menu-panel"
-                aria-label={nav.brokersMenuLabel}
-                class={`inline-flex items-center gap-1 py-2 hover:text-lime transition-colors cursor-pointer ${basePath.startsWith('/brokers/') ? 'text-text font-semibold' : ''}`}
+          <!-- Desktop Single-Row Flat Category Bar -->
+          <nav aria-label="Primary Navigation" class="hidden lg:flex items-center h-[44px] text-[12px] font-semibold uppercase tracking-[0.02em]">
+            {navLinks.map((item) => (
+              <a
+                href={item.href}
+                aria-current={isActive(item.key) ? 'page' : undefined}
+                class={`h-[44px] inline-flex items-center px-3 border-b-2 transition-colors whitespace-nowrap ${
+                  isActive(item.key)
+                    ? 'bg-[#003152] text-white border-[#33A42E]'
+                    : 'text-white/90 border-transparent hover:bg-[#003152]/70 hover:text-white'
+                }`}
               >
-                <span>{nav.brokers}</span>
-                <svg id="brokers-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-3.5 h-3.5 transition-transform duration-150">
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
-              </button>
-              <!-- pt-2 invisible hover bridge prevents cursor gap closing -->
-              <div
-                id="brokers-menu-panel"
-                role="menu"
-                hidden
-                class="absolute start-0 top-full pt-2 w-64 z-50"
-              >
-                <div class="rounded-2xl border border-border bg-surface p-2 shadow-2xl space-y-1">
-                  {brokerItems.map((b) => (
-                    <a
-                      href={b.href}
-                      role="menuitem"
-                      class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-semibold text-text hover:bg-elevated hover:text-lime transition-colors"
-                    >
-                      <BrokerBadge slug={b.slug} size="sm" />
-                      <span>{b.name}</span>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <a href={howHref} class={`hover:text-lime transition-colors ${basePath === '/how-it-works/' ? 'text-text font-semibold' : ''}`}>
-              {nav.howItWorks}
-            </a>
-            <a href={toolsHref} class={`hover:text-lime transition-colors ${basePath === '/tools/' ? 'text-text font-semibold' : ''}`}>
-              {nav.tools}
-            </a>
-            <a href={supportHref} class={`hover:text-lime transition-colors ${basePath === '/support/' ? 'text-text font-semibold' : ''}`}>
-              {nav.support}
-            </a>
-          </nav>
-
-          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <ThemeToggle label={ui.themeToggleLabel} />
-            <LanguageSwitcher locale={locale} basePath={basePath} label={ui.langSwitcherLabel} />
-            <a
-              href={`${homeHref}#choose-broker`}
-              class="btn-cta-lime hidden sm:inline-flex items-center rounded-xl px-4 py-2 text-xs sm:text-sm whitespace-nowrap"
-            >
-              {ui.navExplore}
-            </a>
-            <button
-              type="button"
-              id="mobile-menu-btn"
-              aria-expanded="false"
-              aria-controls="mobile-nav-drawer"
-              aria-label={ui.menuToggleLabel}
-              class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-xl border border-border bg-elevated/80 text-text hover:border-lime/50 transition-colors cursor-pointer"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4">
-                <line x1="4" x2="20" y1="7" y2="7" />
-                <line x1="4" x2="20" y1="12" y2="12" />
-                <line x1="4" x2="20" y1="17" y2="17" />
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <!-- Compact Mobile & Tablet Navigation Drawer -->
-        <nav
-          id="mobile-nav-drawer"
-          aria-label="Mobile Navigation"
-          hidden
-          class="lg:hidden border-t border-border px-4 py-4 space-y-3"
-        >
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-sm font-medium">
-            <a href={homeHref} class="rounded-xl border border-border bg-elevated/70 px-3 py-2 text-text hover:border-lime/50">{nav.home}</a>
-            <a href={howHref} class="rounded-xl border border-border bg-elevated/70 px-3 py-2 text-text hover:border-lime/50">{nav.howItWorks}</a>
-            <a href={toolsHref} class="rounded-xl border border-border bg-elevated/70 px-3 py-2 text-text hover:border-lime/50">{nav.tools}</a>
-            <a href={supportHref} class="rounded-xl border border-border bg-elevated/70 px-3 py-2 text-text hover:border-lime/50">{nav.support}</a>
-          </div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-semibold">
-            {brokerItems.map((b) => (
-              <a href={b.href} class="flex items-center gap-2 rounded-xl border border-border bg-well/80 px-2.5 py-2 text-text hover:border-lime/50">
-                <BrokerBadge slug={b.slug} size="sm" />
-                <span>{b.name}</span>
+                {item.label}
               </a>
             ))}
-          </div>
-        </nav>
-      </header>
-    </div>
+          </nav>
+        </div>
 
-    <main class="flex-1">
+        <div class="flex items-center gap-2 shrink-0">
+          <LanguageSwitcher locale={locale} routeKey={routeKey} />
+
+          <button
+            type="button"
+            id="cf-mobile-menu-btn"
+            aria-expanded="false"
+            aria-controls="cf-mobile-drawer"
+            aria-label={nav.menuToggle}
+            class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-[3px] border border-white/25 bg-[#003152] text-white cursor-pointer"
+          >
+            <Icon name="menu" class="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Clean Sub-Bar: Instant 1-Tap Access to 3 Brokers + Compare + IB Transfer (Zero overlap) */}
+      <nav
+        aria-label="Quick Mobile Links"
+        class="lg:hidden bg-[#003152] border-t border-white/10 px-4 h-[34px] flex items-center gap-2 overflow-x-auto whitespace-nowrap text-[12px] font-semibold"
+      >
+        <a
+          href={getLocalizedPath(locale, 'broker-exness')}
+          class={`px-2 py-0.5 rounded-[3px] ${isActive('broker-exness') ? 'bg-[#0E8A38] text-white' : 'text-white/90 hover:text-white'}`}
+        >
+          Exness
+        </a>
+        <a
+          href={getLocalizedPath(locale, 'broker-xm')}
+          class={`px-2 py-0.5 rounded-[3px] ${isActive('broker-xm') ? 'bg-[#0E8A38] text-white' : 'text-white/90 hover:text-white'}`}
+        >
+          XM
+        </a>
+        <a
+          href={getLocalizedPath(locale, 'broker-hfm')}
+          class={`px-2 py-0.5 rounded-[3px] ${isActive('broker-hfm') ? 'bg-[#0E8A38] text-white' : 'text-white/90 hover:text-white'}`}
+        >
+          HFM
+        </a>
+        <span class="text-white/30" aria-hidden="true">|</span>
+        <a
+          href={getLocalizedPath(locale, 'compare')}
+          class={`px-2 py-0.5 rounded-[3px] ${isActive('compare') ? 'bg-white/20 text-white' : 'text-white/85 hover:text-white'}`}
+        >
+          {nav.compare}
+        </a>
+        <a
+          href={getLocalizedPath(locale, 'ib-transfer')}
+          class={`px-2 py-0.5 rounded-[3px] ${isActive('ib-transfer') ? 'bg-white/20 text-white' : 'text-white/85 hover:text-white'}`}
+        >
+          {nav.ibTransfer}
+        </a>
+      </nav>
+
+      <!-- Clean Mobile Drawer (No overlays/popups blocking fold) -->
+      <nav
+        id="cf-mobile-drawer"
+        aria-label="Mobile Navigation"
+        hidden
+        class="lg:hidden bg-white text-[#1C1C1C] border-b border-[#D6D8DB] px-4 py-3"
+      >
+        <div class="grid grid-cols-2 gap-1.5 text-[13px] font-semibold">
+          {navLinks.map((item) => (
+            <a
+              href={item.href}
+              class={`px-3 py-2 rounded-[4px] border ${
+                isActive(item.key)
+                  ? 'border-[#004370] bg-[#F1F3F6] text-[#004370]'
+                  : 'border-[#EEEEEE] text-[#333333] hover:bg-[#F8FAFC]'
+              }`}
+            >
+              {item.label}
+            </a>
+          ))}
+          <a
+            href={getLocalizedPath(locale, 'contact')}
+            class="col-span-2 px-3 py-2 rounded-[4px] border border-[#EEEEEE] text-[#0B75B1] hover:bg-[#F8FAFC]"
+          >
+            {nav.contact} (support@rebatelab.org)
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- 3. Main Content Area -->
+    <main class="flex-1 w-full">
       <slot />
     </main>
 
-    <footer class="border-t border-border bg-surface text-muted mt-16">
-      <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <p class="font-[family-name:var(--font-display)] font-bold text-text ltr-isolate">
-            Rebate<span class="text-lime">Lab</span>
-            <span class="ms-2 text-xs font-normal text-muted tabular-mono">rebatelab.org</span>
+    <!-- 4. Compact 3-Column CafeF Finance Footer (#F1F3F6) -->
+    <footer class="w-full bg-[#F1F3F6] border-t border-[#D6D8DB] text-[#5F5F5F] mt-10">
+      <div class="max-w-[1140px] mx-auto px-4 py-8 space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 text-[13px]">
+          <div class="md:col-span-4 space-y-2">
+            <p class="font-bold text-[15px] text-[#004370] tracking-tight">
+              REBATELAB.ORG
+            </p>
+            <p class="text-[13px] leading-relaxed text-[#5F5F5F]">
+              {ui.footerIndependentNote}
+            </p>
+            <p class="text-[12px] text-[#5F5F5F]">
+              Email:{' '}
+              <a
+                href={`mailto:${site.contactEmail}`}
+                class="font-semibold text-[#0B75B1] hover:underline tabular-mono"
+              >
+                {site.contactEmail}
+              </a>
+            </p>
+            <p class="text-[12px] text-[#767676]">{site.responseHours[locale]}</p>
+          </div>
+
+          <div class="md:col-span-2 space-y-2">
+            <p class="text-[12px] font-bold uppercase tracking-wider text-[#1C1C1C]">{nav.footerColBrokers}</p>
+            <ul class="space-y-1.5">
+              <li><a href={getLocalizedPath(locale, 'broker-exness')} class="hover:text-[#0B75B1]">Exness ($3.60/lot)</a></li>
+              <li><a href={getLocalizedPath(locale, 'broker-xm')} class="hover:text-[#0B75B1]">XM ($5.85/lot)</a></li>
+              <li><a href={getLocalizedPath(locale, 'broker-hfm')} class="hover:text-[#0B75B1]">HFM ($5.85/lot)</a></li>
+              <li><a href={getLocalizedPath(locale, 'compare')} class="hover:text-[#0B75B1] font-medium text-[#0B75B1]">{nav.compare}</a></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-3 space-y-2">
+            <p class="text-[12px] font-bold uppercase tracking-wider text-[#1C1C1C]">{nav.footerColTools}</p>
+            <ul class="space-y-1.5">
+              <li><a href={getLocalizedPath(locale, 'ib-transfer')} class="hover:text-[#0B75B1]">{nav.ibTransfer}</a></li>
+              <li><a href={getLocalizedPath(locale, 'tool-rebate-calc')} class="hover:text-[#0B75B1]">{nav.toolRebateCalc}</a></li>
+              <li><a href={getLocalizedPath(locale, 'tool-position-size')} class="hover:text-[#0B75B1]">{nav.toolPositionSize}</a></li>
+              <li><a href={getLocalizedPath(locale, 'tool-market-hours')} class="hover:text-[#0B75B1]">{nav.toolMarketHours}</a></li>
+              <li><a href={getLocalizedPath(locale, 'guides')} class="hover:text-[#0B75B1]">{nav.guides}</a></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-3 space-y-2">
+            <p class="text-[12px] font-bold uppercase tracking-wider text-[#1C1C1C]">{nav.footerColLegal}</p>
+            <ul class="space-y-1.5">
+              <li><a href={getLocalizedPath(locale, 'about')} class="hover:text-[#0B75B1]">{nav.about}</a></li>
+              <li><a href={getLocalizedPath(locale, 'contact')} class="hover:text-[#0B75B1]">{nav.contact}</a></li>
+              <li><a href={getLocalizedPath(locale, 'risk-disclaimer')} class="hover:text-[#0B75B1]">{nav.riskDisclaimer}</a></li>
+              <li><a href={getLocalizedPath(locale, 'privacy')} class="hover:text-[#0B75B1]">{nav.privacy}</a></li>
+              <li><a href={getLocalizedPath(locale, 'terms')} class="hover:text-[#0B75B1]">{nav.terms}</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="border-t border-[#D6D8DB] pt-4 space-y-2 text-[12px] leading-relaxed text-[#5F5F5F]">
+          <p>{site.advertisingDisclosure[locale]}</p>
+          <p class="text-[#767676]">{site.riskWarning[locale]}</p>
+          <p class="text-[11px] text-[#767676] pt-1">
+            © 2026 {site.brandName} ({site.domain}) · {ui.footerUpdated}
           </p>
-          <div class="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-            <a href={homeHref} class="hover:text-lime transition-colors">{nav.home}</a>
-            <a href={howHref} class="hover:text-lime transition-colors">{nav.howItWorks}</a>
-            <a href={toolsHref} class="hover:text-lime transition-colors">{nav.tools}</a>
-            <a href={supportHref} class="hover:text-lime transition-colors">{nav.support}</a>
-            {brokerItems.map((b) => (
-              <a href={b.href} class="hover:text-lime transition-colors">{b.name}</a>
-            ))}
-          </div>
         </div>
-        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4 text-xs">
-          <div class="flex flex-wrap gap-x-5 gap-y-1.5">
-            <a href="/about/" class="hover:text-lime transition-colors">About</a>
-            <a href="/privacy/" class="hover:text-lime transition-colors">Privacy Policy</a>
-            <a href="/terms/" class="hover:text-lime transition-colors">Rebate Terms</a>
-            <a href="mailto:support@rebatelab.org" dir="ltr" class="hover:text-lime transition-colors tabular-mono ltr-isolate">support@rebatelab.org</a>
-          </div>
-          <span class="text-muted">Mon–Sat, 09:00–21:00 UTC</span>
-        </div>
-        <p class="text-xs leading-relaxed text-muted border-t border-border pt-4">
-          {ui.riskWarning}
-        </p>
       </div>
     </footer>
 
     <script>
-      // Brokers dropdown (Desktop hover with 150ms close delay + Click/Tap + Esc + mutually exclusive)
-      const bWrap = document.getElementById('brokers-dropdown');
-      const bBtn = document.getElementById('brokers-menu-btn');
-      const bPanel = document.getElementById('brokers-menu-panel');
-      const bChevron = document.getElementById('brokers-chevron');
-      if (bWrap && bBtn && bPanel) {
-        let closeTimer: number | null = null;
-        const clearCloseTimer = () => {
-          if (closeTimer !== null) {
-            window.clearTimeout(closeTimer);
-            closeTimer = null;
-          }
-        };
-        const openBrokers = () => {
-          clearCloseTimer();
-          window.dispatchEvent(new CustomEvent('rebatelab:close-dropdowns', { detail: { except: 'brokers' } }));
-          bPanel.hidden = false;
-          bBtn.setAttribute('aria-expanded', 'true');
-          bChevron?.classList.add('rotate-180');
-        };
-        const closeBrokers = () => {
-          clearCloseTimer();
-          bPanel.hidden = true;
-          bBtn.setAttribute('aria-expanded', 'false');
-          bChevron?.classList.remove('rotate-180');
-        };
-        const scheduleClose = () => {
-          clearCloseTimer();
-          closeTimer = window.setTimeout(closeBrokers, 150);
-        };
-
-        bWrap.addEventListener('pointerenter', (e) => {
-          if (e.pointerType !== 'touch') openBrokers();
-        });
-        bWrap.addEventListener('pointerleave', (e) => {
-          if (e.pointerType !== 'touch') scheduleClose();
-        });
-
-        bBtn.addEventListener('click', (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          if (bPanel.hidden) {
-            openBrokers();
-          } else {
-            closeBrokers();
-          }
-        });
-
-        window.addEventListener('rebatelab:close-dropdowns', (e: Event) => {
-          const detail = (e as CustomEvent).detail;
-          if (detail?.except !== 'brokers') closeBrokers();
-        });
-        document.addEventListener('click', (e) => {
-          if (!bPanel.hidden && !bWrap.contains(e.target as Node)) {
-            closeBrokers();
-          }
-        });
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape' && !bPanel.hidden) {
-            closeBrokers();
-            bBtn.focus();
-          }
-        });
-      }
-
-      // Mobile nav toggle
-      const mBtn = document.getElementById('mobile-menu-btn');
-      const mDrawer = document.getElementById('mobile-nav-drawer');
+      const mBtn = document.getElementById('cf-mobile-menu-btn');
+      const mDrawer = document.getElementById('cf-mobile-drawer');
       mBtn?.addEventListener('click', () => {
         if (!mDrawer) return;
-        const open = mDrawer.hidden;
-        if (open) {
-          window.dispatchEvent(new CustomEvent('rebatelab:close-dropdowns', { detail: { except: 'mobile' } }));
-        }
-        mDrawer.hidden = !open;
-        mBtn.setAttribute('aria-expanded', String(open));
-      });
-
-      // Progressive scroll-reveal
-      const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
-      if ('IntersectionObserver' in window && els.length > 0) {
-        const io = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                io.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
-        );
-        els.forEach((el) => io.observe(el));
-      } else {
-        els.forEach((el) => el.classList.add('is-visible'));
-      }
-
-      // Mouse-tracking radial spotlight on glass cards
-      document.querySelectorAll<HTMLElement>('.spotlight-card').forEach((card) => {
-        card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-          card.style.setProperty('--my', `${e.clientY - rect.top}px`);
-        });
+        const willOpen = mDrawer.hidden;
+        mDrawer.hidden = !willOpen;
+        mBtn.setAttribute('aria-expanded', String(willOpen));
       });
     </script>
   </body>

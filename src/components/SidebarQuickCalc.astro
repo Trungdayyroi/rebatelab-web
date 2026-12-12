@@ -1,0 +1,255 @@
+---
+import type { BrokerData, Locale } from '../data/schema';
+import { getBrokerPartnerLink } from '../i18n/brokers';
+import { UI } from '../i18n/ui';
+import Icon from './Icon.astro';
+
+interface Props {
+  brokers: BrokerData[];
+  locale: Locale;
+  instanceId?: string;
+}
+
+const { brokers, locale, instanceId = 'desktop' } = Astro.props;
+const ui = UI[locale];
+
+// Exact SSOT SSR baseline (Default broker index 0 = Exness at 50 lots/mo)
+const DEFAULT_LOTS = 50;
+const b0 = brokers[0];
+const initMonthly = DEFAULT_LOTS * b0.xauRebatePerLot;
+const initYearly = initMonthly * 12;
+const fmtMoney = (n: number) =>
+  `$${n.toLocaleString('en-US', { minimumFractionDigits: n % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 })}`;
+
+const payload = JSON.stringify({
+  lotsUnit: ui.sidebarLotsUnit,
+  openPrefix: locale === 'vi' ? 'Mở Tài Khoản ' : 'Open ',
+  openSuffix: locale === 'vi' ? ' →' : ' Account →',
+  upToPrefix: ui.upToPrefix,
+  brokers: brokers.map((b) => ({
+    slug: b.slug,
+    name: b.name,
+    ibCode: b.ibCode,
+    rate: b.xauRebatePerLot,
+    maxRate: b.maxRebatePerLot,
+    link: getBrokerPartnerLink(b, locale),
+  })),
+});
+---
+
+<section
+  aria-labelledby={`sc-heading-${instanceId}`}
+  class="cf-panel overflow-hidden"
+  data-sidebar-calc={payload}
+>
+  <div class="bg-[#004370] text-white px-4 py-2.5 flex items-center justify-between gap-2">
+    <h2 id={`sc-heading-${instanceId}`} class="text-[13px] font-bold uppercase tracking-[0.02em] text-white">
+      {ui.sidebarCalcTitle}
+    </h2>
+    <Icon name="calculator" class="w-4 h-4 text-[#8CD99B] shrink-0" />
+  </div>
+
+  <div class="p-4 space-y-3.5">
+    <p class="text-[12px] text-[#5F5F5F]">{ui.sidebarCalcSub}</p>
+
+    <div class="grid grid-cols-3 gap-1.5" role="group" aria-label={ui.colBroker}>
+      {brokers.map((b, idx) => (
+        <button
+          type="button"
+          data-sc-broker={b.slug}
+          aria-pressed={idx === 0 ? 'true' : 'false'}
+          class={`py-1.5 px-2 rounded-[3px] border text-[12px] font-bold cursor-pointer transition-colors ${
+            idx === 0
+              ? 'bg-[#004370] text-white border-[#004370]'
+              : 'bg-[#F8FAFC] text-[#333333] border-[#D6D8DB] hover:border-[#004370]'
+          }`}
+        >
+          {b.name}
+        </button>
+      ))}
+    </div>
+
+    <div class="space-y-2">
+      <div class="flex items-center justify-between text-[12px]">
+        <label for={`sc-slider-${instanceId}`} class="font-semibold text-[#333333]">{ui.sidebarVolumeLabel}</label>
+        <span data-sc-lots-display class="tabular-mono font-bold text-[#004370]">
+          {DEFAULT_LOTS} {ui.sidebarLotsUnit}
+        </span>
+      </div>
+
+      <input
+        id={`sc-slider-${instanceId}`}
+        data-sc-slider
+        type="range"
+        min="1"
+        max="500"
+        step="1"
+        value={String(DEFAULT_LOTS)}
+        class="cf-slider"
+      />
+
+      <div class="grid grid-cols-3 gap-1.5">
+        {[10, 50, 200].map((preset) => (
+          <button
+            type="button"
+            data-sc-preset={String(preset)}
+            class={`py-1 rounded-[3px] border text-[11px] font-semibold tabular-mono cursor-pointer transition-colors ${
+              preset === DEFAULT_LOTS
+                ? 'bg-[#F1F3F6] border-[#004370] text-[#004370]'
+                : 'bg-white border-[#E5E7EB] text-[#5F5F5F] hover:border-[#004370]'
+            }`}
+          >
+            {preset} lot
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="rounded-[4px] border border-[#BBF7D0] bg-[#ECFDF3] p-3 space-y-1.5">
+      <div class="flex items-baseline justify-between gap-2">
+        <span class="text-[12px] text-[#333333]">{ui.sidebarMonthlyLabel}:</span>
+        <span data-sc-monthly class="tabular-mono text-[20px] font-bold text-[#16803C]">
+          +{fmtMoney(initMonthly)}
+        </span>
+      </div>
+      <div class="flex items-baseline justify-between gap-2 text-[12px] pt-1 border-t border-[#BBF7D0]">
+        <span class="text-[#5F5F5F]">{ui.sidebarYearlyLabel}:</span>
+        <span data-sc-yearly class="tabular-mono font-bold text-[#1C1C1C]">
+          ~{fmtMoney(initYearly)}
+        </span>
+      </div>
+      <p data-sc-rate-note class="text-[11px] text-[#5F5F5F] tabular-mono">
+        {b0.name}: ${b0.xauRebatePerLot.toFixed(2)}/lot XAU · {ui.upToPrefix}${b0.maxRebatePerLot.toFixed(2)}/lot
+      </p>
+    </div>
+
+    <div class="space-y-1">
+      <p class="text-[11px] font-semibold text-[#5F5F5F] uppercase tracking-wider">
+        {ui.sidebarPartnerCodeLabel}
+      </p>
+      <div class="flex items-center justify-between gap-2 rounded-[4px] border border-[#D6D8DB] bg-[#F8FAFC] px-3 py-2">
+        <code data-sc-ib-code class="tabular-mono text-[14px] font-bold text-[#004370]">
+          {b0.ibCode}
+        </code>
+        <button
+          type="button"
+          data-sc-copy-btn
+          data-copied-text={ui.copiedLabel}
+          class="inline-flex items-center gap-1 rounded-[3px] bg-[#004370] hover:bg-[#003152] text-white px-2.5 py-1 text-[11px] font-semibold cursor-pointer transition-colors"
+        >
+          <Icon name="copy" class="w-3 h-3" />
+          <span>{ui.copyLabel}</span>
+        </button>
+      </div>
+    </div>
+
+    <a
+      data-sc-open-cta
+      href={getBrokerPartnerLink(b0, locale)}
+      target="_blank"
+      rel="nofollow sponsored noopener noreferrer"
+      class="btn-cf-cta w-full py-2.5 px-3 text-[13px]"
+    >
+      {locale === 'vi' ? `Mở Tài Khoản ${b0.name} →` : `Open ${b0.name} Account →`}
+    </a>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-sidebar-calc]').forEach((box) => {
+    if (box.dataset.scBound === '1') return;
+    box.dataset.scBound = '1';
+
+    const cfg = JSON.parse(box.dataset.sidebarCalc || '{}');
+    const list = cfg.brokers || [];
+    const brokerBtns = box.querySelectorAll<HTMLButtonElement>('[data-sc-broker]');
+    const presetBtns = box.querySelectorAll<HTMLButtonElement>('[data-sc-preset]');
+    const slider = box.querySelector<HTMLInputElement>('[data-sc-slider]');
+    const lotsEl = box.querySelector<HTMLElement>('[data-sc-lots-display]');
+    const monEl = box.querySelector<HTMLElement>('[data-sc-monthly]');
+    const yrEl = box.querySelector<HTMLElement>('[data-sc-yearly]');
+    const noteEl = box.querySelector<HTMLElement>('[data-sc-rate-note]');
+    const codeEl = box.querySelector<HTMLElement>('[data-sc-ib-code]');
+    const copyBtn = box.querySelector<HTMLButtonElement>('[data-sc-copy-btn]');
+    const ctaEl = box.querySelector<HTMLAnchorElement>('[data-sc-open-cta]');
+
+    let activeSlug = list[0]?.slug || 'exness';
+
+    const fmt = (n: number) =>
+      `$${n.toLocaleString('en-US', {
+        minimumFractionDigits: Math.abs(n - Math.round(n)) > 0.001 ? 2 : 0,
+        maximumFractionDigits: 2,
+      })}`;
+
+    const render = () => {
+      const b = list.find((x: { slug: string }) => x.slug === activeSlug) || list[0];
+      if (!b) return;
+      const lots = Math.max(1, parseInt(slider?.value || '50', 10));
+      const monthly = Math.round(lots * b.rate * 100) / 100;
+      const yearly = Math.round(lots * b.rate * 12 * 100) / 100;
+
+      if (lotsEl) lotsEl.textContent = `${lots} ${cfg.lotsUnit || 'lots / mo'}`;
+      if (monEl) monEl.textContent = `+${fmt(monthly)}`;
+      if (yrEl) yrEl.textContent = `~${fmt(yearly)}`;
+      if (noteEl) noteEl.textContent = `${b.name}: $${b.rate.toFixed(2)}/lot XAU · ${cfg.upToPrefix || 'Up to '}$${b.maxRate.toFixed(2)}/lot`;
+      if (codeEl) codeEl.textContent = b.ibCode;
+      if (ctaEl) {
+        ctaEl.href = b.link;
+        ctaEl.textContent = `${cfg.openPrefix || ''}${b.name}${cfg.openSuffix || ''}`;
+      }
+
+      presetBtns.forEach((p) => {
+        const match = parseInt(p.dataset.scPreset || '0', 10) === lots;
+        p.classList.toggle('bg-[#F1F3F6]', match);
+        p.classList.toggle('border-[#004370]', match);
+        p.classList.toggle('text-[#004370]', match);
+        p.classList.toggle('bg-white', !match);
+        p.classList.toggle('border-[#E5E7EB]', !match);
+        p.classList.toggle('text-[#5F5F5F]', !match);
+      });
+    };
+
+    brokerBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeSlug = btn.dataset.scBroker || activeSlug;
+        brokerBtns.forEach((x) => {
+          const on = x.dataset.scBroker === activeSlug;
+          x.setAttribute('aria-pressed', String(on));
+          x.classList.toggle('bg-[#004370]', on);
+          x.classList.toggle('text-white', on);
+          x.classList.toggle('border-[#004370]', on);
+          x.classList.toggle('bg-[#F8FAFC]', !on);
+          x.classList.toggle('text-[#333333]', !on);
+          x.classList.toggle('border-[#D6D8DB]', !on);
+        });
+        render();
+      });
+    });
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (slider) slider.value = btn.dataset.scPreset || '50';
+        render();
+      });
+    });
+
+    slider?.addEventListener('input', render);
+
+    copyBtn?.addEventListener('click', async () => {
+      const code = codeEl?.textContent?.trim() || '';
+      const span = copyBtn.querySelector('span');
+      const orig = span?.textContent || '';
+      try {
+        await navigator.clipboard.writeText(code);
+        if (span) span.textContent = copyBtn.dataset.copiedText || 'Copied';
+        setTimeout(() => {
+          if (span) span.textContent = orig;
+        }, 1600);
+      } catch {
+        // ignore clipboard denial
+      }
+    });
+
+    render();
+  });
+</script>

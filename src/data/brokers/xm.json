@@ -1,161 +1,239 @@
 {
-  "slug": "xm-rebates",
+  "slug": "xm",
+  "routeKey": "broker-xm",
   "name": "XM",
   "alternateNames": ["XM Global", "XM Group"],
   "officialUrl": "https://www.xm.com/",
   "foundedYear": 2009,
-  "headquarters": "Limassol, Cyprus / Belize",
+  "headquarters": {
+    "vi": "Quốc tế (XM Global Limited — Belize FSC)",
+    "en": "Global Entities (XM Global Limited — Belize FSC)"
+  },
   "regulators": ["FSC (Belize)", "CySEC", "ASIC", "DFSA", "FSCA"],
-  "eligibleEntities": [
-    "XM Global Limited — Belize FSC",
-    "XM International / Non-EU entities"
-  ],
-  "restrictedRegions": [
-    "EEA / EU retail clients (CySEC entity restrictions)",
-    "United Kingdom (UK) & United States (USA)",
-    "Australia (ASIC retail restrictions)"
-  ],
-  "seoTitle": "XM Rebates & Cashback | Up to $18.00/Lot Standard",
-  "metaDescription": "Earn XM net client rebates up to $18.00/lot on Standard FX with Partner Code CHY2C. Weekly/Monthly payout ($10 min, $0 fee) & additional-account IB guide.",
-  "h1": "XM Rebates & Cashback",
-  "directAnswer": "XM net client rebates pay up to $18.00 per standard lot on eligible Standard Forex volume with zero spread markup, while Micro, Ultra Low, and other instruments vary by symbol. Register with Partner Code CHY2C; payouts run Weekly or Monthly ($10 minimum, $0 fee).",
-  "overview": "XM (XM Global) is an established multi-regulated forex and CFD broker founded in 2009 supporting MetaTrader 4 and MetaTrader 5. Because XM separates Standard/Micro pricing from Ultra Low spread tiers and enforces bonus-credit and minimum-holding rules, linking via Partner Code CHY2C ensures transparent tracking across eligible accounts.",
-  "accountTypes": ["Standard", "Micro", "Ultra Low", "Shares"],
-  "rebateUnitNote": "Published headline rate is Net Client Rebate (Up to $18.00/lot on Standard FX) with zero spread markup. Specific sub-tier rates across Micro, Ultra Low, Metals, and Indices vary by instrument.",
-  "rebateMatrix": [
-    {
-      "assetClass": "Forex Majors (EUR/USD)",
-      "rates": {
-        "Standard": "Up to $18.00/lot",
-        "Micro": "Varies by instrument",
-        "Ultra Low": "Varies by instrument",
-        "Shares": "Not applicable"
-      }
-    },
-    {
-      "assetClass": "Metals (XAU/USD)",
-      "rates": {
-        "Standard": "Varies by instrument",
-        "Micro": "Varies by instrument",
-        "Ultra Low": "Varies by instrument",
-        "Shares": "Not applicable"
-      }
-    },
-    {
-      "assetClass": "Energies & Commodities",
-      "rates": {
-        "Standard": "Varies by instrument",
-        "Micro": "Varies by instrument",
-        "Ultra Low": "Varies by instrument",
-        "Shares": "Not applicable"
-      }
-    },
-    {
-      "assetClass": "Indices",
-      "rates": {
-        "Standard": "Varies by instrument",
-        "Micro": "Varies by instrument",
-        "Ultra Low": "Varies by instrument",
-        "Shares": "Not applicable"
-      }
-    },
-    {
-      "assetClass": "Stocks / Shares",
-      "rates": {
-        "Standard": "Varies by instrument",
-        "Micro": "Varies by instrument",
-        "Ultra Low": "Varies by instrument",
-        "Shares": "Varies by instrument"
-      }
-    }
-  ],
-  "accountCalc": {
-    "Standard": {
-      "calcMode": "estimate",
-      "calcRatePerLot": 8.0,
-      "typicalSpreadUsdPerLot": 18,
-      "calcNote": "Illustrative mid-tier $8.00/lot (ceiling up to $18.00/lot on wider Standard FX pairs)"
-    },
-    "Micro": {
-      "calcMode": "on_request",
-      "calcRatePerLot": 0,
-      "typicalSpreadUsdPerLot": 18,
-      "calcNote": "Micro lot rebates scale proportionally by instrument — contact support for pair schedule"
-    },
-    "Ultra Low": {
-      "calcMode": "on_request",
-      "calcRatePerLot": 0,
-      "typicalSpreadUsdPerLot": 8,
-      "calcNote": "Ultra Low spreads are tighter and rebate varies by symbol — contact support for schedule"
-    },
-    "Shares": {
-      "calcMode": "on_request",
-      "calcRatePerLot": 0,
-      "typicalSpreadUsdPerLot": 10,
-      "calcNote": "Shares account rebates vary by exchange and symbol"
-    }
-  },
-  "heroCalc": {
-    "calcMode": "estimate",
-    "ratePerLot": 8.0,
-    "note": "Illustrative mid-tier · Up to $18.00/lot Standard FX"
-  },
-  "partnerLink": "https://affs.click/RYNi2",
+  "minDeposit": "$5",
+  "maxLeverage": "1:1000",
+  "platforms": ["MT4", "MT5", "XM App", "WebTrader"],
   "ibCode": "CHY2C",
-  "payoutFrequency": "Weekly / Monthly (upon account registration)",
-  "payoutMethods": "USDT (TRC20/ERC20), Broker Internal Transfer",
-  "minWithdrawal": "$10",
-  "withdrawalFee": "$0",
-  "exclusions": [
-    "Positions closed in under XM's minimum holding duration (commonly 5 minutes under XM partner terms) may not qualify for IB rebates.",
-    "Trades funded solely by non-withdrawable trading bonus credits (rather than cash equity) typically do not generate full cashback.",
-    "Accounts registered under EEA/CySEC, UK, or restricted jurisdictions are not eligible for IB cashback programs.",
-    "Hedging/churning abuse or opposite-position volume farming is excluded under XM partner compliance terms."
-  ],
-  "newAccountSteps": [
-    "Open a private browser session and register a new XM profile via our partner link (https://affs.click/RYNi2) or scan the QR code (Partner Code: CHY2C).",
-    "Verify your identity (KYC) and select an eligible account type (Standard, Micro, or Ultra Low).",
-    "Fund your live account and submit your MT4/MT5 account ID in the Registration Form directly below for tracking."
-  ],
-  "existingAccountFlow": {
-    "supported": "Supported by opening an Additional Account under Partner Code CHY2C",
-    "channel": "XM Members Area (Additional Account) or Support Email",
-    "supportEmail": "support@xm.com",
-    "steps": [
-      "XM generally does not transfer an existing trading account ID directly to a new IB.",
-      "Instead, click our XM partner link (https://affs.click/RYNi2) and select 'Open an Additional Account' using your existing XM Members Area credentials, entering Partner Code CHY2C.",
-      "Wait for instant creation of the new MT4/MT5 trading account, then transfer funds internally from your old account to the new partner-linked account.",
-      "Submit the new MT4/MT5 account number in the Registration Form directly below."
-    ],
-    "emailSubject": "Confirmation of Additional Account Partner Code CHY2C",
-    "emailTemplate": "Dear XM Support,\n\nI have opened an additional trading account [YOUR_NEW_ACCOUNT_NUMBER] inside my XM Members Area and would like to confirm that it is linked under Partner Code CHY2C.\n\nKind regards,\n[YOUR_FULL_NAME]",
-    "fallbackNote": "Note: If your XM profile does not display the Partner Code field when opening an additional account, contact support@xm.com before funding or trading on the new account to confirm attachment to CHY2C."
+  "partnerLinks": {
+    "vi": "https://affs.click/RYNi2",
+    "en": "https://affs.click/RYNi2"
   },
-  "faqs": [
+  "xauRebatePerLot": 5.85,
+  "maxRebatePerLot": 15.3,
+  "typicalXauSpreadUsd": 27.0,
+  "noMarkupHighlight": true,
+  "noMarkupBadge": {
+    "vi": "Spread gốc 0% Markup",
+    "en": "Original Spread · 0% Markup"
+  },
+  "payoutSchedule": {
+    "vi": "Hằng ngày · 8–9h sáng (UTC+7)",
+    "en": "Daily · 08:00–09:00 (UTC+7)"
+  },
+  "payoutWallet": {
+    "vi": "Tự động vào Ví My Wallet (XM Auto Rebate)",
+    "en": "Automated to XM My Wallet (Auto Rebate)"
+  },
+  "minWithdrawal": "$0",
+  "withdrawalFee": "$0",
+  "accountTiers": [
     {
-      "question": "Can I transfer my existing XM trading account to Partner Code CHY2C?",
-      "answer": "XM does not typically move an already-opened MT4/MT5 account ID to a new IB. Instead, existing verified clients can open an Additional Account inside their XM Members Area via https://affs.click/RYNi2 or Partner Code CHY2C, transfer funds internally, and register the new ID below."
+      "name": "Standard",
+      "spreadInfo": { "vi": "Từ 1.6 pip (~$27/lot XAU)", "en": "From 1.6 pips (~$27/lot XAU)" },
+      "commissionInfo": { "vi": "$0", "en": "$0" },
+      "xauRebateLabel": { "vi": "$5.85 / lot (Vàng XAU)", "en": "$5.85 / lot (XAU/USD)" },
+      "calcXauRatePerLot": 5.85,
+      "typicalCostUsdPerLot": 27.0,
+      "eligible": true,
+      "note": {
+        "vi": "Hoàn cố định cao trên Vàng và Forex chính, tự động trả về Ví My Wallet mỗi sáng.",
+        "en": "Strong fixed cashback on Gold and major FX, credited every morning to My Wallet."
+      }
     },
     {
-      "question": "How much rebate can I earn on XM Standard vs Ultra Low accounts?",
-      "answer": "Eligible XM Standard Forex accounts earn up to $18.00/lot in net client rebates depending on pair and volume tier. Because Ultra Low accounts feature tighter spreads than Standard/Micro accounts, their rebate per lot varies by instrument."
+      "name": "Ultra Low",
+      "spreadInfo": { "vi": "Từ 0.8 pip (spread thấp, không swap nhiều mã)", "en": "From 0.8 pips (tighter spread, swap-free majors)" },
+      "commissionInfo": { "vi": "$0", "en": "$0" },
+      "xauRebateLabel": { "vi": "Theo biểu phí Ultra Low (tối ưu Net Cost)", "en": "Ultra Low schedule (tight net cost)" },
+      "calcXauRatePerLot": 2.9,
+      "typicalCostUsdPerLot": 16.0,
+      "eligible": true,
+      "note": {
+        "vi": "Spread gốc thấp hơn Standard đáng kể; phù hợp trader giữ lệnh hoặc tối ưu chi phí ròng.",
+        "en": "Significantly tighter base spreads than Standard; ideal for net-cost optimization."
+      }
     },
     {
-      "question": "Does XM have a minimum trade duration for rebates?",
-      "answer": "XM partner programs commonly apply minimum holding-time rules (typically 5 minutes) and exclude bonus-only volume. Check the Conditions section above for key exclusions."
-    },
-    {
-      "question": "Do XM rebates affect my spreads or deposit bonuses?",
-      "answer": "Spreads and execution remain unchanged. However, trades opened using non-withdrawable bonus credit rather than cash equity may receive reduced or zero rebate depending on XM's active partner terms."
-    },
-    {
-      "question": "When are XM rebates paid and what is the minimum payout?",
-      "answer": "XM rebates are paid Weekly or Monthly upon account registration via USDT (TRC20/ERC20) or Broker Internal Transfer, with a $10 minimum withdrawal and $0 fee."
-    },
-    {
-      "question": "Which XM regulatory entities are eligible for cashback rebates?",
-      "answer": "Non-EU international entities such as XM Global Limited (Belize FSC) typically support IB cashback programs, whereas EEA/CySEC and UK retail entities are restricted."
+      "name": "Shares",
+      "spreadInfo": { "vi": "Theo sàn cổ phiếu niêm yết", "en": "Exchange-based pricing" },
+      "commissionInfo": { "vi": "Theo biểu phí cổ phiếu", "en": "Per share schedule" },
+      "xauRebateLabel": { "vi": "Không áp dụng hoàn phí", "en": "Not eligible for rebates" },
+      "calcXauRatePerLot": 0,
+      "typicalCostUsdPerLot": 10.0,
+      "eligible": false,
+      "note": {
+        "vi": "Tài khoản Shares không nằm trong chương trình XM Auto Rebate.",
+        "en": "XM Shares accounts are excluded from automated IB cashback."
+      }
     }
   ],
-  "lastUpdated": "2026-12-04"
+  "eligibleEntities": [
+    "XM Global Limited — FSC (Belize)",
+    "XM International / Non-EU qualifying entities"
+  ],
+  "restrictedRegions": {
+    "vi": [
+      "Khách hàng bán lẻ thuộc EEA / EU (pháp nhân CySEC)",
+      "Vương quốc Anh (UK), Hoa Kỳ (USA) & Úc (ASIC bán lẻ bị hạn chế)"
+    ],
+    "en": [
+      "EEA / European Union retail clients (CySEC restrictions)",
+      "United Kingdom (UK), United States (USA) & Australia (ASIC retail restrictions)"
+    ]
+  },
+  "eligibleRules": {
+    "vi": [
+      "Tài khoản Standard hoặc Ultra Low gắn đúng Mã đối tác CHY2C khi mở mới hoặc mở thêm tài khoản",
+      "Lệnh giao dịch mở và giữ trên 3 phút mới đủ điều kiện tính vào XM Auto Rebate",
+      "Khối lượng giao dịch thực hiện bằng tiền nạp thực (cash equity) thuộc pháp nhân XM Global hợp lệ",
+      "Hoàn tiền về Ví My Wallet với dòng ghi nhận Auto Rebates Deposit, rút được ngay không cần đủ ngưỡng"
+    ],
+    "en": [
+      "Standard or Ultra Low accounts registered or added with Partner Code CHY2C",
+      "Closed trades held longer than 3 minutes qualify under XM Auto Rebate rules",
+      "Volume traded with cash equity under qualifying international XM Global entities",
+      "Rebates deposit directly into My Wallet (Auto Rebates Deposit) with $0 minimum payout"
+    ]
+  },
+  "exclusionRules": {
+    "vi": [
+      "Các lệnh đóng nhanh có thời gian giữ lệnh ≤ 3 phút KHÔNG được XM tính hoàn phí",
+      "Phần khối lượng ký quỹ bằng tiền thưởng Bonus (không rút được) bị khấu trừ theo tỷ lệ bonus/vốn thực",
+      "Lệnh đóng đối ứng Close By, tài khoản Demo và tài khoản Shares không thuộc diện hoàn phí",
+      "Tài khoản thuộc pháp nhân hạn chế (EEA/CySEC, UK, USA, ASIC) hoặc giao dịch trục lợi đối ứng"
+    ],
+    "en": [
+      "Trades held for 3 minutes or less (≤ 3 min) do NOT qualify for XM rebates",
+      "Margin funded by non-withdrawable trading Bonus credits is deducted proportionally from cashback",
+      "Close-By orders, Demo accounts, and Shares accounts are excluded",
+      "Restricted retail jurisdictions (EEA/CySEC, UK, USA, ASIC) and abusive churning are excluded"
+    ]
+  },
+  "newAccountSteps": {
+    "vi": [
+      "Mở tab ẩn danh (Incognito), bấm link mở tài khoản XM chính thức và sao chép sẵn mã đối tác CHY2C.",
+      "Trong biểu mẫu đăng ký XM, nhập chính xác Mã đối tác: CHY2C (bắt buộc kiểm tra kỹ trước khi hoàn tất).",
+      "Hoàn tất KYC, mở tài khoản Standard hoặc Ultra Low, nạp tối thiểu từ $5 và giao dịch bình thường.",
+      "Điền số tài khoản MT4/MT5 vào Form kiểm tra ID bên dưới để RebateLab xác nhận đã ghi nhận mã CHY2C."
+    ],
+    "en": [
+      "Open a private window, click our XM registration link, and copy Partner Code CHY2C.",
+      "Enter Partner Code CHY2C in the dedicated field during registration (double-check before submitting).",
+      "Complete KYC verification, open a Standard or Ultra Low account (from $5 deposit), and start trading.",
+      "Submit your MT4/MT5 account ID in our verification form below so RebateLab confirms CHY2C linkage."
+    ]
+  },
+  "existingAccountFlow": {
+    "supported": {
+      "vi": "XM không chuyển trực tiếp trên ID cũ — bạn chỉ cần Mở Thêm Tài Khoản (Additional Account) trong cùng hồ sơ và nhập mã CHY2C (mất ~2 phút, không cần KYC lại).",
+      "en": "XM does not move an existing MT4/MT5 ID directly — simply open an Additional Account inside your existing XM Members Area with Partner Code CHY2C (~2 min, no re-KYC)."
+    },
+    "channel": {
+      "vi": "Khu vực Thành viên XM (Mở tài khoản bổ sung) hoặc support@xm.com",
+      "en": "XM Members Area (Additional Account) or support@xm.com"
+    },
+    "supportEmail": "support@xm.com",
+    "steps": {
+      "vi": [
+        "Đăng nhập vào Khu vực Thành viên XM hiện có (không cần tạo email mới hay xác minh lại CCCD).",
+        "Bấm 'Mở Thêm Tài Khoản' (Open an Additional Account), chọn loại Standard hoặc Ultra Low.",
+        "Tại ô Mã đối tác (Partner Code), điền chính xác mã CHY2C (bấm nút Sao chép 1 chạm ngay trên trang).",
+        "Sau khi tạo xong ID MT4/MT5 mới, thực hiện Chuyển khoản nội bộ từ tài khoản cũ sang tài khoản mới và gửi ID mới vào Form bên dưới để xác nhận."
+      ],
+      "en": [
+        "Log in to your existing XM Members Area (no new email or repeated KYC needed).",
+        "Click 'Open an Additional Account' and select Standard or Ultra Low.",
+        "Enter Partner Code CHY2C in the Partner Code box (use the 1-tap copy button on this page).",
+        "Once your new MT4/MT5 ID is created, transfer funds internally from your old account and verify the new ID in the form below."
+      ]
+    },
+    "emailSubject": "Confirm Partner Code CHY2C on Additional XM Account",
+    "emailTemplate": "Dear XM Support,\n\nI have opened an additional trading account [YOUR_NEW_ACCOUNT_NUMBER] inside my XM Members Area and would like to confirm that it is linked under Partner Code CHY2C.\n\nKind regards,\n[YOUR_FULL_NAME]",
+    "fallbackNote": {
+      "vi": "Mẹo quan trọng: Nếu trình duyệt không hiển thị ô nhập Mã đối tác CHY2C khi mở thêm tài khoản, hãy bấm vào link đối tác của RebateLab rồi đăng nhập trực tiếp hoặc gửi mẫu email trên tới support@xm.com trước khi nạp tiền/chuyển tiền nội bộ.",
+      "en": "Important tip: If the Partner Code field does not appear when adding an account, open our XM partner link first or email support@xm.com using the template above before funding or trading."
+    }
+  },
+  "seo": {
+    "vi": {
+      "title": "Backcom XM 2026: Hoàn $5.85/Lot Vàng · Up to $15.30 · Mã CHY2C",
+      "description": "Hoàn phí XM tự động hằng ngày về Ví My Wallet: $5.85/lot Vàng XAU/USD, tối đa $15.30/lot, 0% Markup spread. Copy mã CHY2C 1 chạm & hướng dẫn mở thêm tài khoản đổi IB.",
+      "h1": "Backcom XM 2026 — Hoàn $5.85/Lot Vàng Về Ví My Wallet (Mã CHY2C)",
+      "directAnswer": "Hoàn phí XM qua RebateLab (Mã đối tác CHY2C) chi trả thực nhận $5.85/lot cho Vàng XAU/USD và lên tới $15.30/lot tùy sản phẩm trên spread gốc 0% Markup. Tiền hoàn về tự động mỗi sáng 8–9h (UTC+7) vào Ví My Wallet của XM ($0 tối thiểu, $0 phí). Lưu ý lệnh cần giữ trên 3 phút để đủ điều kiện nhận hoàn.",
+      "overview": "XM (XM Global) thành lập năm 2009, hỗ trợ MT4/MT5 với nạp tối thiểu $5 và hai dòng tài khoản chủ lực Standard và Ultra Low. Gắn mã đối tác CHY2C giúp trader Việt nhận hoàn tiền tự động vào Ví My Wallet mỗi sáng mà không thay đổi bất kỳ điều kiện khớp lệnh nào."
+    },
+    "en": {
+      "title": "XM Rebates 2026: $5.85/Lot XAUUSD · Up to $15.30 · Code CHY2C",
+      "description": "Daily automated XM cashback to My Wallet: $5.85/lot on Gold XAU/USD, up to $15.30/lot with 0% spread markup. 1-tap Partner Code CHY2C & Additional Account IB guide.",
+      "h1": "XM Rebates 2026 — $5.85/Lot Gold Paid Daily to My Wallet (CHY2C)",
+      "directAnswer": "XM rebates via RebateLab (Partner Code CHY2C) pay $5.85/lot on Gold (XAU/USD) and up to $15.30/lot depending on instrument with 0% spread markup. Cashback is credited automatically every morning (08:00–09:00 UTC+7) into XM My Wallet ($0 minimum, $0 fee). Note: positions must be held over 3 minutes.",
+      "overview": "Established in 2009 across MT4 and MT5, XM Global separates Standard and tight-spread Ultra Low tiers. Attaching Partner Code CHY2C activates automated daily cashback straight to your XM My Wallet while keeping spreads and execution identical."
+    }
+  },
+  "faqs": {
+    "vi": [
+      {
+        "question": "Mức hoàn phí Vàng XAU/USD và mức tối đa tại sàn XM là bao nhiêu?",
+        "answer": "Qua mã đối tác CHY2C của RebateLab, mức hoàn thực nhận cho Vàng XAU/USD là $5.85/lot (tài khoản Standard) và mức tối đa lên tới $15.30/lot tùy mã sản phẩm, hoàn toàn không cộng thêm Markup spread."
+      },
+      {
+        "question": "Tiền hoàn phí XM trả vào đâu và có rút được ngay không?",
+        "answer": "XM Auto Rebate tự động chuyển tiền vào Ví My Wallet của bạn vào khoảng 8–9h sáng hằng ngày (UTC+7) với dòng lịch sử Auto Rebates Deposit. Số dư tối thiểu $0, miễn phí $0 — bạn có thể rút về ngân hàng hoặc chuyển sang tài khoản giao dịch ngay."
+      },
+      {
+        "question": "Vì sao một số lệnh scalping trên XM không nhận được tiền hoàn?",
+        "answer": "XM áp dụng quy tắc thời gian giữ lệnh tối thiểu: các lệnh mở và đóng trong vòng ≤ 3 phút không được tính hoàn phí. Ngoài ra, phần giao dịch bằng tiền thưởng Bonus không rút được cũng bị trừ theo tỷ lệ tương ứng."
+      },
+      {
+        "question": "Tôi đã có tài khoản XM rồi thì đổi sang mã đối tác CHY2C bằng cách nào?",
+        "answer": "XM không đổi IB trực tiếp trên ID MT4/MT5 cũ. Bạn chỉ cần đăng nhập Khu vực Thành viên XM hiện tại, chọn Mở Thêm Tài Khoản (Additional Account), nhập mã CHY2C (không cần KYC lại) rồi chuyển tiền nội bộ sang tài khoản mới."
+      },
+      {
+        "question": "Nên chọn tài khoản XM Standard hay Ultra Low khi kết hợp hoàn phí?",
+        "answer": "Tài khoản Standard có mức hoàn tiền mặt mỗi lot cao hơn ($5.85/lot Vàng), trong khi Ultra Low có spread gốc thấp hơn đáng kể và miễn phí qua đêm nhiều cặp chính. Nếu bạn đánh ngắn hoặc giữ lệnh nhiều ngày, hãy so sánh tổng Chi phí ròng (Spread − Hoàn phí) bằng máy tính trên trang."
+      },
+      {
+        "question": "Tài khoản XM Shares có được hoàn phí không?",
+        "answer": "Không. Chỉ các tài khoản Standard và Ultra Low thuộc pháp nhân quốc tế hợp lệ (như XM Global Belize FSC) mới nằm trong chương trình hoàn phí."
+      }
+    ],
+    "en": [
+      {
+        "question": "What are the verified XM Gold (XAU/USD) and maximum rebate rates?",
+        "answer": "Under RebateLab Partner Code CHY2C, eligible XM Standard volume earns $5.85/lot on Gold (XAU/USD) and up to $15.30/lot depending on instrument, with 0% spread markup."
+      },
+      {
+        "question": "Where and when are XM rebates credited?",
+        "answer": "XM Auto Rebate deposits cashback automatically every morning (08:00–09:00 UTC+7) into your XM My Wallet under 'Auto Rebates Deposit' with $0 minimum payout and $0 fee."
+      },
+      {
+        "question": "Why did a very short XM scalping trade not generate a rebate?",
+        "answer": "XM enforces a minimum holding duration rule: positions closed within 3 minutes or less (≤ 3 min) do not earn rebates. Volume funded by non-withdrawable bonus credit is also excluded proportionally."
+      },
+      {
+        "question": "How do I link an existing XM profile to Partner Code CHY2C?",
+        "answer": "XM does not reassign existing MT4/MT5 IDs directly. Log in to your XM Members Area, click Open an Additional Account, enter Partner Code CHY2C (no re-KYC required), and transfer funds internally."
+      },
+      {
+        "question": "Should I pick XM Standard or Ultra Low for the lowest net cost?",
+        "answer": "Standard pays higher dollar cashback per lot ($5.85/lot Gold), while Ultra Low starts with substantially tighter spreads and swap-free majors. Compare Net Cost (Spread minus Rebate) in our calculator above."
+      },
+      {
+        "question": "Does the XM Shares account earn rebates?",
+        "answer": "No. XM Shares accounts are excluded; only Standard and Ultra Low accounts under qualifying non-EU/UK entities qualify."
+      }
+    ]
+  },
+  "datePublished": "2026-12-01",
+  "lastUpdated": "2026-12-12"
 }

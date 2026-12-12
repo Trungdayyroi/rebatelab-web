@@ -8,7 +8,7 @@ interface Props {
   caption?: string;
 }
 
-const { url, brokerName, size = 84, caption = 'Scan QR' } = Astro.props;
+const { url, brokerName, size = 84, caption = 'QR Link' } = Astro.props;
 const isLive = url.startsWith('http');
 
 let svgMarkup = '';
@@ -18,7 +18,7 @@ if (isLive) {
     margin: 1,
     width: size,
     color: {
-      dark: '#090a08',
+      dark: '#004370',
       light: '#ffffff',
     },
   });
@@ -26,15 +26,15 @@ if (isLive) {
 ---
 
 {isLive && (
-  <div class="inline-flex flex-col items-center gap-1 rounded-xl border border-border bg-elevated/80 p-2 shrink-0">
+  <div class="inline-flex flex-col items-center gap-1 rounded-[4px] border border-[#E5E7EB] bg-[#F8FAFC] p-2 shrink-0">
     <div
       role="img"
-      aria-label={`QR code to open a ${brokerName} account via RebateLab partner link`}
-      class="rounded-lg bg-white p-1 shadow-xs"
+      aria-label={`QR code for ${brokerName} 0% Markup partner link`}
+      class="bg-white border border-[#EEEEEE] p-1"
       style={`width: ${size + 8}px; height: ${size + 8}px;`}
       set:html={svgMarkup}
     />
-    <span class="text-[10px] font-semibold uppercase tracking-wider text-muted leading-none">
+    <span class="text-[10px] font-semibold uppercase tracking-wider text-[#5F5F5F] leading-none">
       {caption}
     </span>
   </div>

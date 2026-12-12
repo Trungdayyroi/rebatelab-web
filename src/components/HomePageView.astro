@@ -1,18 +1,18 @@
 ---
+import type { Locale } from '../data/schema';
+import site from '../data/site.json';
+import { getAllBrokers } from '../i18n/brokers';
+import { getLocalizedPath } from '../i18n/config';
+import { HOME_FAQ } from '../i18n/home_faq';
+import { CORE_PAGES } from '../i18n/pages';
+import { UI } from '../i18n/ui';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import HeroVisualHub from './HeroVisualHub.astro';
-import BrokerMarquee from './BrokerMarquee.astro';
-import BrokerShowcase from './BrokerShowcase.astro';
-import CostComparison from './CostComparison.astro';
-import CashflowSteps from './CashflowSteps.astro';
+import PageSchema from './PageSchema.astro';
+import BrokerCompareTable from './BrokerCompareTable.astro';
+import NoMarkupBlock from './NoMarkupBlock.astro';
+import SidebarQuickCalc from './SidebarQuickCalc.astro';
 import HomeFaqBlock from './HomeFaqBlock.astro';
 import Icon from './Icon.astro';
-import { LOCALE_META, getLocalizedPath, type Locale } from '../i18n/config';
-import { UI } from '../i18n/ui';
-import { getLocalizedBrokers } from '../i18n/brokers';
-import { getHomeFaq } from '../i18n/home_faq';
-import site from '../data/site.json';
-import { buildOrganizationNode } from '../data/orgSchema';
 
 interface Props {
   locale: Locale;
@@ -20,128 +20,230 @@ interface Props {
 
 const { locale } = Astro.props;
 const ui = UI[locale];
-const meta = LOCALE_META[locale];
-const allBrokers = getLocalizedBrokers(locale);
-const homeFaq = getHomeFaq(locale);
-const origin = site.siteUrl.replace(/\/$/, '');
-const homeUrl = `${origin}${getLocalizedPath(locale, '/')}`;
-
-const homeSchema = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    buildOrganizationNode(),
-    {
-      '@type': 'WebSite',
-      '@id': `${homeUrl}#website`,
-      url: homeUrl,
-      name: site.brandName,
-      description: ui.homeDesc,
-      inLanguage: meta.htmlLang,
-      publisher: { '@id': `${origin}/#organization` },
-    },
-    {
-      '@type': 'FAQPage',
-      '@id': `${homeUrl}#faq`,
-      inLanguage: meta.htmlLang,
-      mainEntity: homeFaq.faqs.map((item) => ({
-        '@type': 'Question',
-        name: item.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: item.answer,
-        },
-      })),
-    },
-  ],
-};
+const brokers = getAllBrokers();
+const homeFaq = HOME_FAQ[locale];
+const guides = CORE_PAGES[locale].homeGuides;
+const ibHref = getLocalizedPath(locale, 'ib-transfer');
+const contactHref = getLocalizedPath(locale, 'contact');
+const guidesHref = getLocalizedPath(locale, 'guides');
 ---
 
-<BaseLayout title={ui.homeTitle} description={ui.homeDesc} basePath="/" locale={locale}>
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify(homeSchema)} />
-  <!-- 1. Hero 2 Columns with Dual Ambient Glow Orbs -->
-  <div class="relative overflow-hidden bg-tech-grid">
-    <div aria-hidden="true" class="pointer-events-none absolute -top-28 -start-24 w-96 h-96 rounded-full bg-lime blur-[120px]" style="opacity: var(--rl-ambient-opacity)"></div>
-    <div aria-hidden="true" class="pointer-events-none absolute top-16 -end-24 w-[28rem] h-[28rem] rounded-full bg-mint blur-[130px]" style="opacity: var(--rl-ambient-opacity)"></div>
+<BaseLayout
+  title={ui.homeTitle}
+  description={ui.homeDesc}
+  routeKey="home"
+  locale={locale}
+  ogType="website"
+>
+  <PageSchema
+    slot="head"
+    kind="home"
+    locale={locale}
+    routeKey="home"
+    title={ui.homeTitle}
+    description={ui.homeDesc}
+    faqs={homeFaq.faqs}
+  />
 
-    <section class="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-16 sm:pb-20">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        <div class="lg:col-span-6 space-y-6">
-          <div class="inline-flex items-center gap-2 rounded-full border border-lime/35 bg-surface/90 px-3.5 py-1.5 text-xs font-medium text-lime">
-            <span class="w-2 h-2 rounded-full bg-lime animate-pulse" aria-hidden="true"></span>
-            {ui.heroBadge}
+  <!-- CafeF 1140px 2-Column Editorial + Sticky Conversion Grid (70% / 30%) -->
+  <div class="max-w-[1140px] mx-auto px-4 py-4 sm:py-5">
+    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_336px] gap-6 items-start">
+      <!-- LEFT MAIN COLUMN (~70%) -->
+      <div class="space-y-5 min-w-0">
+        <!-- 1. Compact CafeF Hero (Zero vertical bloat so 3-broker table shows immediately above fold) -->
+        <section class="cf-panel p-4 sm:p-5 space-y-2.5 border-t-[3px] border-t-[#004370]">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold">
+            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[3px] bg-[#ECFDF3] border border-[#BBF7D0] text-[#16803C]">
+              <Icon name="check" class="w-3 h-3" />
+              {ui.homeBadge}
+            </span>
+            <span class="tabular-mono text-[#767676]">Exness · XM · HFM</span>
           </div>
 
-          <h1 class="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.12] text-text">
-            {ui.heroTitlePre}<span class="text-gradient-lime">{ui.heroTitleHighlight}</span>{ui.heroTitlePost}
+          <h1 class="text-[22px] sm:text-[26px] font-bold tracking-tight leading-[1.28] text-[#1C1C1C]">
+            {ui.homeH1}
           </h1>
 
-          <p class="text-base text-muted leading-relaxed">
-            {ui.heroSubtitle}
+          <p class="text-[14px] text-[#5F5F5F] leading-relaxed">
+            {ui.homeSub}
           </p>
+        </section>
 
-          <div class="flex flex-wrap items-center gap-3 pt-1">
-            <a
-              href="#choose-broker"
-              class="btn-cta-lime inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm"
-            >
-              <span>{ui.heroCtaPrimary}</span>
-              <Icon name="arrow-right" class="w-4 h-4 rtl:rotate-180" />
-            </a>
-            <a
-              href="#cost-comparison"
-              class="inline-flex items-center gap-2 rounded-xl border border-border bg-surface/90 hover:border-lime/50 hover:bg-elevated px-5 py-3 text-sm font-semibold text-text transition-colors"
-            >
-              <span>{ui.heroCtaSecondary}</span>
+        <!-- 2. High-Density 3-Broker CafeF Comparison Table (Visible immediately on fold) -->
+        <BrokerCompareTable brokers={brokers} locale={locale} showHeaderLink={true} />
+
+        {/* Mobile-only Quick Calculator right below 3 broker cards */}
+        <div class="lg:hidden">
+          <SidebarQuickCalc brokers={brokers} locale={locale} instanceId="mobile" />
+        </div>
+
+        <!-- 3. Editorial Net Cost Analysis: Why 0% Markup vs Markup SP43 -->
+        <NoMarkupBlock locale={locale} />
+
+        <!-- 4. 3-Step Onboarding with 2-Tab Switcher (New vs Existing IB Transfer) -->
+        <section id="how-to-start" aria-labelledby="steps-heading" class="cf-panel p-4 sm:p-5 space-y-4">
+          <div class="cf-section-head">
+            <h2 id="steps-heading" class="text-[17px] sm:text-[19px] font-bold text-[#1C1C1C]">
+              {ui.stepsSectionTitle}
+            </h2>
+            <a href={ibHref} class="text-[12px] font-semibold text-[#0B75B1] hover:underline whitespace-nowrap shrink-0">
+              {ui.ibTransferCta}
             </a>
           </div>
 
-          <div class="grid grid-cols-3 gap-4 border-t border-border pt-6">
-            <div>
-              <p dir="ltr" class="text-2xl font-bold text-text tabular-mono ltr-isolate">5</p>
-              <p class="text-[11px] uppercase tracking-wider text-muted">{ui.statBrokers}</p>
-            </div>
-            <div>
-              <p dir="ltr" class="text-2xl font-bold text-lime tabular-mono ltr-isolate">0%</p>
-              <p class="text-[11px] uppercase tracking-wider text-muted">{ui.statMarkup}</p>
-            </div>
-            <div>
-              <p dir="ltr" class="text-2xl font-bold text-text tabular-mono ltr-isolate">1-Click</p>
-              <p class="text-[11px] uppercase tracking-wider text-muted">{ui.statTransfer}</p>
-            </div>
+          <div role="tablist" aria-label={ui.stepsSectionTitle} class="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-home-step-tab="new"
+              class="py-2 px-3 rounded-[4px] border text-[13px] font-bold bg-[#004370] text-white border-[#004370] cursor-pointer transition-colors"
+            >
+              {ui.tabNewTrader}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-home-step-tab="existing"
+              class="py-2 px-3 rounded-[4px] border text-[13px] font-bold bg-[#F8FAFC] text-[#333333] border-[#D6D8DB] hover:border-[#004370] cursor-pointer transition-colors"
+            >
+              {ui.tabExistingTrader}
+            </button>
           </div>
-        </div>
 
-        <div class="lg:col-span-6">
-          <HeroVisualHub brokers={allBrokers} locale={locale} />
-        </div>
+          <div data-home-step-panel="new" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            {ui.newSteps.map((s) => (
+              <div class="rounded-[4px] border border-[#E5E7EB] bg-[#F8FAFC] p-3.5 space-y-1.5">
+                <h3 class="text-[14px] font-bold text-[#004370]">{s.title}</h3>
+                <p class="text-[13px] text-[#5F5F5F] leading-relaxed">{s.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          <div data-home-step-panel="existing" hidden class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            {ui.existingSteps.map((s) => (
+              <div class="rounded-[4px] border border-[#E5E7EB] bg-[#F8FAFC] p-3.5 space-y-1.5">
+                <h3 class="text-[14px] font-bold text-[#004370]">{s.title}</h3>
+                <p class="text-[13px] text-[#5F5F5F] leading-relaxed">{s.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <!-- 5. CafeF Newspaper-Style Editorial Analysis List (3 BOFU Pillar Articles) -->
+        <section id="analysis" aria-labelledby="analysis-heading" class="cf-panel p-4 sm:p-5 space-y-3">
+          <div class="cf-section-head">
+            <h2 id="analysis-heading" class="text-[17px] sm:text-[19px] font-bold text-[#1C1C1C]">
+              {ui.guidesSectionTitle}
+            </h2>
+            <a href={guidesHref} class="text-[12px] font-semibold text-[#0B75B1] hover:underline whitespace-nowrap shrink-0">
+              {ui.guidesAllLink}
+            </a>
+          </div>
+
+          <div class="divide-y divide-[#EEEEEE]">
+            {guides.map((g) => (
+              <article class="py-3 first:pt-1 last:pb-1 space-y-1">
+                <div class="flex flex-wrap items-center gap-2 text-[11px] text-[#767676]">
+                  <span class="px-1.5 py-0.5 rounded-[2px] bg-[#F1F3F6] text-[#004370] font-semibold uppercase">
+                    {g.tag}
+                  </span>
+                  <span class="tabular-mono">{g.date}</span>
+                  <span>·</span>
+                  <span>{g.readTime}</span>
+                </div>
+                <h3 class="text-[15px] sm:text-[16px] font-bold text-[#1C1C1C] leading-snug">
+                  <a href={getLocalizedPath(locale, g.routeKey)} class="hover:text-[#0B75B1] transition-colors">
+                    {g.title}
+                  </a>
+                </h3>
+                <p class="text-[13px] text-[#5F5F5F] leading-relaxed">{g.excerpt}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <!-- 6. Home FAQ Accordion (Synced 100% with FAQPage Schema) -->
+        <HomeFaqBlock locale={locale} />
       </div>
-    </section>
-  </div>
 
-  <!-- Smooth Infinite Marquee (LTR isolated) -->
-  <BrokerMarquee locale={locale} />
+      <!-- RIGHT STICKY SIDEBAR (~30% / 336px) -->
+      <aside class="space-y-4 lg:sticky lg:top-[58px]">
+        {/* A. Desktop Quick 3-Broker Calculator */}
+        <div class="hidden lg:block">
+          <SidebarQuickCalc brokers={brokers} locale={locale} instanceId="desktop" />
+        </div>
 
-  <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-16">
-    <!-- 2. Choose Your Broker -->
-    <BrokerShowcase brokers={allBrokers} locale={locale} />
+        {/* B. Existing Account & Direct Email/Form Verification Box */}
+        <section class="cf-panel p-4 space-y-3">
+          <h2 class="text-[14px] font-bold text-[#004370] border-b border-[#EEEEEE] pb-2">
+            {ui.sidebarCheckBoxTitle}
+          </h2>
+          <p class="text-[13px] text-[#5F5F5F] leading-relaxed">
+            {ui.sidebarCheckBoxDesc}
+          </p>
+          <div class="space-y-2">
+            <a href={ibHref} class="btn-cf-navy w-full py-2 px-3 text-[12px]">
+              {ui.sidebarCheckBtn}
+            </a>
+            <a href={contactHref} class="btn-cf-outline w-full py-2 px-3 text-[12px]">
+              <Icon name="mail" class="w-3.5 h-3.5" />
+              <span>{ui.sidebarContactBtn}</span>
+            </a>
+          </div>
+          <p class="text-[11px] text-[#767676] pt-1 border-t border-[#EEEEEE]">
+            Email:{' '}
+            <a href={`mailto:${site.contactEmail}`} class="font-semibold text-[#0B75B1] hover:underline tabular-mono">
+              {site.contactEmail}
+            </a>
+          </p>
+        </section>
 
-    <!-- 3. With vs Without Rebates -->
-    <CostComparison locale={locale} />
-
-    <!-- 4. 3 Steps -->
-    <CashflowSteps locale={locale} />
-
-    <!-- 5. Conversion FAQ Accordion + 3 Commitments (Synced with FAQPage JSON-LD) -->
-    <HomeFaqBlock locale={locale} />
-
-    <!-- Transparency & Disclosure -->
-    <section aria-labelledby="disclosure-heading" class="card-glass rounded-2xl p-6 space-y-2" data-reveal>
-      <h2 id="disclosure-heading" class="text-lg font-bold text-text">
-        {ui.disclosureTitle}
-      </h2>
-      <p class="text-sm text-muted leading-relaxed">
-        {ui.advertisingDisclosure}
-      </p>
-    </section>
+        <!-- C. Compact Daily Payout Reference Table -->
+        <section class="cf-panel p-4 space-y-2.5">
+          <h2 class="text-[14px] font-bold text-[#1C1C1C] border-b border-[#EEEEEE] pb-2">
+            {ui.sidebarPayoutTitle}
+          </h2>
+          <ul class="divide-y divide-[#EEEEEE] text-[12px]">
+            {brokers.map((b) => (
+              <li class="py-2 first:pt-0 last:pb-0 space-y-0.5">
+                <div class="flex items-center justify-between">
+                  <a href={getLocalizedPath(locale, b.routeKey)} class="font-bold text-[#004370] hover:underline">
+                    {b.name}
+                  </a>
+                  <span class="tabular-mono font-bold text-[#16803C]">${b.xauRebatePerLot.toFixed(2)}/lot</span>
+                </div>
+                <p class="text-[#5F5F5F]">{b.payoutWallet[locale]}</p>
+                <p class="text-[11px] text-[#767676]">{b.payoutSchedule[locale]} · Min {b.minWithdrawal}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </aside>
+    </div>
   </div>
 </BaseLayout>
+
+<script>
+  const hTabs = document.querySelectorAll<HTMLButtonElement>('[data-home-step-tab]');
+  const hPanels = document.querySelectorAll<HTMLElement>('[data-home-step-panel]');
+  hTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.homeStepTab;
+      hTabs.forEach((t) => {
+        const on = t.dataset.homeStepTab === target;
+        t.setAttribute('aria-selected', String(on));
+        t.classList.toggle('bg-[#004370]', on);
+        t.classList.toggle('text-white', on);
+        t.classList.toggle('border-[#004370]', on);
+        t.classList.toggle('bg-[#F8FAFC]', !on);
+        t.classList.toggle('text-[#333333]', !on);
+        t.classList.toggle('border-[#D6D8DB]', !on);
+      });
+      hPanels.forEach((p) => {
+        p.hidden = p.dataset.homeStepPanel !== target;
+      });
+    });
+  });
+</script>

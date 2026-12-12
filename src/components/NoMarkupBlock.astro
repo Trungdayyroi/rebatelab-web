@@ -1,0 +1,59 @@
+---
+import type { Locale } from '../data/schema';
+import { UI } from '../i18n/ui';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = UI[locale];
+---
+
+<section id="no-markup" aria-labelledby="no-markup-heading" class="cf-panel p-4 sm:p-5 space-y-4">
+  <div class="cf-section-head">
+    <h2 id="no-markup-heading" class="text-[17px] sm:text-[19px] font-bold text-[#1C1C1C]">
+      {ui.noMarkupTitle}
+    </h2>
+  </div>
+
+  <p class="text-[14px] text-[#5F5F5F] leading-relaxed">
+    {ui.noMarkupSubtitle}
+  </p>
+
+  <div class="overflow-x-auto border border-[#E5E7EB] rounded-[4px]">
+    <table class="cf-table">
+      <thead>
+        <tr>
+          <th scope="col" class="w-[26%]">{ui.noMarkupColFeature}</th>
+          <th scope="col" class="w-[37%] text-[#16803C]">{ui.noMarkupColClean}</th>
+          <th scope="col" class="w-[37%] text-[#C32022]">{ui.noMarkupColTrap}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {ui.noMarkupRows.map((row) => (
+          <tr>
+            <th scope="row" class="font-semibold text-[#1C1C1C] text-[13px]">{row.feature}</th>
+            <td class="text-[13px] text-[#1C1C1C] bg-[#ECFDF3]/40">
+              <span class="inline-flex items-start gap-1.5">
+                <Icon name="check" class="w-4 h-4 text-[#16803C] shrink-0 mt-0.5" />
+                <span>{row.clean}</span>
+              </span>
+            </td>
+            <td class="text-[13px] text-[#5F5F5F] bg-[#FEF2F2]/40">
+              <span class="inline-flex items-start gap-1.5">
+                <Icon name="alert" class="w-4 h-4 text-[#C32022] shrink-0 mt-0.5" />
+                <span>{row.trap}</span>
+              </span>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="rounded-[4px] border-l-4 border-[#004370] bg-[#F8FAFC] px-3.5 py-2.5 text-[13px] text-[#333333] leading-relaxed">
+    {ui.noMarkupTakeaway}
+  </div>
+</section>

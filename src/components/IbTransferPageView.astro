@@ -1,0 +1,196 @@
+---
+import type { Locale } from '../data/schema';
+import { getAllBrokers } from '../i18n/brokers';
+import { getLocalizedPath } from '../i18n/config';
+import { NAV_LABELS } from '../i18n/nav';
+import { CORE_PAGES } from '../i18n/pages';
+import { UI } from '../i18n/ui';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageSchema from './PageSchema.astro';
+import BrokerBadge from './BrokerBadge.astro';
+import AccountRegisterForm from './AccountRegisterForm.astro';
+import FaqSection from './FaqSection.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = UI[locale];
+const nav = NAV_LABELS[locale];
+const c = CORE_PAGES[locale].ibTransfer;
+const brokers = getAllBrokers();
+const homeHref = getLocalizedPath(locale, 'home');
+const pageHref = getLocalizedPath(locale, 'ib-transfer');
+---
+
+<BaseLayout
+  title={c.seoTitle}
+  description={c.metaDescription}
+  routeKey="ib-transfer"
+  locale={locale}
+  ogType="article"
+>
+  <PageSchema
+    slot="head"
+    kind="ib-transfer"
+    locale={locale}
+    routeKey="ib-transfer"
+    title={c.seoTitle}
+    description={c.metaDescription}
+    breadcrumbs={[{ name: nav.ibTransfer, href: pageHref }]}
+    faqs={c.faqs}
+  />
+
+  <div class="max-w-[1140px] mx-auto px-4 py-4 sm:py-5 space-y-5">
+    <nav aria-label="Breadcrumb" class="text-[12px] text-[#5F5F5F] pb-2 border-b border-[#E5E7EB]">
+      <ol class="flex items-center gap-1.5">
+        <li><a href={homeHref} class="text-[#0B75B1] hover:underline">{nav.home}</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="font-semibold text-[#1C1C1C]">{nav.ibTransfer}</li>
+      </ol>
+    </nav>
+
+    <header class="cf-panel p-4 sm:p-5 space-y-3 border-t-[3px] border-t-[#004370]">
+      <h1 class="text-[22px] sm:text-[26px] font-bold text-[#1C1C1C] leading-tight">{c.h1}</h1>
+      <div class="rounded-[4px] border-l-4 border-[#0E8A38] bg-[#F8FAFC] px-3.5 py-2.5 text-[14px] text-[#1C1C1C] leading-relaxed">
+        {c.directAnswer}
+      </div>
+    </header>
+
+    <!-- Quick 3-Broker IB Transfer Summary Table -->
+    <section class="cf-panel p-4 sm:p-5 space-y-3">
+      <div class="cf-section-head">
+        <h2 class="text-[17px] sm:text-[19px] font-bold text-[#1C1C1C]">{c.quickSummaryTitle}</h2>
+      </div>
+      <div class="overflow-x-auto border border-[#E5E7EB] rounded-[4px]">
+        <table class="cf-table">
+          <thead>
+            <tr>
+              <th scope="col">{ui.colBroker}</th>
+              <th scope="col">{ui.colCode}</th>
+              <th scope="col">{locale === 'vi' ? 'Kênh thực hiện' : 'Transfer Channel'}</th>
+              <th scope="col">{locale === 'vi' ? 'Cơ chế sàn' : 'Broker Mechanism'}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {brokers.map((b) => (
+              <tr>
+                <th scope="row" class="whitespace-nowrap">
+                  <a href={`#transfer-${b.slug}`} class="inline-flex items-center gap-2 font-bold text-[#004370] hover:underline">
+                    <BrokerBadge slug={b.slug} size="sm" />
+                    <span>{b.name}</span>
+                  </a>
+                </th>
+                <td class="whitespace-nowrap">
+                  <div class="inline-flex items-center gap-1.5 rounded-[3px] border border-[#D6D8DB] bg-[#F8FAFC] px-2 py-0.5">
+                    <code class="tabular-mono text-[12px] font-bold text-[#004370]">{b.ibCode}</code>
+                    <button
+                      type="button"
+                      data-copy-code={b.ibCode}
+                      data-copied-text={ui.copiedLabel}
+                      class="rounded-[2px] bg-[#004370] text-white px-1.5 py-0.5 text-[10px] font-semibold cursor-pointer"
+                    >
+                      <span>{ui.copyLabel}</span>
+                    </button>
+                  </div>
+                </td>
+                <td class="text-[13px] text-[#333333]">{b.existingAccountFlow.channel[locale]}</td>
+                <td class="text-[12px] text-[#5F5F5F] leading-snug">{b.existingAccountFlow.supported[locale]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Detailed Broker Transfer Cards + 1-Click English Templates -->
+    <section class="space-y-4">
+      <h2 class="text-[18px] font-bold text-[#1C1C1C] px-0.5">{c.cardsTitle}</h2>
+      {brokers.map((b) => (
+        <article id={`transfer-${b.slug}`} class="cf-panel p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#EEEEEE] pb-3">
+            <div class="flex items-center gap-2.5">
+              <BrokerBadge slug={b.slug} size="md" />
+              <div>
+                <h3 class="text-[17px] font-bold text-[#004370]">{b.name} — IB Code: <code class="tabular-mono">{b.ibCode}</code></h3>
+                <p class="text-[12px] text-[#5F5F5F]">
+                  XAU: <strong class="tabular-mono text-[#16803C]">${b.xauRebatePerLot.toFixed(2)}/lot</strong> · {b.noMarkupBadge[locale]}
+                </p>
+              </div>
+            </div>
+            <a href={getLocalizedPath(locale, b.routeKey)} class="btn-cf-outline px-3 py-1.5 text-[12px]">
+              {ui.viewDetailsBtn} →
+            </a>
+          </div>
+
+          <ol class="space-y-2 text-[14px] text-[#333333]">
+            {b.existingAccountFlow.steps[locale].map((step, idx) => (
+              <li class="flex items-start gap-2.5 leading-relaxed">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-[3px] bg-[#004370] text-white text-[12px] font-bold tabular-mono shrink-0 mt-0.5">
+                  {idx + 1}
+                </span>
+                <span>{step}</span>
+              </li>
+            ))}
+          </ol>
+
+          <div class="rounded-[4px] border border-[#D6D8DB] bg-[#F8FAFC] p-3.5 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[12px] border-b border-[#E5E7EB] pb-2">
+              <div class="space-y-0.5 text-[#5F5F5F]">
+                <p>
+                  <strong class="text-[#1C1C1C]">{ui.sendToLabel}</strong>{' '}
+                  <code class="tabular-mono font-bold text-[#0B75B1]">{b.existingAccountFlow.supportEmail}</code>
+                </p>
+                <p>
+                  <strong class="text-[#1C1C1C]">{ui.subjectLabel}</strong>{' '}
+                  <span>{b.existingAccountFlow.emailSubject}</span>
+                </p>
+              </div>
+              <button
+                type="button"
+                data-copy-code={b.existingAccountFlow.emailTemplate}
+                data-copied-text={ui.copiedLabel}
+                class="btn-cf-navy px-3 py-1.5 text-[12px]"
+              >
+                <Icon name="copy" class="w-3.5 h-3.5" />
+                <span>{ui.copyEmailBtn}</span>
+              </button>
+            </div>
+            <pre class="whitespace-pre-wrap rounded-[3px] border border-[#E5E7EB] bg-white p-3 text-[12px] tabular-mono text-[#1C1C1C] leading-relaxed">{b.existingAccountFlow.emailTemplate}</pre>
+          </div>
+
+          <p class="text-[12px] text-[#5F5F5F] leading-relaxed">{b.existingAccountFlow.fallbackNote[locale]}</p>
+        </article>
+      ))}
+    </section>
+
+    <!-- Zero-Lead-Loss Account Verification Form -->
+    <AccountRegisterForm locale={locale} />
+
+    <!-- Transfer FAQs -->
+    <FaqSection heading={c.faqTitle} faqs={c.faqs} sectionId="ib-faq" />
+  </div>
+</BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-code]').forEach((btn) => {
+    if (btn.dataset.copyBound === '1') return;
+    btn.dataset.copyBound = '1';
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copyCode || '';
+      const span = btn.querySelector('span');
+      const orig = span ? span.textContent : '';
+      try {
+        await navigator.clipboard.writeText(text);
+        if (span) span.textContent = btn.dataset.copiedText || 'Copied';
+        setTimeout(() => {
+          if (span && orig) span.textContent = orig;
+        }, 1600);
+      } catch {
+        // ignore clipboard denial
+      }
+    });
+  });
+</script>

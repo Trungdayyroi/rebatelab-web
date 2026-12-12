@@ -1,0 +1,203 @@
+---
+import type { BrokerData, Locale } from '../data/schema';
+import { getLocalizedPath } from '../i18n/config';
+import { getBrokerPartnerLink } from '../i18n/brokers';
+import { UI } from '../i18n/ui';
+import BrokerBadge from './BrokerBadge.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  brokers: BrokerData[];
+  locale: Locale;
+  showHeaderLink?: boolean;
+}
+
+const { brokers, locale, showHeaderLink = true } = Astro.props;
+const ui = UI[locale];
+const compareHref = getLocalizedPath(locale, 'compare');
+---
+
+<section id="broker-comparison" aria-labelledby="broker-compare-heading" class="cf-panel p-4 sm:p-5 space-y-4">
+  <div class="cf-section-head">
+    <h2 id="broker-compare-heading" class="text-[17px] sm:text-[19px] font-bold text-[#1C1C1C]">
+      {ui.compareSectionTitle}
+    </h2>
+    {showHeaderLink && (
+      <a
+        href={compareHref}
+        class="text-[12px] font-semibold text-[#0B75B1] hover:text-[#004370] hover:underline whitespace-nowrap shrink-0"
+      >
+        {ui.compareSectionLink}
+      </a>
+    )}
+  </div>
+
+  {/* Desktop Dense 5-Column CafeF Table (Fits 100% inside 740px with 0 horizontal scrollbar) */}
+  <div class="hidden md:block border border-[#E5E7EB] rounded-[4px] overflow-hidden">
+    <table class="cf-table">
+      <thead>
+        <tr>
+          <th scope="col" class="w-[18%]">{ui.colBroker}</th>
+          <th scope="col" class="w-[21%]">{ui.colXauRebate}</th>
+          <th scope="col" class="w-[24%]">{ui.colSpreadCommitment}</th>
+          <th scope="col" class="w-[19%]">{ui.colCode}</th>
+          <th scope="col" class="w-[18%] text-right">{ui.colAction}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {brokers.map((b) => {
+          const detailHref = getLocalizedPath(locale, b.routeKey);
+          const extLink = getBrokerPartnerLink(b, locale);
+          return (
+            <tr>
+              <th scope="row" class="font-semibold text-[#1C1C1C] whitespace-nowrap">
+                <a href={detailHref} class="inline-flex items-center gap-2 group">
+                  <BrokerBadge slug={b.slug} size="md" />
+                  <div>
+                    <span class="block text-[14px] font-bold text-[#1C1C1C] group-hover:text-[#0B75B1]">
+                      {b.name}
+                    </span>
+                    <span class="block text-[11px] font-normal text-[#767676]">
+                      Min {b.minDeposit} · {b.maxLeverage}
+                    </span>
+                  </div>
+                </a>
+              </th>
+              <td class="whitespace-nowrap">
+                <div class="leading-tight">
+                  <span class="tabular-mono text-[16px] font-bold text-[#16803C]">
+                    ${b.xauRebatePerLot.toFixed(2)}
+                  </span>
+                  <span class="text-[11px] text-[#5F5F5F]">{ui.perLotUnit}</span>
+                </div>
+                <div class="mt-0.5 text-[11px] text-[#5F5F5F] tabular-mono">
+                  {ui.upToPrefix}<strong class="text-[#1C1C1C]">${b.maxRebatePerLot.toFixed(2)}</strong>{ui.perLotUnit}
+                </div>
+              </td>
+              <td>
+                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[3px] bg-[#ECFDF3] border border-[#BBF7D0] text-[#16803C] text-[11px] font-semibold leading-tight">
+                  <Icon name="check" class="w-3 h-3 shrink-0" />
+                  <span>{b.slug === 'hfm' ? (locale === 'vi' ? '0% Markup (Không SP43)' : '0% Markup (No SP43)') : (locale === 'vi' ? 'Spread gốc 0% Markup' : '0% Spread Markup')}</span>
+                </span>
+                <p class="mt-1 text-[11px] text-[#5F5F5F] leading-snug">
+                  {b.payoutSchedule[locale]}
+                </p>
+              </td>
+              <td class="whitespace-nowrap">
+                <div class="inline-flex items-center gap-1 rounded-[3px] border border-[#D6D8DB] bg-[#F8FAFC] px-1.5 py-1">
+                  <code class="tabular-mono text-[12px] font-bold text-[#004370]">{b.ibCode}</code>
+                  <button
+                    type="button"
+                    data-copy-code={b.ibCode}
+                    data-copied-text={ui.copiedLabel}
+                    class="inline-flex items-center gap-0.5 rounded-[2px] bg-[#004370] hover:bg-[#003152] text-white px-1.5 py-0.5 text-[10px] font-semibold cursor-pointer transition-colors"
+                  >
+                    <Icon name="copy" class="w-2.5 h-2.5" />
+                    <span>{ui.copyLabel}</span>
+                  </button>
+                </div>
+              </td>
+              <td class="text-right whitespace-nowrap">
+                <div class="inline-flex flex-col items-end gap-1">
+                  <a
+                    href={extLink}
+                    target="_blank"
+                    rel="nofollow sponsored noopener noreferrer"
+                    class="btn-cf-cta px-2.5 py-1 text-[12px] w-full"
+                  >
+                    {ui.openAccountBtn} →
+                  </a>
+                  <a
+                    href={detailHref}
+                    class="text-[11px] font-semibold text-[#0B75B1] hover:underline"
+                  >
+                    {ui.viewDetailsBtn}
+                  </a>
+                </div>
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+
+  {/* Mobile Ultra-Compact 3-Card Stack */}
+  <div class="md:hidden space-y-2.5">
+    {brokers.map((b) => {
+      const detailHref = getLocalizedPath(locale, b.routeKey);
+      const extLink = getBrokerPartnerLink(b, locale);
+      return (
+        <article class="rounded-[4px] border border-[#E5E7EB] bg-white p-3 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <a href={detailHref} class="flex items-center gap-2.5 min-w-0">
+              <BrokerBadge slug={b.slug} size="md" />
+              <div class="min-w-0">
+                <h3 class="text-[15px] font-bold text-[#1C1C1C] leading-tight">{b.name}</h3>
+                <p class="text-[11px] text-[#16803C] font-semibold truncate">{b.noMarkupBadge[locale]}</p>
+              </div>
+            </a>
+            <div class="text-right shrink-0">
+              <p class="tabular-mono text-[17px] font-bold text-[#16803C] leading-none">
+                ${b.xauRebatePerLot.toFixed(2)}<span class="text-[11px] font-normal text-[#5F5F5F]">/lot</span>
+              </p>
+              <p class="mt-0.5 text-[11px] text-[#5F5F5F] tabular-mono">
+                {ui.upToPrefix}${b.maxRebatePerLot.toFixed(2)}
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#EEEEEE]">
+            <div class="inline-flex items-center gap-1.5 rounded-[3px] border border-[#D6D8DB] bg-[#F8FAFC] px-2 py-1">
+              <span class="text-[11px] text-[#5F5F5F]">IB:</span>
+              <code class="tabular-mono text-[12px] font-bold text-[#004370]">{b.ibCode}</code>
+              <button
+                type="button"
+                data-copy-code={b.ibCode}
+                data-copied-text={ui.copiedLabel}
+                class="rounded-[2px] bg-[#004370] text-white px-1.5 py-0.5 text-[10px] font-semibold cursor-pointer"
+              >
+                <span>{ui.copyLabel}</span>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <a href={detailHref} class="btn-cf-outline px-2.5 py-1.5 text-[12px] whitespace-nowrap">
+                {ui.viewDetailsBtn}
+              </a>
+              <a
+                href={extLink}
+                target="_blank"
+                rel="nofollow sponsored noopener noreferrer"
+                class="btn-cf-cta px-2.5 py-1.5 text-[12px] whitespace-nowrap"
+              >
+                {ui.openAccountBtn} →
+              </a>
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-code]').forEach((btn) => {
+    if (btn.dataset.copyBound === '1') return;
+    btn.dataset.copyBound = '1';
+    btn.addEventListener('click', async () => {
+      const code = btn.dataset.copyCode || '';
+      const span = btn.querySelector('span');
+      const orig = span ? span.textContent : btn.textContent;
+      try {
+        await navigator.clipboard.writeText(code);
+        if (span) span.textContent = btn.dataset.copiedText || 'Copied';
+        setTimeout(() => {
+          if (span && orig) span.textContent = orig;
+        }, 1600);
+      } catch {
+        // ignore clipboard denial
+      }
+    });
+  });
+</script>

@@ -1,0 +1,40 @@
+---
+import type { BrokerData, Locale } from '../data/schema';
+import { getBrokerPartnerLink } from '../i18n/brokers';
+import { UI } from '../i18n/ui';
+import Icon from './Icon.astro';
+
+interface Props {
+  broker: BrokerData;
+  locale: Locale;
+}
+
+const { broker, locale } = Astro.props;
+const ui = UI[locale];
+const extLink = getBrokerPartnerLink(broker, locale);
+---
+
+<div
+  class="lg:hidden fixed bottom-0 inset-x-0 z-40 h-[56px] bg-white border-t border-[#D6D8DB] shadow-[0_-2px_8px_rgba(0,0,0,0.06)] px-3 flex items-center justify-between gap-2"
+  aria-label={`${broker.name} quick action bar`}
+>
+  <button
+    type="button"
+    data-copy-code={broker.ibCode}
+    data-copied-text={ui.copiedLabel}
+    class="flex items-center gap-1.5 rounded-[4px] border border-[#D6D8DB] bg-[#F8FAFC] px-2.5 h-[38px] text-[12px] font-semibold text-[#004370] cursor-pointer shrink-0"
+  >
+    <Icon name="copy" class="w-3.5 h-3.5" />
+    <code class="tabular-mono font-bold">{broker.ibCode}</code>
+    <span class="text-[11px] text-[#5F5F5F]">({ui.copyLabel})</span>
+  </button>
+
+  <a
+    href={extLink}
+    target="_blank"
+    rel="nofollow sponsored noopener noreferrer"
+    class="btn-cf-cta flex-1 h-[38px] px-3 text-[13px] whitespace-nowrap"
+  >
+    {ui.mobileRegisterCta} (${broker.xauRebatePerLot.toFixed(2)}/lot)
+  </a>
+</div>

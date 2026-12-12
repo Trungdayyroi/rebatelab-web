@@ -1,189 +1,276 @@
 {
-  "slug": "exness-rebates",
+  "slug": "exness",
+  "routeKey": "broker-exness",
   "name": "Exness",
-  "alternateNames": [],
+  "alternateNames": ["Exness Global"],
   "officialUrl": "https://www.exness.com/",
   "foundedYear": 2008,
-  "headquarters": "Limassol, Cyprus / Global Entities",
-  "regulators": ["FSA (Seychelles)", "FSCA (South Africa)", "FSC (BVI)", "FSC (Mauritius)", "CySEC", "FCA", "CMA", "CBCS"],
-  "eligibleEntities": [
-    "Exness (SC) Ltd — Seychelles FSA",
-    "Exness ZA (PTY) Ltd — South Africa FSCA",
-    "Exness (VG) Ltd — British Virgin Islands FSC"
-  ],
-  "restrictedRegions": [
-    "EEA / EU retail clients",
-    "United Kingdom (UK)",
-    "United States (USA)",
-    "Restricted retail jurisdictions per Exness entity policy"
-  ],
-  "seoTitle": "Exness Rebates & Cashback Rates | Up to 18% Spread",
-  "metaDescription": "Earn verified Exness net client rebates: 18% of spread on Standard/Cent, 15.3% on Pro, $0.39/lot EURUSD & $1.35/lot XAUUSD on Raw/Zero. Daily Auto-Rebate.",
-  "h1": "Exness Rebates & Cashback",
-  "directAnswer": "Exness net client rebates pay 18% of spread on Standard and Standard Cent accounts, 15.3% of spread on Pro accounts, and $0.39/lot on EURUSD or $1.35/lot on XAUUSD for Raw Spread and Zero accounts with zero spread markup. Rebates credit Daily via Auto-Rebate ($0 minimum, $0 fee) under Partner Code i5fxfd7atc.",
-  "overview": "Exness is a multi-asset retail CFD broker operating since 2008 across MetaTrader 4, MetaTrader 5, and the Exness Trade App. Linking an eligible Exness Personal Area under partner code i5fxfd7atc enables automated daily net client cashback directly to your trading account while retaining identical spreads, execution speed, and leverage.",
-  "accountTypes": ["Standard", "Standard Cent", "Pro", "Raw Spread", "Zero"],
-  "rebateUnitNote": "All figures below are Net Client Rebates (percentage of spread or USD per standard round-turn lot) with zero spread markup. Sub-instruments outside EURUSD/XAUUSD on Raw & Zero vary by instrument.",
-  "rebateMatrix": [
-    {
-      "assetClass": "Forex Majors (EUR/USD)",
-      "rates": {
-        "Standard": "18% of spread",
-        "Standard Cent": "18% of spread",
-        "Pro": "15.3% of spread",
-        "Raw Spread": "$0.39/lot",
-        "Zero": "$0.39/lot"
-      }
-    },
-    {
-      "assetClass": "Metals (XAU/USD)",
-      "rates": {
-        "Standard": "18% of spread",
-        "Standard Cent": "18% of spread",
-        "Pro": "15.3% of spread",
-        "Raw Spread": "$1.35/lot",
-        "Zero": "$1.35/lot"
-      }
-    },
-    {
-      "assetClass": "Energies (Oil)",
-      "rates": {
-        "Standard": "18% of spread",
-        "Standard Cent": "Not available on Cent",
-        "Pro": "15.3% of spread",
-        "Raw Spread": "Varies by instrument",
-        "Zero": "Varies by instrument"
-      }
-    },
-    {
-      "assetClass": "Indices",
-      "rates": {
-        "Standard": "18% of spread",
-        "Standard Cent": "Not available on Cent",
-        "Pro": "15.3% of spread",
-        "Raw Spread": "Varies by instrument",
-        "Zero": "Varies by instrument"
-      }
-    },
-    {
-      "assetClass": "Cryptocurrencies",
-      "rates": {
-        "Standard": "18% of spread",
-        "Standard Cent": "18% of spread",
-        "Pro": "15.3% of spread",
-        "Raw Spread": "Varies by instrument",
-        "Zero": "Varies by instrument"
-      }
-    },
-    {
-      "assetClass": "Stocks",
-      "rates": {
-        "Standard": "18% of spread",
-        "Standard Cent": "Not available on Cent",
-        "Pro": "15.3% of spread",
-        "Raw Spread": "Varies by instrument",
-        "Zero": "Varies by instrument"
-      }
-    }
-  ],
-  "accountCalc": {
-    "Standard": {
-      "calcMode": "spread_pct",
-      "calcRatePerLot": 18,
-      "typicalSpreadUsdPerLot": 10,
-      "calcNote": "18% of spread · Illustrative ~$10/lot EURUSD Standard spread ($1.80/lot)"
-    },
-    "Standard Cent": {
-      "calcMode": "spread_pct",
-      "calcRatePerLot": 18,
-      "typicalSpreadUsdPerLot": 10,
-      "calcNote": "18% of spread · Illustrative ~$10/standard-lot equivalent spread"
-    },
-    "Pro": {
-      "calcMode": "spread_pct",
-      "calcRatePerLot": 15.3,
-      "typicalSpreadUsdPerLot": 7,
-      "calcNote": "15.3% of spread · Illustrative ~$7/lot EURUSD Pro spread ($1.07/lot)"
-    },
-    "Raw Spread": {
-      "calcMode": "fixed",
-      "calcRatePerLot": 0.39,
-      "typicalSpreadUsdPerLot": 7,
-      "calcNote": "Fixed $0.39/lot EURUSD ($1.35/lot XAUUSD) on $7/lot Raw commission"
-    },
-    "Zero": {
-      "calcMode": "fixed",
-      "calcRatePerLot": 0.39,
-      "typicalSpreadUsdPerLot": 7,
-      "calcNote": "Fixed $0.39/lot EURUSD ($1.35/lot XAUUSD) on Zero account"
-    }
+  "headquarters": {
+    "vi": "Quốc tế (Limassol / Các pháp nhân toàn cầu)",
+    "en": "Global Entities (Seychelles / FSCA / BVI)"
   },
-  "heroCalc": {
-    "calcMode": "spread_pct",
-    "ratePerLot": 3.6,
-    "note": "Est. at 18% spread · Standard XAUUSD (~$20 spread)"
-  },
-  "partnerLink": "https://one.toexness.com/a/i5fxfd7atc",
+  "regulators": ["FSA (Seychelles)", "FSCA (South Africa)", "FSC (BVI)", "FSC (Mauritius)", "CySEC", "FCA"],
+  "minDeposit": "$10",
+  "maxLeverage": "1:Unlimited",
+  "platforms": ["MT4", "MT5", "Exness Trade App", "Web Terminal"],
   "ibCode": "i5fxfd7atc",
-  "payoutFrequency": "Daily (Auto-Rebate directly to trading account)",
-  "payoutMethods": "Direct Auto-Rebate to Exness Trading Account",
+  "partnerLinks": {
+    "vi": "https://one.toexness.com/intl/vi/a/i5fxfd7atc",
+    "en": "https://one.toexness.com/a/i5fxfd7atc"
+  },
+  "xauRebatePerLot": 3.6,
+  "maxRebatePerLot": 15.3,
+  "typicalXauSpreadUsd": 20.0,
+  "noMarkupHighlight": true,
+  "noMarkupBadge": {
+    "vi": "Spread gốc 0% Markup",
+    "en": "Original Spread · 0% Markup"
+  },
+  "payoutSchedule": {
+    "vi": "Hằng ngày · Buổi trưa (UTC+7)",
+    "en": "Daily · Midday (UTC+7)"
+  },
+  "payoutWallet": {
+    "vi": "Trực tiếp vào Tài khoản giao dịch (Exness Auto-Rebate)",
+    "en": "Directly to Exness Trading Account (Auto-Rebate)"
+  },
   "minWithdrawal": "$0",
   "withdrawalFee": "$0",
-  "exclusions": [
-    "Trades executed using EXD-Cashback promotional credits are excluded from IB rebate calculations.",
-    "Only accounts registered under eligible offshore/international Exness entities (such as FSA, FSCA, or FSC) qualify; EEA/UK retail entities are excluded.",
-    "Artificial volume generation (churning) or abusive arbitrage strategies may be voided by the broker under partner compliance rules.",
-    "Broker-level instrument eligibility rules apply to specific crypto or stock CFDs."
-  ],
-  "newAccountSteps": [
-    "Clear browser cookies or open a private window, then click our Exness partner registration link (https://one.toexness.com/a/i5fxfd7atc) or scan the QR code.",
-    "Complete your Exness Personal Area signup and identity verification (KYC) under an eligible regulatory entity (Partner Code: i5fxfd7atc).",
-    "Open your preferred live trading account (Standard, Standard Cent, Pro, Raw Spread, or Zero) inside the Personal Area.",
-    "Submit your live Exness trading account number in the Registration Form directly below so daily Auto-Rebate tracking is activated."
-  ],
-  "existingAccountFlow": {
-    "supported": "Supported via Exness Partner Change request (subject to Exness approval policy)",
-    "channel": "Exness Live Chat or Email Support",
-    "supportEmail": "support@exness.com",
-    "steps": [
-      "Log in to your existing Exness Personal Area and contact Exness Support via Live Chat or email support@exness.com.",
-      "Submit a 'Partner Change' request using the copyable template below with Partner Code i5fxfd7atc.",
-      "Wait for Exness confirmation (processing time varies by region). After approval, open a new trading account inside your Personal Area so new trades track under the updated partner link.",
-      "Submit the newly opened trading account number in the Registration Form directly below to activate tracking."
-    ],
-    "emailSubject": "Request to change IB partner to i5fxfd7atc for my Exness Personal Area",
-    "emailTemplate": "Dear Exness Support,\n\nPlease move my Exness Personal Area / account [YOUR_ACCOUNT_NUMBER] under Partner Link https://one.toexness.com/a/i5fxfd7atc (Partner Code: i5fxfd7atc).\n\nReason: I would like to receive rebate and trading support services from this partner.\n\nKind regards,\n[YOUR_FULL_NAME]",
-    "fallbackNote": "Important: Partner reassignment is approved at the sole discretion of Exness. If Exness declines a partner change on your existing Personal Area, you may register a new Exness Personal Area using a different email address via https://one.toexness.com/a/i5fxfd7atc in compliance with Exness multi-profile guidelines."
-  },
-  "faqs": [
+  "accountTiers": [
     {
-      "question": "Does joining an Exness rebate program increase my spreads or commissions?",
-      "answer": "No. Your spreads, commissions, leverage, and order execution on Exness remain identical to opening a direct account without a partner. RebateLab returns a major share of IB commissions as net client cashback with zero spread markup."
+      "name": "Standard",
+      "spreadInfo": { "vi": "Từ 0.2 pip (~$20/lot XAU)", "en": "From 0.2 pips (~$20/lot XAU)" },
+      "commissionInfo": { "vi": "$0", "en": "$0" },
+      "xauRebateLabel": { "vi": "$3.60 / lot (Vàng XAU)", "en": "$3.60 / lot (XAU/USD)" },
+      "calcXauRatePerLot": 3.6,
+      "typicalCostUsdPerLot": 20.0,
+      "eligible": true,
+      "note": {
+        "vi": "Phổ biến nhất, không phí commission, hoàn trực tiếp theo spread giao dịch.",
+        "en": "Most popular tier, zero commission, automated daily cashback on closed volume."
+      }
     },
     {
-      "question": "What are the net client rebate rates for Exness accounts?",
-      "answer": "Standard and Standard Cent accounts earn 18% of spread, Pro accounts earn 15.3% of spread, and Raw Spread / Zero accounts earn $0.39/lot on EURUSD and $1.35/lot on XAUUSD across eligible international entities."
+      "name": "Standard Cent",
+      "spreadInfo": { "vi": "Từ 0.3 pip (đơn vị Cent)", "en": "From 0.3 pips (Cent lots)" },
+      "commissionInfo": { "vi": "$0", "en": "$0" },
+      "xauRebateLabel": { "vi": "Tỷ lệ tương đương Standard (tính theo USC)", "en": "Proportional to Standard (paid in USC)" },
+      "calcXauRatePerLot": 0.04,
+      "typicalCostUsdPerLot": 0.2,
+      "eligible": true,
+      "note": {
+        "vi": "Phù hợp kiểm thử chiến lược EA hoặc vốn nhỏ (1 lot Cent = 0.01 lot chuẩn).",
+        "en": "Built for EA testing and smaller balances (1 Cent lot = 0.01 standard lot)."
+      }
     },
     {
-      "question": "Can I receive rebates on an existing Exness account?",
-      "answer": "Yes, in most cases you can request a Partner Change through Exness Live Chat or support@exness.com using Partner Code i5fxfd7atc. Once approved by Exness, open a new trading account inside your Personal Area and submit its ID in the form below."
+      "name": "Pro",
+      "spreadInfo": { "vi": "Từ 0.1 pip (khớp lệnh tức thì/thị trường)", "en": "From 0.1 pips (instant/market execution)" },
+      "commissionInfo": { "vi": "$0", "en": "$0" },
+      "xauRebateLabel": { "vi": "Theo biểu phí Pro (Up to $15.30/lot tùy mã)", "en": "Pro schedule (Up to $15.30/lot by symbol)" },
+      "calcXauRatePerLot": 2.25,
+      "typicalCostUsdPerLot": 12.5,
+      "eligible": true,
+      "note": {
+        "vi": "Spread thấp hơn Standard, tổng chi phí ròng tối ưu cho trader giao dịch thường xuyên.",
+        "en": "Tighter spreads than Standard with competitive all-in net cost for active traders."
+      }
     },
     {
-      "question": "When are Exness rebates paid and what is the minimum withdrawal?",
-      "answer": "Exness rebates are credited Daily via Auto-Rebate directly to your trading account with a $0 minimum withdrawal threshold and $0 fee."
+      "name": "Raw Spread",
+      "spreadInfo": { "vi": "Từ 0.0 pip", "en": "From 0.0 pips" },
+      "commissionInfo": { "vi": "Lên tới $3.50/chiều ($7/lot)", "en": "Up to $3.50/side ($7/lot RT)" },
+      "xauRebateLabel": { "vi": "Cố định theo mã (Up to $15.30/lot)", "en": "Fixed per symbol (Up to $15.30/lot)" },
+      "calcXauRatePerLot": 1.35,
+      "typicalCostUsdPerLot": 10.5,
+      "eligible": true,
+      "note": {
+        "vi": "Phù hợp scalping Vàng và Forex chính cần chênh lệch sát 0.",
+        "en": "Designed for Gold and major FX scalpers requiring raw interbank pricing."
+      }
     },
     {
-      "question": "Why might a closed Exness trade not receive a rebate?",
-      "answer": "Common reasons include trading with EXD-Cashback credits, holding an account under a restricted jurisdiction (such as EEA or UK entities), trading on an older sub-account created before partner reassignment, or broker-flagged churning activity."
-    },
-    {
-      "question": "Which Exness regulatory entities qualify for RebateLab cashback?",
-      "answer": "Accounts registered under international Exness entities such as Seychelles FSA, South Africa FSCA, or BVI FSC typically qualify, while EEA/CySEC and UK/FCA retail entities are excluded due to regional regulations."
-    },
-    {
-      "question": "Do I earn Exness rebates on both winning and losing trades?",
-      "answer": "Yes. Exness rebates are calculated from eligible closed trading volume (spread or commission generated), regardless of whether the position closes in profit or loss, provided the trade meets broker compliance rules."
+      "name": "Zero",
+      "spreadInfo": { "vi": "0.0 pip phần lớn phiên chính", "en": "0.0 pips on top instruments" },
+      "commissionInfo": { "vi": "Từ $0.20/chiều tùy sản phẩm", "en": "From $0.20/side by instrument" },
+      "xauRebateLabel": { "vi": "Cố định theo mã (Up to $15.30/lot)", "en": "Fixed per symbol (Up to $15.30/lot)" },
+      "calcXauRatePerLot": 1.35,
+      "typicalCostUsdPerLot": 11.0,
+      "eligible": true,
+      "note": {
+        "vi": "Giữ spread 0.0 trên 30 cặp chính, hoàn phí tự động vào tài khoản giao dịch.",
+        "en": "Zero spread on top 30 instruments with daily automated cashback."
+      }
     }
   ],
-  "lastUpdated": "2026-12-04"
+  "eligibleEntities": [
+    "Exness (SC) Ltd — FSA (Seychelles)",
+    "Exness ZA (PTY) Ltd — FSCA (South Africa)",
+    "Exness (VG) Ltd — FSC (British Virgin Islands)"
+  ],
+  "restrictedRegions": {
+    "vi": [
+      "Khách hàng bán lẻ thuộc EEA / Liên minh Châu Âu (CySEC)",
+      "Vương quốc Anh (UK FCA) & Hoa Kỳ (USA)",
+      "Các vùng lãnh thổ hạn chế theo chính sách từng thời điểm của Exness"
+    ],
+    "en": [
+      "EEA / European Union retail clients (CySEC restrictions)",
+      "United Kingdom (UK FCA) & United States (USA)",
+      "Other restricted jurisdictions under Exness entity policy"
+    ]
+  },
+  "eligibleRules": {
+    "vi": [
+      "Tài khoản live (Standard, Cent, Pro, Raw Spread, Zero) đăng ký dưới mã đối tác i5fxfd7atc",
+      "Lệnh đóng hợp lệ trên MT4, MT5 hoặc Exness Trade App (tính cả lệnh thắng và lệnh thua)",
+      "Tài khoản thuộc pháp nhân quốc tế đủ điều kiện (FSA Seychelles, FSCA, FSC)",
+      "Đổi đối tác thành công và đã mở tài khoản giao dịch MT4/MT5 mới trong Khu vực Cá nhân"
+    ],
+    "en": [
+      "Live accounts (Standard, Cent, Pro, Raw Spread, Zero) linked under partner code i5fxfd7atc",
+      "Eligible closed trades on MT4, MT5, or Exness Trade App (winning and losing trades alike)",
+      "Accounts onboarded under qualifying international Exness entities (FSA, FSCA, FSC)",
+      "Existing clients who completed Partner Change and opened a new MT4/MT5 account afterward"
+    ]
+  },
+  "exclusionRules": {
+    "vi": [
+      "Tài khoản Demo và các lệnh thuộc hệ thống Copy Trading (Social Trading) không được tính hoàn phí",
+      "Lệnh đóng đối ứng Close By (khối lượng phát sinh bằng 0) hoặc dùng tín dụng khuyến mãi EXD-Cashback",
+      "Lệnh giao dịch trên ID tài khoản cũ tạo trước thời điểm Exness phê duyệt chuyển đối tác",
+      "Hành vi tạo khối lượng ảo (churning) hoặc lạm dụng chênh lệch giá bị bộ phận tuân thủ Exness hủy hoa hồng"
+    ],
+    "en": [
+      "Demo accounts and Copy Trading (Social Trading) orders are excluded from IB rebates",
+      "Close-By orders (zero new spread volume) and volume funded by EXD-Cashback promotional credits",
+      "Trades executed on legacy sub-accounts opened prior to Exness Partner Change approval",
+      "Churning or abusive arbitrage volume voided under Exness partner compliance rules"
+    ]
+  },
+  "newAccountSteps": {
+    "vi": [
+      "Mở cửa sổ ẩn danh (Incognito) để tránh dính cookie cũ, sau đó bấm nút Mở Tài Khoản Exness (link chính chủ one.toexness.com/intl/vi/a/i5fxfd7atc).",
+      "Điền email, mật khẩu và nhập mã đối tác i5fxfd7atc vào mục Mã đối tác (nếu ô nhập xuất hiện), hoàn tất xác minh danh tính KYC.",
+      "Tạo tài khoản giao dịch live (Standard, Pro, Raw Spread hoặc Zero), nạp tiền và bắt đầu giao dịch.",
+      "Gửi số tài khoản giao dịch vào Form kiểm tra ID bên dưới để RebateLab xác nhận đã gắn đúng mã i5fxfd7atc (hoàn tiền tự động mỗi trưa)."
+    ],
+    "en": [
+      "Open a private/incognito window to clear old cookies, then click Open Exness Account via our official link (one.toexness.com/a/i5fxfd7atc).",
+      "Complete your Personal Area signup with Partner Code i5fxfd7atc and verify identity (KYC) under an eligible international entity.",
+      "Open your preferred live trading account (Standard, Pro, Raw Spread, or Zero) and fund your account.",
+      "Submit your live trading account ID in the verification form below so RebateLab confirms linkage under i5fxfd7atc (daily Auto-Rebate activates automatically)."
+    ]
+  },
+  "existingAccountFlow": {
+    "supported": {
+      "vi": "Hỗ trợ 2 cách: Gửi yêu cầu Đổi Đối Tác (Partner Change) trong Khu vực Cá nhân hoặc mở hồ sơ mới bằng email khác.",
+      "en": "Supported via Exness Partner Change request in your Personal Area (or registering a fresh profile with another email if declined)."
+    },
+    "channel": {
+      "vi": "Exness Live Chat hoặc Email support@exness.com",
+      "en": "Exness Live Chat or Email support@exness.com"
+    },
+    "supportEmail": "support@exness.com",
+    "steps": {
+      "vi": [
+        "Đăng nhập Khu vực Cá nhân Exness → mở Live Chat (hoặc gửi email tới support@exness.com) chọn mục Yêu cầu Đổi Đối Tác (Partner Change).",
+        "Dán đường link đối tác https://one.toexness.com/intl/vi/a/i5fxfd7atc và mã i5fxfd7atc (có thể sao chép mẫu tiếng Anh chuẩn bên dưới).",
+        "Chờ Exness xác nhận qua email (thời gian duyệt tùy khu vực). Lệnh đang mở và lịch sử giao dịch cũ không bị ảnh hưởng.",
+        "Sau khi duyệt thành công, mở 1 tài khoản giao dịch MT4/MT5 mới trong cùng Khu vực Cá nhân, chuyển tiền nội bộ sang và gửi số tài khoản mới vào Form bên dưới."
+      ],
+      "en": [
+        "Log in to your Exness Personal Area and contact Live Chat or email support@exness.com to submit a Partner Change request.",
+        "Provide partner link https://one.toexness.com/a/i5fxfd7atc and Partner Code i5fxfd7atc using the 1-click English template below.",
+        "Wait for Exness confirmation (processing time varies by region). Your existing open positions and balance remain untouched.",
+        "Once approved, open a new MT4/MT5 trading account inside your Personal Area, transfer funds internally, and verify the new ID in our form below."
+      ]
+    },
+    "emailSubject": "Partner Change Request — Partner Code i5fxfd7atc",
+    "emailTemplate": "Dear Exness Support,\n\nPlease move my Exness Personal Area / account [YOUR_ACCOUNT_NUMBER] under Partner Link https://one.toexness.com/a/i5fxfd7atc (Partner Code: i5fxfd7atc).\n\nReason: I would like to receive rebate and trading cost analysis support from this partner.\n\nKind regards,\n[YOUR_FULL_NAME]",
+    "fallbackNote": {
+      "vi": "Lưu ý: Quyền duyệt đổi đối tác thuộc về Exness. Nếu Khu vực Cá nhân cũ không đủ điều kiện chuyển đối tác, bạn có thể đăng ký Khu vực Cá nhân mới bằng email khác qua link đối tác chính chủ (vẫn xác minh bằng giấy tờ hợp lệ theo quy định đa hồ sơ của Exness).",
+      "en": "Note: Partner reassignment is reviewed solely by Exness. If your existing Personal Area is ineligible for transfer, you may register a new Personal Area with a different email via our partner link in accordance with Exness guidelines."
+    }
+  },
+  "seo": {
+    "vi": {
+      "title": "Backcom Exness 2026: Hoàn $3.60/Lot Vàng · Up to $15.30 · 0% Markup",
+      "description": "Hoàn phí Exness tự động hằng ngày về tài khoản giao dịch: $3.60/lot Vàng XAU/USD, tối đa $15.30/lot, spread gốc 0% Markup. Mã đối tác i5fxfd7atc & hướng dẫn đổi IB.",
+      "h1": "Backcom Exness 2026 — Hoàn Phí Tự Động Hằng Ngày (0% Markup)",
+      "directAnswer": "Hoàn phí Exness qua RebateLab (mã đối tác i5fxfd7atc) chi trả thực nhận $3.60/lot cho Vàng XAU/USD và lên tới $15.30/lot tùy mã sản phẩm trên spread gốc 100% không cộng Markup. Tiền hoàn được hệ thống Exness Auto-Rebate trả tự động mỗi buổi trưa (UTC+7) thẳng vào tài khoản giao dịch, tối thiểu $0 và miễn phí rút.",
+      "overview": "Exness hoạt động từ năm 2008 trên MT4, MT5 và Exness Trade App, nổi bật với nạp rút tức thì và cơ chế Auto-Rebate trực tiếp từ sàn. Khi gắn tài khoản hợp lệ dưới mã đối tác i5fxfd7atc, spread, phí Raw và tốc độ khớp lệnh giữ nguyên 100% như mở trực tiếp."
+    },
+    "en": {
+      "title": "Exness Rebates 2026: $3.60/Lot XAUUSD · Up to $15.30 · 0% Markup",
+      "description": "Automated daily Exness cashback directly to your trading account: $3.60/lot on Gold XAU/USD, up to $15.30/lot with 0% spread markup. Partner code i5fxfd7atc.",
+      "h1": "Exness Rebates 2026 — Automated Daily Cashback (0% Markup)",
+      "directAnswer": "Exness rebates through RebateLab (Partner Code i5fxfd7atc) pay $3.60/lot on Gold (XAU/USD) and up to $15.30/lot depending on instrument with 0% spread markup. Rebates are credited automatically every day around midday (UTC+7) directly into your Exness trading account via official Auto-Rebate ($0 minimum, $0 fee).",
+      "overview": "Founded in 2008 across MT4, MT5, and Exness Trade App, Exness offers instant automated withdrawals and native broker-level Auto-Rebates. Linking an eligible international Personal Area under code i5fxfd7atc lowers your net trading cost while keeping identical spreads and execution."
+    }
+  },
+  "faqs": {
+    "vi": [
+      {
+        "question": "Tham gia hoàn phí Exness qua mã i5fxfd7atc có bị giãn spread không?",
+        "answer": "Không. Toàn bộ spread, phí commission tài khoản Raw/Zero, đòn bẩy và tốc độ khớp lệnh trên Exness giữ nguyên 100% như tài khoản mở trực tiếp. RebateLab sử dụng link chính chủ 0% Markup."
+      },
+      {
+        "question": "Mức hoàn phí Vàng XAU/USD và mức tối đa trên Exness là bao nhiêu?",
+        "answer": "Mức hoàn thực nhận tham chiếu cho Vàng XAU/USD là $3.60/lot (tài khoản Standard) và mức hoàn tối đa lên tới $15.30/lot tùy mã sản phẩm và loại tài khoản. Bạn có thể ước tính nhanh theo khối lượng giao dịch bằng máy tính ngay trên trang."
+      },
+      {
+        "question": "Tiền backcom Exness được trả vào đâu và lúc mấy giờ?",
+        "answer": "Hệ thống Exness Auto-Rebate tự động chuyển tiền hoàn trực tiếp vào tài khoản giao dịch MT4/MT5 của bạn vào buổi trưa hằng ngày (giờ Việt Nam UTC+7), hạn mức tối thiểu $0 và không thu bất kỳ phí rút nào."
+      },
+      {
+        "question": "Đã có tài khoản Exness từ trước thì chuyển mã IB i5fxfd7atc thế nào?",
+        "answer": "Bạn mở Live Chat trong Khu vực Cá nhân Exness (hoặc email support@exness.com) gửi yêu cầu Partner Change kèm mã i5fxfd7atc. Sau khi Exness duyệt, chỉ cần mở 1 tài khoản giao dịch mới trong cùng Khu vực Cá nhân và chuyển tiền nội bộ để bắt đầu nhận hoàn phí."
+      },
+      {
+        "question": "Lệnh Copy Trading hoặc lệnh dùng EXD-Cashback trên Exness có được hoàn phí không?",
+        "answer": "Không. Exness loại trừ các lệnh Copy Trading (Social Trading), lệnh đóng đối ứng Close By (volume bằng 0), tài khoản Demo và phần khối lượng dùng tín dụng thưởng EXD-Cashback."
+      },
+      {
+        "question": "Lệnh thắng và lệnh thua trên Exness có đều nhận được tiền hoàn không?",
+        "answer": "Có. Hoàn phí Exness được tính dựa trên khối lượng giao dịch hợp lệ đã đóng (từ spread hoặc commission phát sinh), không phụ thuộc lệnh đóng có lãi hay lỗ."
+      },
+      {
+        "question": "Làm sao kiểm tra tài khoản Exness đã gắn đúng mã i5fxfd7atc hay chưa?",
+        "answer": "Sau khi mở tài khoản mới hoặc hoàn tất đổi đối tác, hãy điền số tài khoản MT4/MT5 vào Form Kiểm Tra ID trên trang (hoặc gửi email về support@rebatelab.org). Đội ngũ RebateLab sẽ đối soát và phản hồi xác nhận trong vòng 12 giờ làm việc."
+      }
+    ],
+    "en": [
+      {
+        "question": "Does linking my Exness account to code i5fxfd7atc widen spreads?",
+        "answer": "No. Your spreads, Raw/Zero commissions, leverage, and server execution remain 100% identical to a direct Exness account. RebateLab uses official 0% markup partner links only."
+      },
+      {
+        "question": "What are the verified Exness XAU/USD and maximum rebate rates?",
+        "answer": "Exness pays $3.60/lot on Gold (XAU/USD) and up to $15.30/lot depending on the traded instrument and account tier. Use the calculator on this page to model monthly and annual savings."
+      },
+      {
+        "question": "When and where are Exness rebates paid out?",
+        "answer": "Exness Auto-Rebate credits cashback automatically every day around midday (UTC+7) directly into your MT4/MT5 trading account with a $0 minimum threshold and $0 withdrawal fee."
+      },
+      {
+        "question": "Can I switch an existing Exness profile to Partner Code i5fxfd7atc?",
+        "answer": "Yes. Contact Exness Live Chat or email support@exness.com requesting a Partner Change to i5fxfd7atc. Once approved, open a new MT4/MT5 trading account inside your Personal Area and transfer funds internally."
+      },
+      {
+        "question": "Which Exness trades are excluded from rebates?",
+        "answer": "Demo accounts, Copy Trading (Social Trading) orders, Close-By orders, EXD-Cashback credit trades, and accounts under restricted EEA/UK/USA retail entities are excluded."
+      },
+      {
+        "question": "Do both winning and losing Exness trades earn cashback?",
+        "answer": "Yes. Rebates accrue on all eligible closed trading volume regardless of whether a position closes in profit or loss."
+      },
+      {
+        "question": "How do I verify my Exness account ID is properly linked?",
+        "answer": "Submit your MT4/MT5 account number via our on-page Verification Form or email support@rebatelab.org. We confirm partner attribution within 12 business hours."
+      }
+    ]
+  },
+  "datePublished": "2026-12-01",
+  "lastUpdated": "2026-12-12"
 }

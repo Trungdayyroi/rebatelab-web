@@ -1,0 +1,245 @@
+---
+import type { Locale } from '../data/schema';
+import { getAllBrokers, getBrokerPartnerLink } from '../i18n/brokers';
+import { getLocalizedPath } from '../i18n/config';
+import { NAV_LABELS } from '../i18n/nav';
+import { CORE_PAGES } from '../i18n/pages';
+import { UI } from '../i18n/ui';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageSchema from './PageSchema.astro';
+import BrokerBadge from './BrokerBadge.astro';
+import BrokerCompareTable from './BrokerCompareTable.astro';
+import NoMarkupBlock from './NoMarkupBlock.astro';
+import AccountRegisterForm from './AccountRegisterForm.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = UI[locale];
+const nav = NAV_LABELS[locale];
+const c = CORE_PAGES[locale].compare;
+const brokers = getAllBrokers();
+const homeHref = getLocalizedPath(locale, 'home');
+const compareHref = getLocalizedPath(locale, 'compare');
+
+const volumeRows = [10, 50, 100, 200];
+const fmt = (n: number) =>
+  `$${n.toLocaleString('en-US', {
+    minimumFractionDigits: Math.abs(n - Math.round(n)) > 0.001 ? 2 : 0,
+    maximumFractionDigits: 2,
+  })}`;
+
+const matrixRows: { label: string; values: string[] }[] = [
+  {
+    label: locale === 'vi' ? 'Hoàn Vàng (XAU/USD)' : 'Gold Rebate (XAU/USD)',
+    values: brokers.map((b) => `$${b.xauRebatePerLot.toFixed(2)} / lot`),
+  },
+  {
+    label: locale === 'vi' ? 'Mức hoàn tối đa (Up to)' : 'Max Rebate (Up to)',
+    values: brokers.map((b) => `${ui.upToPrefix}$${b.maxRebatePerLot.toFixed(2)} / lot`),
+  },
+  {
+    label: locale === 'vi' ? 'Cam kết Spread gốc' : 'Spread Commitment',
+    values: brokers.map((b) => b.noMarkupBadge[locale]),
+  },
+  {
+    label: locale === 'vi' ? 'Mã đối tác (IB Code)' : 'Partner / IB Code',
+    values: brokers.map((b) => b.ibCode),
+  },
+  {
+    label: locale === 'vi' ? 'Chu kỳ & Giờ trả' : 'Auto Payout Time',
+    values: brokers.map((b) => b.payoutSchedule[locale]),
+  },
+  {
+    label: locale === 'vi' ? 'Kênh nhận tiền hoàn' : 'Payout Destination',
+    values: brokers.map((b) => b.payoutWallet[locale]),
+  },
+  {
+    label: locale === 'vi' ? 'Rút tối thiểu / Phí rút' : 'Min Payout / Fee',
+    values: brokers.map((b) => `${b.minWithdrawal} / ${b.withdrawalFee}`),
+  },
+  {
+    label: locale === 'vi' ? 'Nạp tối thiểu' : 'Min Deposit',
+    values: brokers.map((b) => b.minDeposit),
+  },
+  {
+    label: locale === 'vi' ? 'Đòn bẩy tối đa' : 'Max Leverage',
+    values: brokers.map((b) => b.maxLeverage),
+  },
+  {
+    label: locale === 'vi' ? 'Điều kiện thời gian giữ lệnh' : 'Min Hold-Time Rule',
+    values: [
+      locale === 'vi' ? 'Không áp ngưỡng 3 phút' : 'No 3-minute hold threshold',
+      locale === 'vi' ? 'Yêu cầu giữ lệnh > 3 phút' : 'Must hold > 3 minutes',
+      locale === 'vi' ? 'Theo quy định đối tác chuẩn' : 'Standard partner policy',
+    ],
+  },
+  {
+    label: locale === 'vi' ? 'Đổi IB cho tài khoản cũ' : 'Existing Account Transfer',
+    values: [
+      locale === 'vi' ? 'Partner Change → mở TK mới' : 'Partner Change → open new ID',
+      locale === 'vi' ? 'Mở thêm TK nhập CHY2C (2 phút)' : 'Additional Account with CHY2C (2m)',
+      locale === 'vi' ? 'Đổi Partner Ví myHF → mở TK mới' : 'Update myHF Wallet ID → new ID',
+    ],
+  },
+  {
+    label: locale === 'vi' ? 'Năm thành lập & Pháp nhân' : 'Founded & Entities',
+    values: brokers.map((b) => `${b.foundedYear} · ${b.regulators.slice(0, 2).join(', ')}`),
+  },
+];
+---
+
+<BaseLayout
+  title={c.seoTitle}
+  description={c.metaDescription}
+  routeKey="compare"
+  locale={locale}
+  ogType="website"
+>
+  <PageSchema
+    slot="head"
+    kind="compare"
+    locale={locale}
+    routeKey="compare"
+    title={c.seoTitle}
+    description={c.metaDescription}
+    breadcrumbs={[{ name: nav.compare, href: compareHref }]}
+  />
+
+  <div class="max-w-[1140px] mx-auto px-4 py-4 sm:py-5 space-y-5">
+    <nav aria-label="Breadcrumb" class="text-[12px] text-[#5F5F5F] pb-2 border-b border-[#E5E7EB]">
+      <ol class="flex items-center gap-1.5">
+        <li><a href={homeHref} class="text-[#0B75B1] hover:underline">{nav.home}</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="font-semibold text-[#1C1C1C]">{nav.compare}</li>
+      </ol>
+    </nav>
+
+    <header class="cf-panel p-4 sm:p-5 space-y-3 border-t-[3px] border-t-[#004370]">
+      <h1 class="text-[22px] sm:text-[26px] font-bold text-[#1C1C1C] leading-tight">{c.h1}</h1>
+      <div class="rounded-[4px] border-l-4 border-[#0E8A38] bg-[#F8FAFC] px-3.5 py-2.5 text-[14px] text-[#1C1C1C] leading-relaxed">
+        {c.directAnswer}
+      </div>
+    </header>
+
+    <!-- Core Quick Table -->
+    <BrokerCompareTable brokers={brokers} locale={locale} showHeaderLink={false} />
+
+    <!-- 12-Point Technical & Payout Matrix -->
+    <section class="cf-panel p-4 sm:p-5 space-y-4">
+      <div class="cf-section-head">
+        <h2 class="text-[17px] sm:text-[19px] font-bold text-[#1C1C1C]">{c.matrixTitle}</h2>
+      </div>
+      <div class="overflow-x-auto border border-[#E5E7EB] rounded-[4px]">
+        <table class="cf-table">
+          <thead>
+            <tr>
+              <th scope="col" class="w-[25%]">{locale === 'vi' ? 'Tiêu chí' : 'Criteria'}</th>
+              {brokers.map((b) => (
+                <th scope="col" class="w-[25%]">
+                  <a href={getLocalizedPath(locale, b.routeKey)} class="inline-flex items-center gap-2 text-[#004370] hover:underline">
+                    <BrokerBadge slug={b.slug} size="sm" />
+                    <span>{b.name}</span>
+                  </a>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {matrixRows.map((row, idx) => (
+              <tr>
+                <th scope="row" class="font-semibold text-[#1C1C1C] text-[13px]">{row.label}</th>
+                {row.values.map((val) => (
+                  <td class={`text-[13px] ${idx === 0 ? 'tabular-mono font-bold text-[#16803C]' : idx === 3 ? 'tabular-mono font-bold text-[#004370]' : 'text-[#333333]'}`}>
+                    {val}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Volume-Based XAU/USD Cashback Table -->
+    <section class="cf-panel p-4 sm:p-5 space-y-3">
+      <div class="cf-section-head">
+        <h2 class="text-[17px] sm:text-[19px] font-bold text-[#1C1C1C]">{c.costTableTitle}</h2>
+      </div>
+      <p class="text-[13px] text-[#5F5F5F]">{c.costTableSub}</p>
+
+      <div class="overflow-x-auto border border-[#E5E7EB] rounded-[4px]">
+        <table class="cf-table">
+          <thead>
+            <tr>
+              <th scope="col">{locale === 'vi' ? 'Khối lượng XAU / tháng' : 'Monthly XAU Volume'}</th>
+              {brokers.map((b) => (
+                <th scope="col">{b.name} (${b.xauRebatePerLot.toFixed(2)}/lot)</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {volumeRows.map((lots) => (
+              <tr>
+                <th scope="row" class="tabular-mono font-bold text-[#1C1C1C]">{lots} lot</th>
+                {brokers.map((b) => {
+                  const mo = Math.round(lots * b.xauRebatePerLot * 100) / 100;
+                  const yr = Math.round(mo * 12 * 100) / 100;
+                  return (
+                    <td class="tabular-mono">
+                      <span class="font-bold text-[#16803C]">+{fmt(mo)}/mo</span>
+                      <span class="block text-[11px] text-[#767676]">({fmt(yr)}/{locale === 'vi' ? 'năm' : 'yr'})</span>
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Verdict Cards -->
+    <section class="cf-panel p-4 sm:p-5 space-y-4">
+      <div class="cf-section-head">
+        <h2 class="text-[17px] sm:text-[19px] font-bold text-[#1C1C1C]">{c.verdictTitle}</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        {c.verdicts.map((v) => {
+          const b = brokers.find((x) => x.slug === v.slug)!;
+          return (
+            <article class="rounded-[4px] border border-[#E5E7EB] bg-[#F8FAFC] p-4 flex flex-col justify-between gap-3">
+              <div class="space-y-2">
+                <div class="flex items-center gap-2">
+                  <BrokerBadge slug={b.slug} size="sm" />
+                  <h3 class="text-[15px] font-bold text-[#004370]">{v.broker}</h3>
+                </div>
+                <p class="text-[13px] font-semibold text-[#1C1C1C]">{v.bestFor}</p>
+                <p class="text-[12px] text-[#5F5F5F] leading-relaxed">{v.highlight}</p>
+              </div>
+              <div class="flex items-center gap-2 pt-2 border-t border-[#E5E7EB]">
+                <a href={getLocalizedPath(locale, b.routeKey)} class="btn-cf-outline flex-1 py-1.5 px-2 text-[12px]">
+                  {ui.viewDetailsBtn}
+                </a>
+                <a
+                  href={getBrokerPartnerLink(b, locale)}
+                  target="_blank"
+                  rel="nofollow sponsored noopener noreferrer"
+                  class="btn-cf-cta flex-1 py-1.5 px-2 text-[12px]"
+                >
+                  {ui.openAccountBtn} →
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+
+    <NoMarkupBlock locale={locale} />
+
+    <AccountRegisterForm locale={locale} />
+  </div>
+</BaseLayout>

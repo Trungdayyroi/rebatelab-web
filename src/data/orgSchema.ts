@@ -18,7 +18,7 @@ export function buildOrganizationNode() {
       '@type': 'ContactPoint',
       contactType: 'customer support',
       email: site.contactEmail,
-      availableLanguage: ['en', 'vi', 'th', 'id', 'es', 'ar', 'pt', 'ja', 'zh-Hans', 'ko'],
+      availableLanguage: ['en', 'vi'],
     },
   };
 }
