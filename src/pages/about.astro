@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildOrganizationNode } from '../data/orgSchema';
+import site from '../data/site.json';
+
+const title = 'About RebateLab | Independent Forex Cashback Partner';
+const description =
+  'Learn how RebateLab operates as an independent introducing broker (IB) cashback partner for Exness, XM, Tickmill, HFM, and Vantage with 0% spread markup.';
+const origin = site.siteUrl.replace(/\/$/, '');
+const pageUrl = `${origin}/about/`;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    buildOrganizationNode(),
+    {
+      '@type': 'AboutPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: title,
+      description,
+      inLanguage: 'en',
+      isPartOf: { '@id': `${origin}/#organization` },
+      breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+        { '@type': 'ListItem', position: 2, name: 'About', item: pageUrl },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} basePath="/about/" locale="en" noHreflang={true}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
+
+  <article class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+    <nav aria-label="Breadcrumb" class="text-xs text-muted">
+      <ol class="flex items-center gap-2">
+        <li><a href="/" class="hover:text-lime transition-colors">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="font-medium text-text">About RebateLab</li>
+      </ol>
+    </nav>
+
+    <header class="space-y-4 max-w-4xl">
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-text">About RebateLab</h1>
+      <p class="text-base text-muted leading-relaxed">
+        RebateLab (<span dir="ltr" class="tabular-mono text-text">rebatelab.org</span>) is an independent forex cashback and introducing broker (IB) rebate platform built to lower trading costs transparently across five multi-regulated CFD brokers: Exness, XM, Tickmill, HFM, and Vantage Markets.
+      </p>
+    </header>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <section class="card-glass rounded-2xl p-6 space-y-3">
+        <h2 class="text-xl font-bold text-text">1. Independent Introducing Broker Model</h2>
+        <p class="text-sm text-muted leading-relaxed">
+          RebateLab is not a broker, does not execute trades, does not provide investment advice, and never holds client trading deposits. Your funds remain strictly inside your regulated broker account. When you register or link an eligible account via our partner links or IB codes, the broker shares a partner commission from its standard spread or commission revenue, and RebateLab returns a major share back to you as net client cashback with 0% spread markup.
+        </p>
+      </section>
+
+      <section class="card-glass rounded-2xl p-6 space-y-3">
+        <h2 class="text-xl font-bold text-text">2. Geographic & Regulatory Scope</h2>
+        <p class="text-sm text-muted leading-relaxed">
+          IB cashback programs are available strictly to traders onboarded under qualifying international broker entities (such as Seychelles FSA, South Africa FSCA, Belize/BVI FSC, Cayman CIMA, and Vanuatu VFSC). Retail clients residing in or onboarded under restricted jurisdictions — including the European Economic Area (EU CySEC), the United Kingdom (UK FCA), Australia (ASIC retail where restricted), and the United States — are excluded from third-party IB rebate structures.
+        </p>
+      </section>
+
+      <section class="card-glass rounded-2xl p-6 space-y-3">
+        <h2 class="text-xl font-bold text-text">3. How We Publish & Verify Rates</h2>
+        <p class="text-sm text-muted leading-relaxed">
+          Every broker rate page publishes Net Client Rebates (expressed in USD per standard round-turn lot or percentage of spread) along with account-level exclusions, existing-account IB transfer instructions, and payout schedules. Rates are reviewed periodically against official broker partner portals and updated with visible modification dates.
+        </p>
+      </section>
+
+      <section class="card-glass rounded-2xl p-6 space-y-3">
+        <h2 class="text-xl font-bold text-text">4. Contact & Support Desk</h2>
+        <p class="text-sm text-muted leading-relaxed">
+          For trading account verification, existing-account IB transfer assistance, or High-Volume / EA VIP tier inquiries, reach our IB Desk directly:
+        </p>
+        <ul class="text-sm text-muted space-y-1.5">
+          <li>
+            <strong class="text-text">Email:</strong>{' '}
+            <a href="mailto:support@rebatelab.org" class="text-lime hover:underline tabular-mono">support@rebatelab.org</a>
+          </li>
+          <li><strong class="text-text">Response Hours:</strong> Mon–Sat, 09:00–21:00 UTC (within 12 hours)</li>
+          <li>
+            <strong class="text-text">Account Registration:</strong>{' '}
+            <a href="/support/#register-form" class="text-lime hover:underline">Submit Trading Account ID</a>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </article>
+</BaseLayout>

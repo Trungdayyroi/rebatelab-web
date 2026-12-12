@@ -1,0 +1,44 @@
+# TAB 1: Brokers_Config (Copy rows below into Google Sheets tab "Brokers_Config")
+broker_id,broker_name,affiliate_link,ib_code,payout_frequency,payout_methods,min_withdrawal,withdrawal_fee,last_updated,notes
+exness,Exness,https://one.toexness.com/a/i5fxfd7atc,i5fxfd7atc,[TO CONFIRM],[TO CONFIRM],[TO CONFIRM],[TO CONFIRM],2026-12-03,Net Client Rebates active
+hfm,HFM,https://www.hfm.com/sv/vn/?refid=30611541,30611541,[TO CONFIRM],[TO CONFIRM],[TO CONFIRM],[TO CONFIRM],2026-12-03,Check /en/ path for Global landing
+tickmill,Tickmill,https://tickmill.link/4AiZv99,IB86897646_MT,[TO CONFIRM],[TO CONFIRM],[TO CONFIRM],[TO CONFIRM],2026-12-03,Net Client Rebates active
+xm,XM,https://affs.click/RYNi2,CHY2C,[TO CONFIRM],[TO CONFIRM],[TO CONFIRM],[TO CONFIRM],2026-12-03,Headline up to $18.00/lot; confirm sub-tiers
+vantage,Vantage,https://vigco.co/la-com-inv/tHUXT3lS,tHUXT3lS,Daily (IB Portal schedule),[TO CONFIRM],[TO CONFIRM],[TO CONFIRM],2026-12-03,Net Client Rebates active (VFSC/CIMA/FSCA)
+
+# TAB 2: Rebate_Rates (Copy rows below into Google Sheets tab "Rebate_Rates")
+broker_id,asset_class,account_type,net_client_rebate,unit_type,status
+exness,Forex Majors (EUR/USD),Standard,18% of spread,percent_spread,confirmed
+exness,Forex Majors (EUR/USD),Standard Cent,18% of spread,percent_spread,confirmed
+exness,Forex Majors (EUR/USD),Pro,15.3% of spread,percent_spread,confirmed
+exness,Forex Majors (EUR/USD),Raw Spread,$0.39/lot,usd_per_lot,confirmed
+exness,Forex Majors (EUR/USD),Zero,$0.39/lot,usd_per_lot,confirmed
+exness,Metals (XAU/USD),Standard,18% of spread,percent_spread,confirmed
+exness,Metals (XAU/USD),Standard Cent,18% of spread,percent_spread,confirmed
+exness,Metals (XAU/USD),Pro,15.3% of spread,percent_spread,confirmed
+exness,Metals (XAU/USD),Raw Spread,$1.35/lot,usd_per_lot,confirmed
+exness,Metals (XAU/USD),Zero,$1.35/lot,usd_per_lot,confirmed
+hfm,Forex Majors (EUR/USD),Premium,$3.60/lot,usd_per_lot,confirmed
+hfm,Forex Majors (EUR/USD),Pro,$0.45/lot,usd_per_lot,confirmed
+hfm,Forex Majors (EUR/USD),Cent,Varies by instrument,usd_per_lot,pending
+hfm,Forex Majors (EUR/USD),Zero,Varies by instrument,usd_per_lot,pending
+hfm,Metals (XAU/USD),Premium,$4.50/lot,usd_per_lot,confirmed
+hfm,Metals (XAU/USD),Pro,$0.90/lot,usd_per_lot,confirmed
+hfm,Metals (XAU/USD),Cent,Varies by instrument,usd_per_lot,pending
+hfm,Metals (XAU/USD),Zero,Varies by instrument,usd_per_lot,pending
+tickmill,Forex Majors (EUR/USD),Classic,40.5% of spread,percent_spread,confirmed
+tickmill,Forex Majors (EUR/USD),Raw,$2.25/lot,usd_per_lot,confirmed
+tickmill,Metals (XAU/USD),Classic,40.5% of spread,percent_spread,confirmed
+tickmill,Metals (XAU/USD),Raw,$2.25/lot,usd_per_lot,confirmed
+xm,Forex Majors (EUR/USD),Standard,Up to $18.00/lot,usd_per_lot,confirmed
+xm,Forex Majors (EUR/USD),Micro,Varies by instrument,usd_per_lot,pending
+xm,Forex Majors (EUR/USD),Ultra Low,Varies by instrument,usd_per_lot,pending
+xm,Metals (XAU/USD),Standard,Varies by instrument,usd_per_lot,pending
+xm,Metals (XAU/USD),Micro,Varies by instrument,usd_per_lot,pending
+xm,Metals (XAU/USD),Ultra Low,Varies by instrument,usd_per_lot,pending
+vantage,Forex Majors (EUR/USD),Standard STP,Up to $7.20/lot,usd_per_lot,confirmed
+vantage,Forex Majors (EUR/USD),Raw ECN,$1.60–$1.80/lot,usd_per_lot,confirmed
+vantage,Forex Majors (EUR/USD),Pro ECN,Varies by instrument,usd_per_lot,confirmed
+vantage,Metals (XAU/USD),Standard STP,Up to $7.20/lot,usd_per_lot,confirmed
+vantage,Metals (XAU/USD),Raw ECN,$1.60–$1.80/lot,usd_per_lot,confirmed
+vantage,Metals (XAU/USD),Pro ECN,Varies by instrument,usd_per_lot,confirmed

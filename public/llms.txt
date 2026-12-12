@@ -1,0 +1,37 @@
+# RebateLab
+
+> Independent forex cashback and introducing broker (IB) rebate platform at https://rebatelab.org covering five core retail CFD brokers: Exness, XM, Tickmill, HFM (formerly HotForex), and Vantage Markets. Available in 10 eligible global markets (EN, VI, TH, ID, ES, AR, PT, JA, ZH-Hans, KO) with structured Net Client Rebate tables, QR registration codes, existing-account IB transfer guides, interactive calculators, direct account registration, and transparent exclusions.
+
+## 10 Language Editions
+
+- English (Default): https://rebatelab.org/
+- Tiếng Việt (Vietnamese): https://rebatelab.org/vi/
+- ภาษาไทย (Thai): https://rebatelab.org/th/
+- Bahasa Indonesia (Indonesian): https://rebatelab.org/id/
+- Español (Spanish): https://rebatelab.org/es/
+- العربية (Arabic, RTL): https://rebatelab.org/ar/
+- Português (Brazil): https://rebatelab.org/pt/
+- 日本語 (Japanese): https://rebatelab.org/ja/
+- 简体中文 (Simplified Chinese, zh-Hans): https://rebatelab.org/zh/
+- 한국어 (Korean): https://rebatelab.org/ko/
+
+## Core Platform & Legal Pages (English Canonical)
+
+- [How Forex Rebates Work](https://rebatelab.org/how-it-works/): IB cashback mechanics, 0% spread markup guarantee, 3-step onboarding, verification methodology, and risk disclosure.
+- [Forex Rebate Calculator & Cost Tools](https://rebatelab.org/tools/): Multi-broker cashback calculator and interactive With vs. Without Rebates cost simulator.
+- [Support & 1-Click IB Transfer Center](https://rebatelab.org/support/): Broker-specific existing-account IB transfer hub, Account & VIP registration form, consolidated FAQs, and email support (`support@rebatelab.org`).
+- [About RebateLab](https://rebatelab.org/about/): Independent operator overview, geographic eligibility scope, and conflict-of-interest disclosure.
+- [Privacy Policy](https://rebatelab.org/privacy/): Data handling for Trading Account ID and email submissions.
+- [Rebate Terms](https://rebatelab.org/terms/): Eligibility, reconciliation schedules, dispute window, and broker commission clawback policy.
+
+## Core Broker Rebate Pages (English Canonical)
+
+- [Exness Rebates & Cashback](https://rebatelab.org/brokers/exness-rebates/): Net client rebates — 18% of spread (Standard/Cent), 15.3% of spread (Pro), $0.39/lot EURUSD & $1.35/lot XAUUSD (Raw/Zero). Daily Auto-Rebate ($0 min, $0 fee). Partner Code: `i5fxfd7atc`.
+- [XM Rebates & Cashback](https://rebatelab.org/brokers/xm-rebates/): Net client rebates — Up to $18.00/lot on Standard FX (sub-tiers vary by instrument). Weekly/Monthly payout ($10 min, $0 fee). Partner Code: `CHY2C`.
+- [Tickmill Rebates & Cashback](https://rebatelab.org/brokers/tickmill-rebates/): Net client rebates — 40.5% of spread (Classic FX/Metals) and $2.25/lot (Raw FX/Metals). Weekly/Monthly payout ($10 min, $0 fee). IB Code: `IB86897646_MT`.
+- [HFM (HotForex) Rebates & Cashback](https://rebatelab.org/brokers/hfm-rebates/): Net client rebates — $3.60/lot EURUSD & $4.50/lot XAUUSD (Premium), $0.45/lot EURUSD & $0.90/lot XAUUSD (Pro). Weekly/Monthly payout ($10 min, $0 fee). Affiliate ID: `30611541`.
+- [Vantage Rebates & Cashback](https://rebatelab.org/brokers/vantage-rebates/): Net client rebates — Up to $7.20/lot (Standard STP) and $1.60–$1.80/lot (Raw ECN) under VFSC/CIMA/FSCA entities. Daily tracking, Weekly/Monthly payout ($10 min, $0 fee). IB Code: `tHUXT3lS`.
+
+## Transparency & Eligibility Policy
+
+- All published figures represent Net Client Rebates (USD/lot or % of spread) with zero spread markup. Retail accounts under EU CySEC, UK FCA, Australia ASIC (where restricted), and USA entities are excluded due to regional regulations.

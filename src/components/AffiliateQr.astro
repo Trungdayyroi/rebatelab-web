@@ -1,0 +1,41 @@
+---
+import QRCode from 'qrcode';
+
+interface Props {
+  url: string;
+  brokerName: string;
+  size?: number;
+  caption?: string;
+}
+
+const { url, brokerName, size = 84, caption = 'Scan QR' } = Astro.props;
+const isLive = url.startsWith('http');
+
+let svgMarkup = '';
+if (isLive) {
+  svgMarkup = await QRCode.toString(url, {
+    type: 'svg',
+    margin: 1,
+    width: size,
+    color: {
+      dark: '#090a08',
+      light: '#ffffff',
+    },
+  });
+}
+---
+
+{isLive && (
+  <div class="inline-flex flex-col items-center gap-1 rounded-xl border border-border bg-elevated/80 p-2 shrink-0">
+    <div
+      role="img"
+      aria-label={`QR code to open a ${brokerName} account via RebateLab partner link`}
+      class="rounded-lg bg-white p-1 shadow-xs"
+      style={`width: ${size + 8}px; height: ${size + 8}px;`}
+      set:html={svgMarkup}
+    />
+    <span class="text-[10px] font-semibold uppercase tracking-wider text-muted leading-none">
+      {caption}
+    </span>
+  </div>
+)}

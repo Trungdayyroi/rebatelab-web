@@ -1,0 +1,939 @@
+{
+  "generated_at": "2026-12-04",
+  "total_pages": 93,
+  "sitemap_locs": 93,
+  "pages": [
+    {
+      "url": "https://rebatelab.org/about/",
+      "lang": "en",
+      "dir": "ltr",
+      "title": "About RebateLab | Independent Forex Cashback Partner",
+      "title_len": 52,
+      "desc_len": 153,
+      "h1": "About RebateLab",
+      "hreflang_count": 0
+    },
+    {
+      "url": "https://rebatelab.org/ar/brokers/exness-rebates/",
+      "lang": "ar",
+      "dir": "rtl",
+      "title": "كاش باك Exness | جدول الحسابات ودليل نقل رمز IB",
+      "title_len": 47,
+      "desc_len": 135,
+      "h1": "كاش باك واسترداد عمولات Exness",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/ar/brokers/hfm-rebates/",
+      "lang": "ar",
+      "dir": "rtl",
+      "title": "كاش باك HFM (HotForex) | Cent و Zero و Pro و Premium",
+      "title_len": 52,
+      "desc_len": 128,
+      "h1": "كاش باك واسترداد عمولات HFM (HotForex)",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/ar/brokers/tickmill-rebates/",
+      "lang": "ar",
+      "dir": "rtl",
+      "title": "كاش باك Tickmill | حسابات Classic و Raw ودليل IB",
+      "title_len": 48,
+      "desc_len": 125,
+      "h1": "كاش باك واسترداد عمولات Tickmill",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/ar/brokers/vantage-rebates/",
+      "lang": "ar",
+      "dir": "rtl",
+      "title": "كاش باك Vantage Markets | حتى $7.20/لوت لحسابات STP و ECN",
+      "title_len": 57,
+      "desc_len": 140,
+      "h1": "كاش باك وريبيت Vantage Markets",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/ar/brokers/xm-rebates/",
+      "lang": "ar",
+      "dir": "rtl",
+      "title": "كاش باك XM | حسابات Standard و Micro و Ultra Low",
+      "title_len": 48,
+      "desc_len": 134,
+      "h1": "كاش باك واسترداد عمولات XM",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/ar/how-it-works/",
+      "lang": "ar",
+      "dir": "rtl",
+      "title": "كيف يعمل كاش باك الفوركس؟ | آلية الشريك IB | RebateLab",
+      "title_len": 54,
+      "desc_len": 147,
+      "h1": "كيف يعمل كاش باك الفوركس؟",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/ar/",
+      "lang": "ar",
+      "dir": "rtl",
+      "title": "RebateLab | كاش باك فوركس Exness و XM و Tickmill و HFM",
+      "title_len": 54,
+      "desc_len": 132,
+      "h1": "المنصة الرائدة لـ استرداد عمولات الفوركس للمتداولين",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/ar/support/",
+      "lang": "ar",
+      "dir": "rtl",
+      "title": "مركز الدعم ونقل رمز IB بنقرة واحدة | RebateLab",
+      "title_len": 46,
+      "desc_len": 141,
+      "h1": "مركز الدعم ونقل رمز IB بنقرة واحدة",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/ar/tools/",
+      "lang": "ar",
+      "dir": "rtl",
+      "title": "حاسبة كاش باك الفوركس وأدوات التكلفة | RebateLab",
+      "title_len": 48,
+      "desc_len": 129,
+      "h1": "حاسبة كاش باك الفوركس وأدوات التكلفة",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/brokers/exness-rebates/",
+      "lang": "en",
+      "dir": "ltr",
+      "title": "Exness Rebates & Cashback Rates | Up to 18% Spread",
+      "title_len": 50,
+      "desc_len": 154,
+      "h1": "Exness Rebates & Cashback",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/brokers/hfm-rebates/",
+      "lang": "en",
+      "dir": "ltr",
+      "title": "HFM (HotForex) Rebates | Up to $4.50/Lot Cashback",
+      "title_len": 49,
+      "desc_len": 157,
+      "h1": "HFM (HotForex) Rebates & Cashback",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/brokers/tickmill-rebates/",
+      "lang": "en",
+      "dir": "ltr",
+      "title": "Tickmill Rebates | 40.5% Classic & $2.25/Lot Raw",
+      "title_len": 48,
+      "desc_len": 151,
+      "h1": "Tickmill Rebates & Cashback",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/brokers/vantage-rebates/",
+      "lang": "en",
+      "dir": "ltr",
+      "title": "Vantage Rebates & Cashback | Up to $7.20/Lot STP & ECN",
+      "title_len": 54,
+      "desc_len": 154,
+      "h1": "Vantage Rebates & Cashback",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/brokers/xm-rebates/",
+      "lang": "en",
+      "dir": "ltr",
+      "title": "XM Rebates & Cashback | Up to $18.00/Lot Standard",
+      "title_len": 49,
+      "desc_len": 154,
+      "h1": "XM Rebates & Cashback",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/es/brokers/exness-rebates/",
+      "lang": "es",
+      "dir": "ltr",
+      "title": "Rebates Exness y Cashback | Guía de Cuentas e IB",
+      "title_len": 48,
+      "desc_len": 142,
+      "h1": "Rebates y Cashback de Exness",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/es/brokers/hfm-rebates/",
+      "lang": "es",
+      "dir": "ltr",
+      "title": "Rebates HFM (HotForex) | Cent, Zero, Pro y Premium",
+      "title_len": 50,
+      "desc_len": 150,
+      "h1": "Rebates y Cashback de HFM (HotForex)",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/es/brokers/tickmill-rebates/",
+      "lang": "es",
+      "dir": "ltr",
+      "title": "Rebates Tickmill y Cashback | Classic y Raw",
+      "title_len": 43,
+      "desc_len": 152,
+      "h1": "Rebates y Cashback de Tickmill",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/es/brokers/vantage-rebates/",
+      "lang": "es",
+      "dir": "ltr",
+      "title": "Rebates Vantage Markets | Hasta $7.20/Lote STP y Raw ECN",
+      "title_len": 56,
+      "desc_len": 156,
+      "h1": "Rebates y Cashback de Vantage Markets",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/es/brokers/xm-rebates/",
+      "lang": "es",
+      "dir": "ltr",
+      "title": "Rebates XM y Cashback | Standard, Micro y Ultra Low",
+      "title_len": 51,
+      "desc_len": 151,
+      "h1": "Rebates y Cashback de XM",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/es/how-it-works/",
+      "lang": "es",
+      "dir": "ltr",
+      "title": "Cómo Funcionan Los Rebates Forex | IB | RebateLab",
+      "title_len": 49,
+      "desc_len": 153,
+      "h1": "Cómo Funcionan Los Rebates Forex",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/es/",
+      "lang": "es",
+      "dir": "ltr",
+      "title": "RebateLab | Rebates Forex Exness, XM, Tickmill y HFM",
+      "title_len": 52,
+      "desc_len": 156,
+      "h1": "La Plataforma Líder de Rebates Forex Para Traders",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/es/support/",
+      "lang": "es",
+      "dir": "ltr",
+      "title": "Soporte y Centro de Cambio de IB en 1 Clic | RebateLab",
+      "title_len": 54,
+      "desc_len": 152,
+      "h1": "Soporte y Centro de Cambio de IB en 1 Clic",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/es/tools/",
+      "lang": "es",
+      "dir": "ltr",
+      "title": "Calculadora de Rebates Forex y Costes | RebateLab",
+      "title_len": 49,
+      "desc_len": 143,
+      "h1": "Calculadora de Rebates Forex y Herramientas",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/how-it-works/",
+      "lang": "en",
+      "dir": "ltr",
+      "title": "How Forex Rebates Work | IB Revenue Sharing | RebateLab",
+      "title_len": 55,
+      "desc_len": 157,
+      "h1": "How Forex Rebates Work",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/id/brokers/exness-rebates/",
+      "lang": "id",
+      "dir": "ltr",
+      "title": "Rebate Exness & Cashback | Panduan Akun & IB",
+      "title_len": 44,
+      "desc_len": 147,
+      "h1": "Rebate & Cashback Exness",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/id/brokers/hfm-rebates/",
+      "lang": "id",
+      "dir": "ltr",
+      "title": "Rebate HFM (HotForex) | Cent, Zero, Pro & Premium",
+      "title_len": 49,
+      "desc_len": 152,
+      "h1": "Rebate & Cashback HFM (HotForex)",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/id/brokers/tickmill-rebates/",
+      "lang": "id",
+      "dir": "ltr",
+      "title": "Rebate Tickmill & Cashback | Akun Classic & Raw",
+      "title_len": 47,
+      "desc_len": 144,
+      "h1": "Rebate & Cashback Tickmill",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/id/brokers/vantage-rebates/",
+      "lang": "id",
+      "dir": "ltr",
+      "title": "Rebate Vantage Markets | Hingga $7.20/Lot STP & Raw ECN",
+      "title_len": 55,
+      "desc_len": 149,
+      "h1": "Rebate & Cashback Vantage Markets",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/id/brokers/xm-rebates/",
+      "lang": "id",
+      "dir": "ltr",
+      "title": "Rebate XM & Cashback | Standard, Micro & Ultra Low",
+      "title_len": 50,
+      "desc_len": 141,
+      "h1": "Rebate & Cashback XM",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/id/how-it-works/",
+      "lang": "id",
+      "dir": "ltr",
+      "title": "Cara Kerja Rebate Forex | Bagi Hasil IB | RebateLab",
+      "title_len": 51,
+      "desc_len": 160,
+      "h1": "Cara Kerja Rebate Forex",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/id/",
+      "lang": "id",
+      "dir": "ltr",
+      "title": "RebateLab | Rebate Forex Exness, XM, Tickmill & HFM",
+      "title_len": 51,
+      "desc_len": 159,
+      "h1": "Platform Rebate Forex Terdepan Untuk Trader",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/id/support/",
+      "lang": "id",
+      "dir": "ltr",
+      "title": "Pusat Dukungan & Pindah IB 1 Klik | RebateLab",
+      "title_len": 45,
+      "desc_len": 149,
+      "h1": "Pusat Dukungan & Pindah IB 1 Klik",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/id/tools/",
+      "lang": "id",
+      "dir": "ltr",
+      "title": "Kalkulator Rebate Forex & Simulasi Biaya | RebateLab",
+      "title_len": 52,
+      "desc_len": 142,
+      "h1": "Kalkulator Rebate Forex & Alat Biaya Trading",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/",
+      "lang": "en",
+      "dir": "ltr",
+      "title": "RebateLab | Forex Rebates for Exness, XM, Tickmill & HFM",
+      "title_len": 56,
+      "desc_len": 156,
+      "h1": "The Leading Forex Rebates Platform For Traders",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/ja/brokers/exness-rebates/",
+      "lang": "ja",
+      "dir": "ltr",
+      "title": "Exness キャッシュバック・リベート｜口座比較とIB紐付け手順",
+      "title_len": 33,
+      "desc_len": 88,
+      "h1": "Exness キャッシュバック・リベート",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/ja/brokers/hfm-rebates/",
+      "lang": "ja",
+      "dir": "ltr",
+      "title": "HFM（旧HotForex）キャッシュバック｜Cent・Zero・Pro・Premium",
+      "title_len": 44,
+      "desc_len": 89,
+      "h1": "HFM（旧HotForex）キャッシュバック",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/ja/brokers/tickmill-rebates/",
+      "lang": "ja",
+      "dir": "ltr",
+      "title": "Tickmill キャッシュバック・リベート｜Classic・Raw口座ガイド",
+      "title_len": 39,
+      "desc_len": 84,
+      "h1": "Tickmill キャッシュバック・リベート",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/ja/brokers/vantage-rebates/",
+      "lang": "ja",
+      "dir": "ltr",
+      "title": "Vantageキャッシュバック｜最大$7.20/ロット STP・Raw ECN",
+      "title_len": 39,
+      "desc_len": 109,
+      "h1": "Vantage Markets キャッシュバック",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/ja/brokers/xm-rebates/",
+      "lang": "ja",
+      "dir": "ltr",
+      "title": "XM キャッシュバック・リベート｜Standard・Micro・Ultra Low",
+      "title_len": 41,
+      "desc_len": 90,
+      "h1": "XM キャッシュバック・リベート",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/ja/how-it-works/",
+      "lang": "ja",
+      "dir": "ltr",
+      "title": "海外FXキャッシュバックの仕組み｜IB報酬還元｜RebateLab",
+      "title_len": 33,
+      "desc_len": 79,
+      "h1": "海外FXキャッシュバックの仕組み",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/ja/",
+      "lang": "ja",
+      "dir": "ltr",
+      "title": "RebateLab｜Exness・XM・Tickmill・HFM 海外FXキャッシュバック比較",
+      "title_len": 47,
+      "desc_len": 90,
+      "h1": "トレーダーのための FXキャッシュバック プラットフォーム",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/ja/support/",
+      "lang": "ja",
+      "dir": "ltr",
+      "title": "海外FXサポート・ワンクリックIB移管センター｜RebateLab",
+      "title_len": 33,
+      "desc_len": 86,
+      "h1": "サポート＆ワンクリックIB移管センター",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/ja/tools/",
+      "lang": "ja",
+      "dir": "ltr",
+      "title": "海外FXキャッシュバック計算機・コスト比較ツール｜RebateLab",
+      "title_len": 34,
+      "desc_len": 82,
+      "h1": "海外FXキャッシュバック計算機＆コスト比較ツール",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/ko/brokers/exness-rebates/",
+      "lang": "ko",
+      "dir": "ltr",
+      "title": "Exness 리베이트 및 캐시백｜계좌별 비교와 IB 변경 가이드",
+      "title_len": 35,
+      "desc_len": 108,
+      "h1": "Exness 리베이트 & 캐시백",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/ko/brokers/hfm-rebates/",
+      "lang": "ko",
+      "dir": "ltr",
+      "title": "HFM(구 HotForex) 리베이트｜Cent·Zero·Pro·Premium 안내",
+      "title_len": 45,
+      "desc_len": 106,
+      "h1": "HFM (HotForex) 리베이트 & 캐시백",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/ko/brokers/tickmill-rebates/",
+      "lang": "ko",
+      "dir": "ltr",
+      "title": "Tickmill 리베이트 및 캐시백｜Classic·Raw 계좌 안내",
+      "title_len": 37,
+      "desc_len": 102,
+      "h1": "Tickmill 리베이트 & 캐시백",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/ko/brokers/vantage-rebates/",
+      "lang": "ko",
+      "dir": "ltr",
+      "title": "Vantage 리베이트 및 캐시백｜최대 $7.20/랏 STP·Raw ECN",
+      "title_len": 41,
+      "desc_len": 122,
+      "h1": "Vantage Markets 리베이트 & 캐시백",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/ko/brokers/xm-rebates/",
+      "lang": "ko",
+      "dir": "ltr",
+      "title": "XM 리베이트 및 캐시백｜Standard·Micro·Ultra Low 비교",
+      "title_len": 41,
+      "desc_len": 117,
+      "h1": "XM 리베이트 & 캐시백",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/ko/how-it-works/",
+      "lang": "ko",
+      "dir": "ltr",
+      "title": "외환 리베이트 작동 방식｜IB 수익 공유｜RebateLab",
+      "title_len": 32,
+      "desc_len": 92,
+      "h1": "외환 리베이트는 어떻게 작동하나요?",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/ko/",
+      "lang": "ko",
+      "dir": "ltr",
+      "title": "RebateLab | Exness·XM·Tickmill·HFM 외환 리베이트 비교",
+      "title_len": 45,
+      "desc_len": 106,
+      "h1": "트레이더를 위한 외환 리베이트 전문 플랫폼",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/ko/support/",
+      "lang": "ko",
+      "dir": "ltr",
+      "title": "지원 센터 및 원클릭 IB 이전 허브｜RebateLab",
+      "title_len": 30,
+      "desc_len": 95,
+      "h1": "지원 센터 & 원클릭 IB 이전 허브",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/ko/tools/",
+      "lang": "ko",
+      "dir": "ltr",
+      "title": "외환 리베이트 계산기 및 거래 비용 도구｜RebateLab",
+      "title_len": 32,
+      "desc_len": 90,
+      "h1": "외환 리베이트 계산기 및 비용 비교 도구",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/privacy/",
+      "lang": "en",
+      "dir": "ltr",
+      "title": "Privacy Policy | Data Protection & Account ID Handling",
+      "title_len": 54,
+      "desc_len": 148,
+      "h1": "Privacy Policy",
+      "hreflang_count": 0
+    },
+    {
+      "url": "https://rebatelab.org/pt/brokers/exness-rebates/",
+      "lang": "pt",
+      "dir": "ltr",
+      "title": "Rebates Exness e Cashback | Contas e Troca de IB",
+      "title_len": 48,
+      "desc_len": 145,
+      "h1": "Rebates e Cashback Exness",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/pt/brokers/hfm-rebates/",
+      "lang": "pt",
+      "dir": "ltr",
+      "title": "Rebates HFM (HotForex) | Cent, Zero, Pro e Premium",
+      "title_len": 50,
+      "desc_len": 147,
+      "h1": "Rebates e Cashback HFM (HotForex)",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/pt/brokers/tickmill-rebates/",
+      "lang": "pt",
+      "dir": "ltr",
+      "title": "Rebates Tickmill e Cashback | Classic e Raw",
+      "title_len": 43,
+      "desc_len": 149,
+      "h1": "Rebates e Cashback Tickmill",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/pt/brokers/vantage-rebates/",
+      "lang": "pt",
+      "dir": "ltr",
+      "title": "Rebates Vantage Markets | Até $7.20/Lote STP e Raw ECN",
+      "title_len": 54,
+      "desc_len": 146,
+      "h1": "Rebates e Cashback Vantage Markets",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/pt/brokers/xm-rebates/",
+      "lang": "pt",
+      "dir": "ltr",
+      "title": "Rebates XM e Cashback | Standard, Micro e Ultra Low",
+      "title_len": 51,
+      "desc_len": 146,
+      "h1": "Rebates e Cashback XM",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/pt/how-it-works/",
+      "lang": "pt",
+      "dir": "ltr",
+      "title": "Como Funcionam os Rebates Forex | IB | RebateLab",
+      "title_len": 48,
+      "desc_len": 149,
+      "h1": "Como Funcionam os Rebates Forex",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/pt/",
+      "lang": "pt",
+      "dir": "ltr",
+      "title": "RebateLab | Cashback Forex Exness, XM, Tickmill e HFM",
+      "title_len": 53,
+      "desc_len": 156,
+      "h1": "A Plataforma Líder de Rebates Forex Para Traders",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/pt/support/",
+      "lang": "pt",
+      "dir": "ltr",
+      "title": "Suporte e Central de Troca de IB em 1 Clique | RebateLab",
+      "title_len": 56,
+      "desc_len": 150,
+      "h1": "Suporte e Central de Troca de IB em 1 Clique",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/pt/tools/",
+      "lang": "pt",
+      "dir": "ltr",
+      "title": "Calculadora de Rebates Forex e Custos | RebateLab",
+      "title_len": 49,
+      "desc_len": 135,
+      "h1": "Calculadora de Rebates Forex e Ferramentas",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/support/",
+      "lang": "en",
+      "dir": "ltr",
+      "title": "Support & 1-Click IB Transfer Center | RebateLab",
+      "title_len": 48,
+      "desc_len": 147,
+      "h1": "Support & 1-Click IB Transfer Center",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/terms/",
+      "lang": "en",
+      "dir": "ltr",
+      "title": "Rebate Terms & Conditions | Payouts, Eligibility & Disputes",
+      "title_len": 59,
+      "desc_len": 155,
+      "h1": "Rebate Terms & Conditions",
+      "hreflang_count": 0
+    },
+    {
+      "url": "https://rebatelab.org/th/brokers/exness-rebates/",
+      "lang": "th",
+      "dir": "ltr",
+      "title": "รีเบต Exness & แคชแบ็ก | ตารางบัญชีและย้าย IB",
+      "title_len": 45,
+      "desc_len": 137,
+      "h1": "รีเบตและแคชแบ็ก Exness",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/th/brokers/hfm-rebates/",
+      "lang": "th",
+      "dir": "ltr",
+      "title": "รีเบต HFM (HotForex) | Cent, Zero, Pro & Premium",
+      "title_len": 48,
+      "desc_len": 133,
+      "h1": "รีเบตและแคชแบ็ก HFM (HotForex)",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/th/brokers/tickmill-rebates/",
+      "lang": "th",
+      "dir": "ltr",
+      "title": "รีเบต Tickmill & แคชแบ็ก | บัญชี Classic & Raw",
+      "title_len": 46,
+      "desc_len": 130,
+      "h1": "รีเบตและแคชแบ็ก Tickmill",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/th/brokers/vantage-rebates/",
+      "lang": "th",
+      "dir": "ltr",
+      "title": "รีเบต Vantage Markets | สูงสุด $7.20/Lot บัญชี STP & ECN",
+      "title_len": 56,
+      "desc_len": 145,
+      "h1": "รีเบตและแคชแบ็ก Vantage Markets",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/th/brokers/xm-rebates/",
+      "lang": "th",
+      "dir": "ltr",
+      "title": "รีเบต XM & แคชแบ็ก | Standard, Micro & Ultra Low",
+      "title_len": 48,
+      "desc_len": 134,
+      "h1": "รีเบตและแคชแบ็ก XM",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/th/how-it-works/",
+      "lang": "th",
+      "dir": "ltr",
+      "title": "รีเบต Forex ทำงานอย่างไร? | กลไก IB | RebateLab",
+      "title_len": 47,
+      "desc_len": 135,
+      "h1": "รีเบต Forex ทำงานอย่างไร?",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/th/",
+      "lang": "th",
+      "dir": "ltr",
+      "title": "RebateLab | รีเบต Forex Exness, XM, Tickmill และ HFM",
+      "title_len": 52,
+      "desc_len": 129,
+      "h1": "แพลตฟอร์ม รีเบต Forex ชั้นนำสำหรับเทรดเดอร์",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/th/support/",
+      "lang": "th",
+      "dir": "ltr",
+      "title": "ศูนย์ช่วยเหลือและย้ายรหัส IB คลิกเดียว | RebateLab",
+      "title_len": 50,
+      "desc_len": 131,
+      "h1": "ศูนย์ช่วยเหลือและย้ายรหัส IB คลิกเดียว",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/th/tools/",
+      "lang": "th",
+      "dir": "ltr",
+      "title": "เครื่องคำนวณรีเบต Forex และจำลองต้นทุน | RebateLab",
+      "title_len": 50,
+      "desc_len": 124,
+      "h1": "เครื่องคำนวณรีเบต Forex และเครื่องมือต้นทุน",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/tools/",
+      "lang": "en",
+      "dir": "ltr",
+      "title": "Forex Rebate Calculator & Cost Tools | RebateLab",
+      "title_len": 48,
+      "desc_len": 140,
+      "h1": "Forex Rebate Calculator & Cost Tools",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/vi/brokers/exness-rebates/",
+      "lang": "vi",
+      "dir": "ltr",
+      "title": "Hoàn Phí Exness (Backcom) | Tới 18% Spread & $1.35 XAU",
+      "title_len": 54,
+      "desc_len": 144,
+      "h1": "Hoàn Phí Exness (Backcom)",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/vi/brokers/hfm-rebates/",
+      "lang": "vi",
+      "dir": "ltr",
+      "title": "Hoàn Phí HFM (HotForex) | Tới $4.50/Lot Premium & Pro",
+      "title_len": 53,
+      "desc_len": 156,
+      "h1": "Hoàn Phí HFM (HotForex)",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/vi/brokers/tickmill-rebates/",
+      "lang": "vi",
+      "dir": "ltr",
+      "title": "Hoàn Phí Tickmill | 40.5% Classic & $2.25/Lot Raw",
+      "title_len": 49,
+      "desc_len": 137,
+      "h1": "Hoàn Phí Tickmill (Backcom)",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/vi/brokers/vantage-rebates/",
+      "lang": "vi",
+      "dir": "ltr",
+      "title": "Hoàn Phí Vantage Markets | Tới $7.20/Lot STP & Raw ECN",
+      "title_len": 54,
+      "desc_len": 153,
+      "h1": "Hoàn Phí Vantage Markets (Backcom)",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/vi/brokers/xm-rebates/",
+      "lang": "vi",
+      "dir": "ltr",
+      "title": "Hoàn Phí XM (Backcom) | Lên Tới $18.00/Lot Standard",
+      "title_len": 51,
+      "desc_len": 160,
+      "h1": "Hoàn Phí XM (Backcom)",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/vi/how-it-works/",
+      "lang": "vi",
+      "dir": "ltr",
+      "title": "Cách Hoạt Động Của Hoàn Phí Forex (Backcom) | RebateLab",
+      "title_len": 55,
+      "desc_len": 147,
+      "h1": "Hoàn Phí Forex Hoạt Động Như Thế Nào?",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/vi/",
+      "lang": "vi",
+      "dir": "ltr",
+      "title": "RebateLab | Hoàn Phí Forex Exness, XM, Tickmill & HFM",
+      "title_len": 53,
+      "desc_len": 154,
+      "h1": "Nền Tảng Hoàn Phí Forex Hàng Đầu Cho Trader",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/vi/support/",
+      "lang": "vi",
+      "dir": "ltr",
+      "title": "Trung Tâm Hỗ Trợ & Đổi Mã IB 1 Chạm | RebateLab",
+      "title_len": 47,
+      "desc_len": 149,
+      "h1": "Trung Tâm Hỗ Trợ & Đổi Mã IB 1 Chạm",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/vi/tools/",
+      "lang": "vi",
+      "dir": "ltr",
+      "title": "Máy Tính Hoàn Phí Forex & Mô Phỏng Chi Phí | RebateLab",
+      "title_len": 54,
+      "desc_len": 147,
+      "h1": "Máy Tính Hoàn Phí Forex & Công Cụ Chi Phí",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/zh/brokers/exness-rebates/",
+      "lang": "zh-Hans",
+      "dir": "ltr",
+      "title": "Exness 外汇返佣与返现标准｜账户对比与老账户换挂 IB 指南",
+      "title_len": 33,
+      "desc_len": 70,
+      "h1": "Exness 外汇返佣与返现",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/zh/brokers/hfm-rebates/",
+      "lang": "zh-Hans",
+      "dir": "ltr",
+      "title": "HFM（原 HotForex）外汇返佣｜Cent、Zero、Pro 与 Premium",
+      "title_len": 43,
+      "desc_len": 80,
+      "h1": "HFM（原 HotForex）外汇返佣",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/zh/brokers/tickmill-rebates/",
+      "lang": "zh-Hans",
+      "dir": "ltr",
+      "title": "Tickmill 外汇返佣与返现标准｜Classic 与 Raw 账户指南",
+      "title_len": 37,
+      "desc_len": 82,
+      "h1": "Tickmill 外汇返佣与返现",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/zh/brokers/vantage-rebates/",
+      "lang": "zh-Hans",
+      "dir": "ltr",
+      "title": "Vantage 外汇返佣指南｜最高 $7.20/手 Standard STP 与 Raw ECN",
+      "title_len": 48,
+      "desc_len": 110,
+      "h1": "Vantage Markets 外汇返佣指南",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/zh/brokers/xm-rebates/",
+      "lang": "zh-Hans",
+      "dir": "ltr",
+      "title": "XM 外汇返佣与返现标准｜Standard、Micro 与 Ultra Low 账户",
+      "title_len": 42,
+      "desc_len": 78,
+      "h1": "XM 外汇返佣与返现",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/zh/how-it-works/",
+      "lang": "zh-Hans",
+      "dir": "ltr",
+      "title": "外汇返佣如何运作｜IB 佣金分成与零加点机制｜RebateLab",
+      "title_len": 32,
+      "desc_len": 71,
+      "h1": "外汇返佣如何运作？",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/zh/",
+      "lang": "zh-Hans",
+      "dir": "ltr",
+      "title": "RebateLab｜Exness、XM、Tickmill 与 HFM 外汇返佣比较平台",
+      "title_len": 43,
+      "desc_len": 82,
+      "h1": "专业交易者的 外汇返佣 透明平台",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/zh/support/",
+      "lang": "zh-Hans",
+      "dir": "ltr",
+      "title": "外汇返佣支持中心与老账户一键转 IB 邮件模板｜RebateLab",
+      "title_len": 33,
+      "desc_len": 79,
+      "h1": "支持中心与一键转 IB 邮件中心",
+      "hreflang_count": 11
+    },
+    {
+      "url": "https://rebatelab.org/zh/tools/",
+      "lang": "zh-Hans",
+      "dir": "ltr",
+      "title": "多经纪商外汇返佣计算器与净交易成本对比分析工具｜RebateLab",
+      "title_len": 33,
+      "desc_len": 82,
+      "h1": "外汇返佣计算器与成本对比工具",
+      "hreflang_count": 11
+    }
+  ],
+  "audit_errors_count": 0,
+  "rep_page_checks_errors": 0
+}

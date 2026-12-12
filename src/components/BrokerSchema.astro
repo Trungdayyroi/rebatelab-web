@@ -1,0 +1,111 @@
+---
+import type { BrokerData, SiteConfig } from '../data/schema';
+import { LOCALE_META, getLocalizedPath, type Locale } from '../i18n/config';
+import { UI } from '../i18n/ui';
+import { buildOrganizationNode } from '../data/orgSchema';
+
+interface Props {
+  broker: BrokerData;
+  site: SiteConfig;
+  locale: Locale;
+}
+
+const { broker, site, locale } = Astro.props;
+const ui = UI[locale];
+const htmlLang = LOCALE_META[locale].htmlLang;
+const origin = site.siteUrl.replace(/\/$/, '');
+const homeUrl = `${origin}${getLocalizedPath(locale, '/')}`;
+const pageUrl = `${origin}${getLocalizedPath(locale, `/brokers/${broker.slug}/`)}`;
+const orgId = `${origin}/#organization`;
+const webpageId = `${pageUrl}#webpage`;
+const breadcrumbId = `${pageUrl}#breadcrumb`;
+const serviceId = `${pageUrl}#rebate-service`;
+const brokerId = `${pageUrl}#broker`;
+const faqId = `${pageUrl}#faq`;
+
+const financialServiceNode: Record<string, unknown> = {
+  '@type': 'FinancialService',
+  '@id': brokerId,
+  name: broker.name,
+  url: broker.officialUrl,
+  foundingDate: String(broker.foundedYear),
+  description: broker.overview,
+};
+
+if (broker.alternateNames && broker.alternateNames.length > 0) {
+  financialServiceNode.alternateName = broker.alternateNames;
+}
+
+const graph = [
+  {
+    '@type': 'WebPage',
+    '@id': webpageId,
+    url: pageUrl,
+    name: broker.seoTitle,
+    description: broker.metaDescription,
+    dateModified: broker.lastUpdated,
+    inLanguage: htmlLang,
+    isPartOf: { '@id': orgId },
+    breadcrumb: { '@id': breadcrumbId },
+    mainEntity: { '@id': serviceId },
+    about: { '@id': brokerId },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    '@id': breadcrumbId,
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: ui.navHome,
+        item: homeUrl,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: ui.navBrokers,
+        item: `${homeUrl}#choose-broker`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: broker.h1,
+        item: pageUrl,
+      },
+    ],
+  },
+  buildOrganizationNode(),
+  {
+    '@type': 'Service',
+    '@id': serviceId,
+    name: broker.h1,
+    url: pageUrl,
+    serviceType: ui.serviceTypeLabel,
+    description: broker.directAnswer,
+    provider: { '@id': orgId },
+    mainEntityOfPage: { '@id': webpageId },
+    areaServed: ui.areaServedLabel,
+  },
+  financialServiceNode,
+  {
+    '@type': 'FAQPage',
+    '@id': faqId,
+    inLanguage: htmlLang,
+    mainEntity: broker.faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': graph,
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

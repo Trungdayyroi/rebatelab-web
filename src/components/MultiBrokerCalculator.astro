@@ -1,0 +1,258 @@
+---
+import type { BrokerData } from '../data/schema';
+import { getLocalizedPath, type Locale } from '../i18n/config';
+import { UI } from '../i18n/ui';
+import { getPageContent } from '../i18n/pages';
+import BrokerBadge from './BrokerBadge.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  brokers: BrokerData[];
+  locale: Locale;
+}
+
+const { brokers, locale } = Astro.props;
+const ui = UI[locale];
+const content = getPageContent(locale).tools;
+
+const ON_REQUEST_LABELS: Record<Locale, string> = {
+  en: 'Rate on request',
+  vi: 'Liên hệ báo mức',
+  th: 'สอบถามอัตราเฉพาะ',
+  id: 'Hubungi untuk tarif',
+  es: 'Tarifa bajo consulta',
+  ar: 'النسبة عند الطلب',
+  pt: 'Tarifa sob consulta',
+  ja: '個別お見積り',
+  zh: '联系获取具体档位',
+  ko: '별도 문의 요율',
+};
+const onRequestLabel = ON_REQUEST_LABELS[locale] ?? ON_REQUEST_LABELS.en;
+
+// Exact SSR initial state from brokers[0] JSON SSOT
+const INIT_LOTS = 50;
+const b0 = brokers[0];
+const acc0 = b0.accountTypes[0];
+const fx0 = b0.rebateMatrix.find((r) => r.assetClass.toLowerCase().includes('forex'));
+const initRateLabel = fx0?.rates?.[acc0] ?? 'Varies by instrument';
+const spec0 = b0.accountCalc?.[acc0];
+let initEff: number | null = null;
+if (spec0) {
+  if (spec0.calcMode === 'fixed' || spec0.calcMode === 'estimate') {
+    initEff = spec0.calcRatePerLot;
+  } else if (spec0.calcMode === 'spread_pct') {
+    initEff = (spec0.calcRatePerLot / 100) * spec0.typicalSpreadUsdPerLot;
+  }
+}
+const initMonthly = initEff !== null ? Math.round(INIT_LOTS * initEff) : null;
+const initYearly = initEff !== null ? Math.round(INIT_LOTS * initEff * 12) : null;
+
+const payload = JSON.stringify({
+  lotsUnit: ui.hubLotsUnit,
+  savedPrefix: ui.costSavedPrefix,
+  onRequestLabel,
+  brokers: brokers.map((b) => ({
+    slug: b.slug,
+    name: b.name,
+    href: getLocalizedPath(locale, `/brokers/${b.slug}/`),
+    accountTypes: b.accountTypes,
+    rebateMatrix: b.rebateMatrix,
+    accountCalc: b.accountCalc,
+  })),
+});
+---
+
+<section
+  id="multi-broker-calculator"
+  aria-labelledby="multi-calc-heading"
+  class="card-glass spotlight-card rounded-3xl p-6 sm:p-8 space-y-6"
+  data-multi-calc={payload}
+>
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-lime/35 bg-elevated text-lime">
+        <Icon name="calculator" class="w-5 h-5" />
+      </span>
+      <div>
+        <h2 id="multi-calc-heading" class="text-2xl font-bold text-text">{content.multiCalcTitle}</h2>
+        <p class="text-xs sm:text-sm text-muted">{content.multiCalcSub}</p>
+      </div>
+    </div>
+    <span class="rounded-full border border-lime/35 bg-lime/10 px-3 py-1 text-xs font-medium text-lime tabular-mono">
+      {ui.hubBadge}
+    </span>
+  </div>
+
+  <!-- Broker Quick Selector Pills (5 Brokers) -->
+  <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5" role="group" aria-label={content.selectBrokerLabel}>
+    {brokers.map((b, idx) => (
+      <button
+        type="button"
+        data-mc-broker={b.slug}
+        aria-pressed={idx === 0 ? 'true' : 'false'}
+        class={`flex items-center justify-center gap-2.5 rounded-xl border px-3 py-2.5 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+          idx === 0 ? 'border-lime/70 bg-elevated text-text' : 'border-border bg-well/80 text-muted hover:text-text'
+        }`}
+      >
+        <BrokerBadge slug={b.slug} size="sm" />
+        <span>{b.name}</span>
+      </button>
+    ))}
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div>
+      <label for="mc-account" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">
+        {content.selectAccountLabel}
+      </label>
+      <select
+        id="mc-account"
+        class="w-full rounded-xl border border-border bg-elevated px-3.5 py-2.5 text-sm text-text focus:border-lime focus:outline-none"
+      >
+        {b0.accountTypes.map((acc) => (
+          <option value={acc}>{acc}</option>
+        ))}
+      </select>
+    </div>
+
+    <div class="rounded-xl border border-border bg-well/85 px-4 py-2.5 flex flex-col justify-center">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-muted">{content.rateStatusLabel}</p>
+      <p id="mc-rate-status" dir="ltr" class="mt-0.5 text-sm font-semibold text-lime tabular-mono ltr-isolate">
+        {initRateLabel}
+      </p>
+    </div>
+  </div>
+
+  <div class="space-y-2.5 rounded-2xl border border-border bg-well/90 p-5">
+    <div class="flex items-center justify-between text-xs">
+      <label for="mc-lots" class="font-medium text-muted">{content.lotsLabel}</label>
+      <span id="mc-lots-val" dir="ltr" class="font-bold text-lime tabular-mono text-sm ltr-isolate">
+        {INIT_LOTS} {ui.hubLotsUnit}
+      </span>
+    </div>
+    <input id="mc-lots" type="range" min="10" max="500" step="10" value={String(INIT_LOTS)} class="rebate-slider" />
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-2xl border border-border bg-well p-5">
+    <div>
+      <p class="text-xs font-medium text-muted">{content.monthlyOutLabel}</p>
+      <p id="mc-monthly" dir="ltr" class="mt-1 text-3xl font-bold text-lime tabular-mono ltr-isolate">
+        {initMonthly !== null ? `$${initMonthly.toLocaleString('en-US')}` : onRequestLabel}
+      </p>
+    </div>
+    <div>
+      <p class="text-xs font-medium text-muted">{content.yearlyOutLabel}</p>
+      <p id="mc-yearly" dir="ltr" class="mt-1 text-2xl font-bold text-text tabular-mono ltr-isolate">
+        {initYearly !== null ? `$${initYearly.toLocaleString('en-US')}` : onRequestLabel}
+      </p>
+    </div>
+  </div>
+
+  <p id="mc-note" dir="ltr" class="text-[11px] text-muted tabular-mono ltr-isolate">
+    {spec0?.calcNote ?? ''}
+  </p>
+
+  <div class="flex justify-end">
+    <a
+      id="mc-broker-link"
+      href={getLocalizedPath(locale, `/brokers/${b0.slug}/`)}
+      class="btn-cta-lime inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm"
+    >
+      <span>{content.viewBrokerBtn}</span>
+      <Icon name="arrow-right" class="w-4 h-4 rtl:rotate-180" />
+    </a>
+  </div>
+</section>
+
+<script>
+  const mc = document.querySelector<HTMLElement>('[data-multi-calc]');
+  if (mc) {
+    const cfg = JSON.parse(mc.dataset.multiCalc || '{}');
+    const brokersData = cfg.brokers || [];
+    const btns = mc.querySelectorAll<HTMLButtonElement>('[data-mc-broker]');
+    const accSel = document.getElementById('mc-account') as HTMLSelectElement | null;
+    const rateEl = document.getElementById('mc-rate-status');
+    const slider = document.getElementById('mc-lots') as HTMLInputElement | null;
+    const lotsVal = document.getElementById('mc-lots-val');
+    const monEl = document.getElementById('mc-monthly');
+    const yrEl = document.getElementById('mc-yearly');
+    const noteEl = document.getElementById('mc-note');
+    const linkEl = document.getElementById('mc-broker-link') as HTMLAnchorElement | null;
+
+    let selectedSlug = brokersData[0]?.slug || 'exness-rebates';
+
+    const syncAccounts = () => {
+      const b = brokersData.find((x: { slug: string }) => x.slug === selectedSlug) || brokersData[0];
+      if (!accSel || !b) return;
+      accSel.innerHTML = '';
+      for (const acc of b.accountTypes) {
+        const opt = document.createElement('option');
+        opt.value = acc;
+        opt.textContent = acc;
+        accSel.appendChild(opt);
+      }
+      if (linkEl) linkEl.href = b.href;
+    };
+
+    const compute = () => {
+      const b = brokersData.find((x: { slug: string }) => x.slug === selectedSlug) || brokersData[0];
+      const acc = accSel?.value || b?.accountTypes?.[0] || '';
+      const forexRow = (b?.rebateMatrix || []).find((r: { assetClass: string }) => r.assetClass.toLowerCase().includes('forex'));
+      const raw = forexRow?.rates?.[acc] ?? 'Varies by instrument';
+      if (rateEl) rateEl.textContent = raw;
+
+      const lots = Math.max(10, parseInt(slider?.value || '50', 10));
+      if (lotsVal) lotsVal.textContent = `${lots} ${cfg.lotsUnit || 'lots / mo'}`;
+      const pct = ((lots - 10) / (500 - 10)) * 100;
+      if (slider) {
+        slider.style.background = `linear-gradient(90deg, var(--rl-slider-fill-start) 0%, var(--rl-slider-fill-end) ${pct}%, var(--rl-slider-track) ${pct}%)`;
+      }
+
+      const spec = b?.accountCalc?.[acc];
+      if (noteEl) noteEl.textContent = spec?.calcNote || '';
+
+      let effRate: number | null = null;
+      if (spec) {
+        if (spec.calcMode === 'fixed' || spec.calcMode === 'estimate') {
+          effRate = spec.calcRatePerLot;
+        } else if (spec.calcMode === 'spread_pct') {
+          effRate = (spec.calcRatePerLot / 100) * spec.typicalSpreadUsdPerLot;
+        }
+      }
+
+      if (effRate === null) {
+        if (monEl) monEl.textContent = cfg.onRequestLabel || 'Rate on request';
+        if (yrEl) yrEl.textContent = cfg.onRequestLabel || 'Rate on request';
+        return;
+      }
+
+      const m = Math.round(lots * effRate);
+      const y = Math.round(lots * effRate * 12);
+      if (monEl) monEl.textContent = `$${m.toLocaleString('en-US')}`;
+      if (yrEl) yrEl.textContent = `$${y.toLocaleString('en-US')}`;
+    };
+
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedSlug = btn.dataset.mcBroker || selectedSlug;
+        btns.forEach((x) => {
+          const active = x.dataset.mcBroker === selectedSlug;
+          x.setAttribute('aria-pressed', String(active));
+          x.classList.toggle('border-lime/70', active);
+          x.classList.toggle('bg-elevated', active);
+          x.classList.toggle('text-text', active);
+          x.classList.toggle('border-border', !active);
+          x.classList.toggle('bg-well/80', !active);
+          x.classList.toggle('text-muted', !active);
+        });
+        syncAccounts();
+        compute();
+      });
+    });
+
+    accSel?.addEventListener('change', compute);
+    slider?.addEventListener('input', compute);
+    window.addEventListener('rebatelab:theme-change', compute);
+    compute();
+  }
+</script>

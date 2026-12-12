@@ -1,0 +1,63 @@
+---
+interface Props {
+  slug: string;
+  size?: 'sm' | 'md' | 'lg' | 'xl';
+}
+
+const { slug, size = 'md' } = Astro.props;
+
+const dims: Record<'sm' | 'md' | 'lg' | 'xl', { box: string; px: number }> = {
+  sm: { box: 'w-7 h-7 rounded-lg', px: 28 },
+  md: { box: 'w-10 h-10 rounded-xl', px: 40 },
+  lg: { box: 'w-12 h-12 rounded-xl', px: 48 },
+  xl: { box: 'w-14 h-14 rounded-2xl', px: 56 },
+};
+
+const metaMap: Record<string, { file: string; alt: string; frame: string; imgClass: string }> = {
+  'exness-rebates': {
+    file: '/images/brokers/exness.png',
+    alt: 'Exness official logo',
+    frame: 'bg-[#FFCF01] border-[#FFCF01]/50 p-0.5',
+    imgClass: 'w-full h-full object-contain rounded-full',
+  },
+  'xm-rebates': {
+    file: '/images/brokers/xm.png',
+    alt: 'XM official logo',
+    frame: 'bg-[#090a08] border-border-soft overflow-hidden',
+    imgClass: 'w-full h-full object-cover',
+  },
+  'tickmill-rebates': {
+    file: '/images/brokers/tickmill.png',
+    alt: 'Tickmill official logo',
+    frame: 'bg-[#FFFFFF] border-border-soft p-1',
+    imgClass: 'w-full h-full object-contain',
+  },
+  'hfm-rebates': {
+    file: '/images/brokers/hfm.png',
+    alt: 'HFM (HotForex) official logo',
+    frame: 'bg-[#1D1D1B] border-border-soft overflow-hidden',
+    imgClass: 'w-full h-full object-cover',
+  },
+  'vantage-rebates': {
+    file: '/images/brokers/vantage.svg',
+    alt: 'Vantage Markets official logo',
+    frame: 'bg-[#FFFFFF] border-border-soft p-1.5',
+    imgClass: 'w-full h-full object-contain',
+  },
+};
+
+const d = dims[size];
+const m = metaMap[slug] ?? metaMap['exness-rebates'];
+---
+
+<span class={`inline-flex items-center justify-center shrink-0 border shadow-xs ${d.box} ${m.frame}`}>
+  <img
+    src={m.file}
+    alt={m.alt}
+    width={d.px}
+    height={d.px}
+    loading="eager"
+    decoding="async"
+    class={m.imgClass}
+  />
+</span>

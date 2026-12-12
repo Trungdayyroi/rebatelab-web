@@ -1,0 +1,175 @@
+---
+import type { BrokerData } from '../data/schema';
+import type { Locale } from '../i18n/config';
+import { UI } from '../i18n/ui';
+import Icon from './Icon.astro';
+import AffiliateQr from './AffiliateQr.astro';
+import AccountRegisterForm from './AccountRegisterForm.astro';
+
+interface Props {
+  broker: BrokerData;
+  locale: Locale;
+}
+
+const { broker, locale } = Astro.props;
+const ui = UI[locale];
+const isPartnerLinkLive = broker.partnerLink.startsWith('http');
+---
+
+<section id="account-setup" aria-labelledby="account-setup-heading" class="card-glass spotlight-card rounded-3xl p-6 space-y-5" data-reveal>
+  <div>
+    <h2 id="account-setup-heading" class="text-2xl font-bold text-text">
+      {ui.setupHeadingPrefix}{broker.name}{ui.setupHeadingSuffix}
+    </h2>
+    <p class="mt-1 text-sm text-muted">
+      {ui.setupSubPrefix}{broker.name}{ui.setupSubSuffix}
+    </p>
+  </div>
+
+  <div role="tablist" aria-label={ui.setupHeadingPrefix} class="flex flex-wrap gap-2 border-b border-border pb-4">
+    <button
+      type="button"
+      role="tab"
+      id="tab-new-account"
+      aria-selected="true"
+      aria-controls="panel-new-account"
+      data-setup-tab="new"
+      class="btn-cta-lime px-4 py-2.5 rounded-xl text-sm cursor-pointer"
+    >
+      {ui.tabNewPrefix}{broker.name}{ui.tabNewSuffix}
+    </button>
+    <button
+      type="button"
+      role="tab"
+      id="tab-existing-account"
+      aria-selected="false"
+      aria-controls="panel-existing-account"
+      data-setup-tab="existing"
+      class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-elevated text-muted hover:text-text border border-border cursor-pointer transition-colors"
+    >
+      {ui.tabExisting}
+    </button>
+  </div>
+
+  <div id="panel-new-account" role="tabpanel" aria-labelledby="tab-new-account" data-setup-panel="new" class="space-y-4">
+    <h3 class="text-lg font-semibold text-text">
+      {ui.opt1HeadingPrefix}{broker.name}{ui.opt1HeadingSuffix}
+    </h3>
+    <ol class="list-decimal list-inside space-y-2.5 text-sm text-muted">
+      {broker.newAccountSteps.map((step) => (
+        <li class="leading-relaxed">{step}</li>
+      ))}
+    </ol>
+    <div class="pt-2 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-3">
+        {isPartnerLinkLive ? (
+          <a
+            href={broker.partnerLink}
+            rel="nofollow sponsored noopener noreferrer"
+            target="_blank"
+            class="btn-cta-lime inline-flex items-center justify-center rounded-xl px-5 py-2.5 text-sm"
+          >
+            {ui.partnerCtaPrefix}{broker.name}{ui.partnerCtaSuffix}
+          </a>
+        ) : (
+          <span class="inline-flex items-center rounded-xl bg-elevated border border-lime/35 px-4 py-2 text-xs sm:text-sm font-medium text-lime tabular-mono">
+            {ui.partnerLinkLabel} <span dir="ltr" class="ms-1.5 ltr-isolate">{broker.partnerLink}</span>
+          </span>
+        )}
+        <span class="text-xs text-muted">
+          {ui.ibCodeLabel} <strong dir="ltr" class="text-lime tabular-mono ltr-isolate">{broker.ibCode}</strong>
+        </span>
+      </div>
+      <AffiliateQr url={broker.partnerLink} brokerName={broker.name} size={88} />
+    </div>
+  </div>
+
+  <div id="panel-existing-account" role="tabpanel" aria-labelledby="tab-existing-account" data-setup-panel="existing" hidden class="space-y-4">
+    <h3 class="text-lg font-semibold text-text">
+      {ui.opt2HeadingPrefix}{broker.name}{ui.opt2HeadingMid} ({broker.existingAccountFlow.channel})
+    </h3>
+    <p class="text-sm text-muted">
+      <strong class="text-text">{ui.statusLabel}</strong> {broker.existingAccountFlow.supported}
+    </p>
+    <ol class="list-decimal list-inside space-y-2.5 text-sm text-muted">
+      {broker.existingAccountFlow.steps.map((step) => (
+        <li class="leading-relaxed">{step}</li>
+      ))}
+    </ol>
+
+    <div class="rounded-2xl border border-border bg-well p-4 space-y-3">
+      <p class="text-xs font-medium text-lime">
+        {ui.emailLangNote}
+      </p>
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
+        <div class="text-xs text-muted space-y-1">
+          <p><strong class="text-text">{ui.sendToLabel}</strong> <span dir="ltr" class="tabular-mono text-lime ltr-isolate">{broker.existingAccountFlow.supportEmail}</span></p>
+          <p><strong class="text-text">{ui.subjectLabel}</strong> <span dir="ltr" class="ltr-isolate">{broker.existingAccountFlow.emailSubject}</span></p>
+        </div>
+        <button
+          type="button"
+          id="copy-ib-template-btn"
+          data-copy-text={broker.existingAccountFlow.emailTemplate}
+          data-copied-label={ui.copiedLabel}
+          data-fallback-label={ui.copyFallback}
+          class="btn-cta-lime inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs cursor-pointer"
+        >
+          <Icon name="copy" class="w-3.5 h-3.5" />
+          <span id="copy-ib-label">{ui.copyBtnLabel}</span>
+        </button>
+      </div>
+      <!-- Email template always kept in English & LTR for fastest IB Desk processing -->
+      <pre dir="ltr" class="whitespace-pre-wrap text-left rounded-xl bg-surface border border-border p-3.5 text-xs text-text tabular-mono leading-relaxed">{broker.existingAccountFlow.emailTemplate}</pre>
+    </div>
+
+    <p class="text-xs text-muted bg-elevated border border-border rounded-xl p-3.5 leading-relaxed">
+      {broker.existingAccountFlow.fallbackNote}
+    </p>
+  </div>
+
+  <!-- Live Conversion Step: Submit Trading Account ID directly to RebateLab -->
+  <div class="pt-2 border-t border-border">
+    <AccountRegisterForm locale={locale} defaultBroker={broker.name} compact={true} />
+  </div>
+</section>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-setup-tab]');
+  const panels = document.querySelectorAll<HTMLElement>('[data-setup-panel]');
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.setupTab;
+      tabs.forEach((t) => {
+        const active = t.dataset.setupTab === target;
+        t.setAttribute('aria-selected', String(active));
+        t.classList.toggle('btn-cta-lime', active);
+        t.classList.toggle('bg-elevated', !active);
+        t.classList.toggle('text-muted', !active);
+        t.classList.toggle('border', !active);
+        t.classList.toggle('border-border', !active);
+      });
+      panels.forEach((p) => {
+        p.hidden = p.dataset.setupPanel !== target;
+      });
+    });
+  });
+
+  const copyBtn = document.getElementById('copy-ib-template-btn') as HTMLButtonElement | null;
+  const copyLbl = document.getElementById('copy-ib-label');
+  if (copyBtn && copyLbl) {
+    copyBtn.addEventListener('click', async () => {
+      const text = copyBtn.dataset.copyText || '';
+      try {
+        await navigator.clipboard.writeText(text);
+        const orig = copyLbl.textContent;
+        copyLbl.textContent = copyBtn.dataset.copiedLabel || 'Copied!';
+        setTimeout(() => {
+          copyLbl.textContent = orig;
+        }, 2000);
+      } catch {
+        copyLbl.textContent = copyBtn.dataset.fallbackLabel || 'Select & Copy';
+      }
+    });
+  }
+</script>

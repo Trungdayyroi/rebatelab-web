@@ -1,0 +1,76 @@
+---
+import type { BrokerData } from '../data/schema';
+import type { Locale } from '../i18n/config';
+import { UI } from '../i18n/ui';
+import Icon from './Icon.astro';
+
+interface Props {
+  broker: BrokerData;
+  locale: Locale;
+}
+
+const { broker, locale } = Astro.props;
+const ui = UI[locale];
+---
+
+<section id="conditions-exclusions" aria-labelledby="conditions-heading" class="space-y-5" data-reveal>
+  <div class="flex items-center gap-2.5">
+    <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-lime/35 bg-elevated text-lime">
+      <Icon name="shield" class="w-4 h-4" />
+    </span>
+    <h2 id="conditions-heading" class="text-2xl font-bold text-text">
+      {broker.name} — {ui.conditionsHeadingSuffix}
+    </h2>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="card-glass rounded-2xl p-4">
+      <p class="text-xs font-semibold uppercase tracking-wider text-muted">{ui.payoutScheduleLabel}</p>
+      <p dir="ltr" class="mt-1.5 text-sm font-semibold text-lime tabular-mono ltr-isolate">{broker.payoutFrequency}</p>
+    </div>
+    <div class="card-glass rounded-2xl p-4">
+      <p class="text-xs font-semibold uppercase tracking-wider text-muted">{ui.minWithdrawalLabel}</p>
+      <p dir="ltr" class="mt-1.5 text-sm font-semibold text-lime tabular-mono ltr-isolate">{broker.minWithdrawal}</p>
+    </div>
+    <div class="card-glass rounded-2xl p-4">
+      <p class="text-xs font-semibold uppercase tracking-wider text-muted">{ui.withdrawalFeeLabel}</p>
+      <p dir="ltr" class="mt-1.5 text-sm font-semibold text-lime tabular-mono ltr-isolate">{broker.withdrawalFee}</p>
+    </div>
+    <div class="card-glass rounded-2xl p-4">
+      <p class="text-xs font-semibold uppercase tracking-wider text-muted">{ui.payoutMethodsLabel}</p>
+      <p dir="ltr" class="mt-1.5 text-sm font-semibold text-lime tabular-mono ltr-isolate">{broker.payoutMethods}</p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+    <div class="card-glass spotlight-card rounded-2xl p-5 space-y-3">
+      <h3 class="text-lg font-semibold text-text">{ui.eligibleEntitiesHeading}</h3>
+      <ul class="list-disc list-inside space-y-1.5 text-sm text-muted">
+        {broker.eligibleEntities.map((entity) => (
+          <li>{entity}</li>
+        ))}
+      </ul>
+      <p class="text-xs text-muted border-t border-border pt-3">
+        {ui.allRegulatorsPrefix}{broker.name}{ui.allRegulatorsSuffix} <span dir="ltr" class="text-text ltr-isolate">{broker.regulators.join(', ')}</span>.
+      </p>
+    </div>
+
+    <div class="card-glass spotlight-card rounded-2xl p-5 space-y-3">
+      <h3 class="text-lg font-semibold text-text">{ui.restrictedRegionsHeading}</h3>
+      <ul class="list-disc list-inside space-y-1.5 text-sm text-muted">
+        {broker.restrictedRegions.map((region) => (
+          <li>{region}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <div class="card-glass spotlight-card rounded-2xl p-5 space-y-3">
+    <h3 class="text-lg font-semibold text-text">{ui.exclusionsHeading}</h3>
+    <ul class="list-disc list-inside space-y-2 text-sm text-muted">
+      {broker.exclusions.map((rule) => (
+        <li class="leading-relaxed">{rule}</li>
+      ))}
+    </ul>
+  </div>
+</section>

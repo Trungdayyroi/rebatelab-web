@@ -1,0 +1,275 @@
+---
+import type { BrokerData } from '../data/schema';
+import type { Locale } from '../i18n/config';
+import { UI } from '../i18n/ui';
+import Icon from './Icon.astro';
+
+interface Props {
+  broker: BrokerData;
+  locale: Locale;
+}
+
+const { broker, locale } = Astro.props;
+const ui = UI[locale];
+
+// Grammar-correct localized calculator heading template per locale
+const HEADING_TEMPLATES: Record<Locale, string> = {
+  en: '{broker} Rebate Calculator',
+  vi: 'Máy Tính Hoàn Phí {broker}',
+  th: 'เครื่องคำนวณรีเบต {broker}',
+  id: 'Kalkulator Rebate {broker}',
+  es: 'Calculadora de Rebates {broker}',
+  ar: 'حاسبة الكاش باك لـ {broker}',
+  pt: 'Calculadora de Rebates {broker}',
+  ja: '{broker} キャッシュバック計算機',
+  zh: '{broker} 外汇返佣计算器',
+  ko: '{broker} 리베이트 계산기',
+};
+
+const ON_REQUEST_LABELS: Record<Locale, string> = {
+  en: 'Rate on request',
+  vi: 'Liên hệ báo mức',
+  th: 'สอบถามอัตราเฉพาะ',
+  id: 'Hubungi untuk tarif',
+  es: 'Tarifa bajo consulta',
+  ar: 'النسبة عند الطلب',
+  pt: 'Tarifa sob consulta',
+  ja: '個別お見積り',
+  zh: '联系获取具体档位',
+  ko: '별도 문의 요율',
+};
+
+const calcHeading = (HEADING_TEMPLATES[locale] ?? HEADING_TEMPLATES.en).replace('{broker}', broker.name);
+const onRequestLabel = ON_REQUEST_LABELS[locale] ?? ON_REQUEST_LABELS.en;
+
+// Compute exact SSR initial values from JSON SSOT (for first account at 50 lots/mo)
+const INIT_LOTS = 50;
+const firstAccount = broker.accountTypes[0];
+const forexRow = broker.rebateMatrix.find((r) => r.assetClass.toLowerCase().includes('forex'));
+const initPublishedRate = forexRow?.rates?.[firstAccount] ?? 'Varies by instrument';
+const initSpec = broker.accountCalc?.[firstAccount];
+
+let initEffRate: number | null = null;
+let initSpreadUsd = 10;
+let initNote = '';
+if (initSpec) {
+  initSpreadUsd = initSpec.typicalSpreadUsdPerLot;
+  initNote = initSpec.calcNote;
+  if (initSpec.calcMode === 'fixed' || initSpec.calcMode === 'estimate') {
+    initEffRate = initSpec.calcRatePerLot;
+  } else if (initSpec.calcMode === 'spread_pct') {
+    initEffRate = (initSpec.calcRatePerLot / 100) * initSpec.typicalSpreadUsdPerLot;
+  }
+}
+
+const initBaseCost = Math.round(INIT_LOTS * initSpreadUsd);
+const initMonthly = initEffRate !== null ? Math.round(INIT_LOTS * initEffRate) : null;
+const initYearly = initEffRate !== null ? Math.round(INIT_LOTS * initEffRate * 12) : null;
+const initNetCost = initMonthly !== null ? Math.max(0, initBaseCost - initMonthly) : initBaseCost;
+const initBarPct = initBaseCost > 0 ? Math.max(12, Math.min(100, Math.round((initNetCost / initBaseCost) * 100))) : 100;
+
+const calcPayload = JSON.stringify({
+  brokerName: broker.name,
+  lotsUnit: ui.hubLotsUnit,
+  savedPrefix: ui.costSavedPrefix,
+  onRequestLabel,
+  accountTypes: broker.accountTypes,
+  rebateMatrix: broker.rebateMatrix,
+  accountCalc: broker.accountCalc,
+});
+---
+
+<section
+  id="rebate-calculator"
+  aria-labelledby="rebate-calculator-heading"
+  class="card-glass spotlight-card rounded-3xl p-6 space-y-6"
+  data-rebate-calc={calcPayload}
+  data-reveal
+>
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5">
+      <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-lime/35 bg-elevated text-lime">
+        <Icon name="sliders" class="w-4 h-4" />
+      </span>
+      <div>
+        <h2 id="rebate-calculator-heading" class="text-2xl font-bold text-text">
+          {calcHeading}
+        </h2>
+        <p class="text-xs text-muted">
+          {ui.calcSubPrefix}{broker.name}{ui.calcSubSuffix}
+        </p>
+      </div>
+    </div>
+    <span class="rounded-full border border-lime/35 bg-lime/10 px-2.5 py-0.5 text-[11px] font-medium text-lime tabular-mono">
+      {ui.hubBadge}
+    </span>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div>
+      <label for="calc-account-type" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">
+        {ui.calcAccountType}
+      </label>
+      <select
+        id="calc-account-type"
+        class="w-full rounded-xl border border-border bg-elevated px-3.5 py-2.5 text-sm text-text focus:border-lime focus:outline-none"
+      >
+        {broker.accountTypes.map((acc) => (
+          <option value={acc}>{acc}</option>
+        ))}
+      </select>
+    </div>
+
+    <div class="rounded-xl border border-border bg-well/85 px-4 py-2.5 flex flex-col justify-center">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-muted">{ui.calcRateStatus}</p>
+      <p id="calc-published-rate" dir="ltr" class="mt-0.5 text-sm font-semibold text-lime tabular-mono ltr-isolate">
+        {initPublishedRate}
+      </p>
+    </div>
+  </div>
+
+  <div class="space-y-2.5 rounded-2xl border border-border bg-well/90 p-4">
+    <div class="flex items-center justify-between text-xs">
+      <label for="calc-lots-month" class="font-medium text-muted">{ui.hubVolumeLabel}</label>
+      <span id="calc-lots-label" dir="ltr" class="font-bold text-lime tabular-mono text-sm ltr-isolate">
+        {INIT_LOTS} {ui.hubLotsUnit}
+      </span>
+    </div>
+    <input
+      id="calc-lots-month"
+      type="range"
+      min="10"
+      max="500"
+      step="10"
+      value={String(INIT_LOTS)}
+      class="rebate-slider"
+    />
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-2xl bg-well border border-border p-4">
+    <div>
+      <p class="text-xs font-medium text-muted">{ui.calcMonthlyEst}</p>
+      <p id="calc-monthly-out" dir="ltr" class="mt-1 text-2xl font-bold text-lime tabular-mono ltr-isolate">
+        {initMonthly !== null ? `$${initMonthly.toLocaleString('en-US')}` : onRequestLabel}
+      </p>
+    </div>
+    <div>
+      <p class="text-xs font-medium text-muted">{ui.calcAnnualEst}</p>
+      <p id="calc-yearly-out" dir="ltr" class="mt-1 text-2xl font-bold text-text tabular-mono ltr-isolate">
+        {initYearly !== null ? `$${initYearly.toLocaleString('en-US')}` : onRequestLabel}
+      </p>
+    </div>
+  </div>
+
+  <p id="calc-spec-note" dir="ltr" class="text-[11px] text-muted tabular-mono ltr-isolate">
+    {initNote}
+  </p>
+
+  <!-- Visual Cost Comparison Bar -->
+  <div id="calc-cost-box" class="rounded-2xl border border-border bg-well/90 p-4 space-y-3">
+    <p class="text-xs font-semibold uppercase tracking-wider text-muted">
+      {ui.calcCostBarTitle}
+    </p>
+    <div class="space-y-2">
+      <div class="flex justify-between text-xs">
+        <span class="text-muted">{ui.calcStdCost}</span>
+        <span id="calc-base-cost" dir="ltr" class="tabular-mono text-text font-semibold ltr-isolate">
+          ${initBaseCost.toLocaleString('en-US')}
+        </span>
+      </div>
+      <div class="h-2.5 w-full rounded-full bg-elevated overflow-hidden">
+        <div class="h-full w-full rounded-full" style="background-color: var(--rl-bar-muted)"></div>
+      </div>
+    </div>
+    <div class="space-y-2">
+      <div class="flex justify-between text-xs">
+        <span class="text-mint font-medium">{ui.calcNetCost}</span>
+        <span id="calc-net-cost" dir="ltr" class="tabular-mono text-lime font-semibold ltr-isolate">
+          {initMonthly !== null
+            ? `$${initNetCost.toLocaleString('en-US')} (${ui.costSavedPrefix} $${initMonthly.toLocaleString('en-US')})`
+            : onRequestLabel}
+        </span>
+      </div>
+      <div class="h-2.5 w-full rounded-full bg-elevated overflow-hidden">
+        <div
+          id="calc-net-bar"
+          class="h-full rounded-full transition-all duration-300"
+          style={`width: ${initBarPct}%; background: linear-gradient(90deg, var(--rl-slider-fill-start), var(--rl-slider-fill-end));`}
+        ></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const container = document.querySelector<HTMLElement>('[data-rebate-calc]');
+  if (container) {
+    const data = JSON.parse(container.dataset.rebateCalc || '{}');
+    const accountSelect = document.getElementById('calc-account-type') as HTMLSelectElement | null;
+    const lotsInput = document.getElementById('calc-lots-month') as HTMLInputElement | null;
+    const lotsLabel = document.getElementById('calc-lots-label');
+    const publishedEl = document.getElementById('calc-published-rate');
+    const monthlyEl = document.getElementById('calc-monthly-out');
+    const yearlyEl = document.getElementById('calc-yearly-out');
+    const specNoteEl = document.getElementById('calc-spec-note');
+    const baseCostEl = document.getElementById('calc-base-cost');
+    const netCostEl = document.getElementById('calc-net-cost');
+    const netBarEl = document.getElementById('calc-net-bar');
+
+    const updateCalc = () => {
+      if (!accountSelect || !lotsInput || !publishedEl || !monthlyEl || !yearlyEl) return;
+      const selectedAccount = accountSelect.value;
+      const forexRow = (data.rebateMatrix || []).find((r: { assetClass: string }) =>
+        r.assetClass.toLowerCase().includes('forex')
+      );
+      const rawRate: string = forexRow?.rates?.[selectedAccount] ?? 'Varies by instrument';
+      publishedEl.textContent = rawRate;
+
+      const lots = Math.max(10, parseInt(lotsInput.value || '50', 10));
+      if (lotsLabel) lotsLabel.textContent = `${lots} ${data.lotsUnit || 'lots / mo'}`;
+      const sliderPct = ((lots - 10) / (500 - 10)) * 100;
+      lotsInput.style.background = `linear-gradient(90deg, var(--rl-slider-fill-start) 0%, var(--rl-slider-fill-end) ${sliderPct}%, var(--rl-slider-track) ${sliderPct}%)`;
+
+      const spec = data.accountCalc?.[selectedAccount];
+      const spreadUsd = spec?.typicalSpreadUsdPerLot ?? 10;
+      const baselineCost = Math.round(lots * spreadUsd);
+      if (baseCostEl) baseCostEl.textContent = `$${baselineCost.toLocaleString('en-US')}`;
+      if (specNoteEl) specNoteEl.textContent = spec?.calcNote || '';
+
+      let effRate: number | null = null;
+      if (spec) {
+        if (spec.calcMode === 'fixed' || spec.calcMode === 'estimate') {
+          effRate = spec.calcRatePerLot;
+        } else if (spec.calcMode === 'spread_pct') {
+          effRate = (spec.calcRatePerLot / 100) * spreadUsd;
+        }
+      }
+
+      if (effRate === null) {
+        monthlyEl.textContent = data.onRequestLabel || 'Rate on request';
+        yearlyEl.textContent = data.onRequestLabel || 'Rate on request';
+        if (netCostEl) netCostEl.textContent = data.onRequestLabel || 'Rate on request';
+        if (netBarEl) netBarEl.style.width = '100%';
+        return;
+      }
+
+      // Guard: rebate can never exceed spread/commission baseline cost
+      const rawMonthly = Math.round(lots * effRate);
+      const monthly = Math.min(baselineCost, rawMonthly);
+      const yearly = Math.round(lots * effRate * 12);
+
+      monthlyEl.textContent = `$${monthly.toLocaleString('en-US')}`;
+      yearlyEl.textContent = `$${yearly.toLocaleString('en-US')}`;
+
+      const net = Math.max(0, baselineCost - monthly);
+      const ratio = baselineCost > 0 ? Math.max(12, Math.min(100, (net / baselineCost) * 100)) : 100;
+      if (netCostEl) netCostEl.textContent = `$${net.toLocaleString('en-US')} (${data.savedPrefix || 'Saved'} $${monthly.toLocaleString('en-US')})`;
+      if (netBarEl) netBarEl.style.width = `${ratio}%`;
+    };
+
+    accountSelect?.addEventListener('change', updateCalc);
+    lotsInput?.addEventListener('input', updateCalc);
+    window.addEventListener('rebatelab:theme-change', updateCalc);
+    updateCalc();
+  }
+</script>

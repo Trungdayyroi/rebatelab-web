@@ -1,0 +1,29 @@
+---
+import BrokerPageView from '../../../components/BrokerPageView.astro';
+import { NON_DEFAULT_LOCALES, type Locale } from '../../../i18n/config';
+import { getLocalizedBrokers } from '../../../i18n/brokers';
+import type { BrokerData } from '../../../data/schema';
+
+export function getStaticPaths() {
+  const paths = [];
+  for (const lang of NON_DEFAULT_LOCALES) {
+    const brokers = getLocalizedBrokers(lang as Locale);
+    for (const broker of brokers) {
+      paths.push({
+        params: { lang, slug: broker.slug },
+        props: { broker, locale: lang as Locale },
+      });
+    }
+  }
+  return paths;
+}
+
+interface Props {
+  broker: BrokerData;
+  locale: Locale;
+}
+
+const { broker, locale } = Astro.props;
+---
+
+<BrokerPageView broker={broker} locale={locale} />

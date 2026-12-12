@@ -1,0 +1,16 @@
+{
+  "updatedAt": null,
+  "sources": [
+    {
+      "id": "fxstreet-news",
+      "source": "FXStreet",
+      "category": "market"
+    },
+    {
+      "id": "forexlive-feed",
+      "source": "ForexLive",
+      "category": "market"
+    }
+  ],
+  "items": []
+}

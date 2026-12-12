@@ -1,0 +1,27 @@
+---
+import type { BrokerData } from '../data/schema';
+import type { Locale } from '../i18n/config';
+import { UI } from '../i18n/ui';
+
+interface Props {
+  broker: BrokerData;
+  locale: Locale;
+}
+
+const { broker, locale } = Astro.props;
+const ui = UI[locale];
+---
+
+<section id="faq" aria-labelledby="faq-heading" class="space-y-4" data-reveal>
+  <h2 id="faq-heading" class="text-2xl font-bold text-text">
+    {ui.faqHeadingPrefix}{broker.name}{ui.faqHeadingSuffix}
+  </h2>
+  <div class="space-y-3.5">
+    {broker.faqs.map((item) => (
+      <article class="card-glass spotlight-card rounded-2xl p-5 space-y-2">
+        <h3 class="text-base font-semibold text-text">{item.question}</h3>
+        <p class="text-sm text-muted leading-relaxed">{item.answer}</p>
+      </article>
+    ))}
+  </div>
+</section>

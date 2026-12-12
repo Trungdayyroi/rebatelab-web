@@ -1,0 +1,161 @@
+{
+  "slug": "xm-rebates",
+  "name": "XM",
+  "alternateNames": ["XM Global", "XM Group"],
+  "officialUrl": "https://www.xm.com/",
+  "foundedYear": 2009,
+  "headquarters": "Limassol, Cyprus / Belize",
+  "regulators": ["FSC (Belize)", "CySEC", "ASIC", "DFSA", "FSCA"],
+  "eligibleEntities": [
+    "XM Global Limited — Belize FSC",
+    "XM International / Non-EU entities"
+  ],
+  "restrictedRegions": [
+    "EEA / EU retail clients (CySEC entity restrictions)",
+    "United Kingdom (UK) & United States (USA)",
+    "Australia (ASIC retail restrictions)"
+  ],
+  "seoTitle": "XM Rebates & Cashback | Up to $18.00/Lot Standard",
+  "metaDescription": "Earn XM net client rebates up to $18.00/lot on Standard FX with Partner Code CHY2C. Weekly/Monthly payout ($10 min, $0 fee) & additional-account IB guide.",
+  "h1": "XM Rebates & Cashback",
+  "directAnswer": "XM net client rebates pay up to $18.00 per standard lot on eligible Standard Forex volume with zero spread markup, while Micro, Ultra Low, and other instruments vary by symbol. Register with Partner Code CHY2C; payouts run Weekly or Monthly ($10 minimum, $0 fee).",
+  "overview": "XM (XM Global) is an established multi-regulated forex and CFD broker founded in 2009 supporting MetaTrader 4 and MetaTrader 5. Because XM separates Standard/Micro pricing from Ultra Low spread tiers and enforces bonus-credit and minimum-holding rules, linking via Partner Code CHY2C ensures transparent tracking across eligible accounts.",
+  "accountTypes": ["Standard", "Micro", "Ultra Low", "Shares"],
+  "rebateUnitNote": "Published headline rate is Net Client Rebate (Up to $18.00/lot on Standard FX) with zero spread markup. Specific sub-tier rates across Micro, Ultra Low, Metals, and Indices vary by instrument.",
+  "rebateMatrix": [
+    {
+      "assetClass": "Forex Majors (EUR/USD)",
+      "rates": {
+        "Standard": "Up to $18.00/lot",
+        "Micro": "Varies by instrument",
+        "Ultra Low": "Varies by instrument",
+        "Shares": "Not applicable"
+      }
+    },
+    {
+      "assetClass": "Metals (XAU/USD)",
+      "rates": {
+        "Standard": "Varies by instrument",
+        "Micro": "Varies by instrument",
+        "Ultra Low": "Varies by instrument",
+        "Shares": "Not applicable"
+      }
+    },
+    {
+      "assetClass": "Energies & Commodities",
+      "rates": {
+        "Standard": "Varies by instrument",
+        "Micro": "Varies by instrument",
+        "Ultra Low": "Varies by instrument",
+        "Shares": "Not applicable"
+      }
+    },
+    {
+      "assetClass": "Indices",
+      "rates": {
+        "Standard": "Varies by instrument",
+        "Micro": "Varies by instrument",
+        "Ultra Low": "Varies by instrument",
+        "Shares": "Not applicable"
+      }
+    },
+    {
+      "assetClass": "Stocks / Shares",
+      "rates": {
+        "Standard": "Varies by instrument",
+        "Micro": "Varies by instrument",
+        "Ultra Low": "Varies by instrument",
+        "Shares": "Varies by instrument"
+      }
+    }
+  ],
+  "accountCalc": {
+    "Standard": {
+      "calcMode": "estimate",
+      "calcRatePerLot": 8.0,
+      "typicalSpreadUsdPerLot": 18,
+      "calcNote": "Illustrative mid-tier $8.00/lot (ceiling up to $18.00/lot on wider Standard FX pairs)"
+    },
+    "Micro": {
+      "calcMode": "on_request",
+      "calcRatePerLot": 0,
+      "typicalSpreadUsdPerLot": 18,
+      "calcNote": "Micro lot rebates scale proportionally by instrument — contact support for pair schedule"
+    },
+    "Ultra Low": {
+      "calcMode": "on_request",
+      "calcRatePerLot": 0,
+      "typicalSpreadUsdPerLot": 8,
+      "calcNote": "Ultra Low spreads are tighter and rebate varies by symbol — contact support for schedule"
+    },
+    "Shares": {
+      "calcMode": "on_request",
+      "calcRatePerLot": 0,
+      "typicalSpreadUsdPerLot": 10,
+      "calcNote": "Shares account rebates vary by exchange and symbol"
+    }
+  },
+  "heroCalc": {
+    "calcMode": "estimate",
+    "ratePerLot": 8.0,
+    "note": "Illustrative mid-tier · Up to $18.00/lot Standard FX"
+  },
+  "partnerLink": "https://affs.click/RYNi2",
+  "ibCode": "CHY2C",
+  "payoutFrequency": "Weekly / Monthly (upon account registration)",
+  "payoutMethods": "USDT (TRC20/ERC20), Broker Internal Transfer",
+  "minWithdrawal": "$10",
+  "withdrawalFee": "$0",
+  "exclusions": [
+    "Positions closed in under XM's minimum holding duration (commonly 5 minutes under XM partner terms) may not qualify for IB rebates.",
+    "Trades funded solely by non-withdrawable trading bonus credits (rather than cash equity) typically do not generate full cashback.",
+    "Accounts registered under EEA/CySEC, UK, or restricted jurisdictions are not eligible for IB cashback programs.",
+    "Hedging/churning abuse or opposite-position volume farming is excluded under XM partner compliance terms."
+  ],
+  "newAccountSteps": [
+    "Open a private browser session and register a new XM profile via our partner link (https://affs.click/RYNi2) or scan the QR code (Partner Code: CHY2C).",
+    "Verify your identity (KYC) and select an eligible account type (Standard, Micro, or Ultra Low).",
+    "Fund your live account and submit your MT4/MT5 account ID in the Registration Form directly below for tracking."
+  ],
+  "existingAccountFlow": {
+    "supported": "Supported by opening an Additional Account under Partner Code CHY2C",
+    "channel": "XM Members Area (Additional Account) or Support Email",
+    "supportEmail": "support@xm.com",
+    "steps": [
+      "XM generally does not transfer an existing trading account ID directly to a new IB.",
+      "Instead, click our XM partner link (https://affs.click/RYNi2) and select 'Open an Additional Account' using your existing XM Members Area credentials, entering Partner Code CHY2C.",
+      "Wait for instant creation of the new MT4/MT5 trading account, then transfer funds internally from your old account to the new partner-linked account.",
+      "Submit the new MT4/MT5 account number in the Registration Form directly below."
+    ],
+    "emailSubject": "Confirmation of Additional Account Partner Code CHY2C",
+    "emailTemplate": "Dear XM Support,\n\nI have opened an additional trading account [YOUR_NEW_ACCOUNT_NUMBER] inside my XM Members Area and would like to confirm that it is linked under Partner Code CHY2C.\n\nKind regards,\n[YOUR_FULL_NAME]",
+    "fallbackNote": "Note: If your XM profile does not display the Partner Code field when opening an additional account, contact support@xm.com before funding or trading on the new account to confirm attachment to CHY2C."
+  },
+  "faqs": [
+    {
+      "question": "Can I transfer my existing XM trading account to Partner Code CHY2C?",
+      "answer": "XM does not typically move an already-opened MT4/MT5 account ID to a new IB. Instead, existing verified clients can open an Additional Account inside their XM Members Area via https://affs.click/RYNi2 or Partner Code CHY2C, transfer funds internally, and register the new ID below."
+    },
+    {
+      "question": "How much rebate can I earn on XM Standard vs Ultra Low accounts?",
+      "answer": "Eligible XM Standard Forex accounts earn up to $18.00/lot in net client rebates depending on pair and volume tier. Because Ultra Low accounts feature tighter spreads than Standard/Micro accounts, their rebate per lot varies by instrument."
+    },
+    {
+      "question": "Does XM have a minimum trade duration for rebates?",
+      "answer": "XM partner programs commonly apply minimum holding-time rules (typically 5 minutes) and exclude bonus-only volume. Check the Conditions section above for key exclusions."
+    },
+    {
+      "question": "Do XM rebates affect my spreads or deposit bonuses?",
+      "answer": "Spreads and execution remain unchanged. However, trades opened using non-withdrawable bonus credit rather than cash equity may receive reduced or zero rebate depending on XM's active partner terms."
+    },
+    {
+      "question": "When are XM rebates paid and what is the minimum payout?",
+      "answer": "XM rebates are paid Weekly or Monthly upon account registration via USDT (TRC20/ERC20) or Broker Internal Transfer, with a $10 minimum withdrawal and $0 fee."
+    },
+    {
+      "question": "Which XM regulatory entities are eligible for cashback rebates?",
+      "answer": "Non-EU international entities such as XM Global Limited (Belize FSC) typically support IB cashback programs, whereas EEA/CySEC and UK retail entities are restricted."
+    }
+  ],
+  "lastUpdated": "2026-12-04"
+}

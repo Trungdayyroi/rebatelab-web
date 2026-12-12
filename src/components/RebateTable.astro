@@ -1,0 +1,87 @@
+---
+import type { BrokerData } from '../data/schema';
+import { getLocalizedPath, type Locale } from '../i18n/config';
+import { UI } from '../i18n/ui';
+import { VIP_CALLOUT } from '../i18n/vip';
+import Icon from './Icon.astro';
+
+interface Props {
+  broker: BrokerData;
+  locale: Locale;
+}
+
+const { broker, locale } = Astro.props;
+const ui = UI[locale];
+const vip = VIP_CALLOUT[locale];
+const supportHref = `${getLocalizedPath(locale, '/support/')}?type=vip#register-form`;
+---
+
+<section id="rebate-rates" aria-labelledby="rebate-rates-heading" class="space-y-4" data-reveal>
+  <div class="flex flex-wrap items-center justify-between gap-2.5">
+    <div class="flex flex-wrap items-center gap-2.5">
+      <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-lime/35 bg-elevated text-lime">
+        <Icon name="layers" class="w-4 h-4" />
+      </span>
+      <h2 id="rebate-rates-heading" class="text-2xl font-bold text-text">
+        {broker.name} — {ui.rebateTableHeadingSuffix}
+      </h2>
+    </div>
+    <span class="inline-flex items-center gap-1.5 rounded-full border border-lime/30 bg-elevated/90 px-3 py-1 text-[11px] font-semibold text-lime">
+      <Icon name="check" class="w-3.5 h-3.5" />
+      <span>{vip.netUnitBadge}</span>
+    </span>
+  </div>
+  <p class="text-sm text-muted">{broker.rebateUnitNote}</p>
+
+  <div class="card-glass overflow-x-auto rounded-2xl">
+    <table class="w-full text-start text-sm border-collapse">
+      <thead class="bg-elevated text-text border-b border-border">
+        <tr>
+          <th scope="col" class="px-4 py-3.5 font-semibold text-start">{ui.assetClassCol}</th>
+          {broker.accountTypes.map((account) => (
+            <th scope="col" class="px-4 py-3.5 font-semibold text-start whitespace-nowrap">
+              {account}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-border">
+        {broker.rebateMatrix.map((row) => (
+          <tr class="hover:bg-elevated/60 transition-colors">
+            <th scope="row" class="px-4 py-3.5 font-medium text-text text-start whitespace-nowrap">
+              {row.assetClass}
+            </th>
+            {broker.accountTypes.map((account) => {
+              const val = row.rates[account] ?? 'n/a';
+              const isPending = val.includes('[TO CONFIRM]');
+              return (
+                <td dir="ltr" class={`px-4 py-3.5 text-start whitespace-nowrap tabular-mono text-xs sm:text-sm ltr-isolate ${isPending ? 'text-lime font-medium' : 'text-muted'}`}>
+                  {val}
+                </td>
+              );
+            })}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Compact High-Volume / EA Trader VIP Callout Bar -->
+  <div class="card-glass rounded-2xl border border-lime/25 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div class="space-y-1">
+      <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-lime">
+        <Icon name="sparkles" class="w-3.5 h-3.5" />
+        <span>{vip.badge}</span>
+      </div>
+      <p class="text-sm font-semibold text-text">{vip.title}</p>
+      <p class="text-xs text-muted leading-relaxed">{vip.desc}</p>
+    </div>
+    <a
+      href={supportHref}
+      class="inline-flex items-center justify-center gap-2 rounded-xl border border-lime/40 bg-elevated px-4 py-2.5 text-xs font-bold text-lime hover:bg-lime hover:text-cta-ink transition-colors whitespace-nowrap shrink-0"
+    >
+      <span>{vip.cta}</span>
+      <Icon name="arrow-right" class="w-3.5 h-3.5 rtl:rotate-180" />
+    </a>
+  </div>
+</section>

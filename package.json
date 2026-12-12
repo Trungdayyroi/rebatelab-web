@@ -1,0 +1,23 @@
+{
+  "name": "global-forex-rebate",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "prebuild": "node scripts/sync-sheets.mjs",
+    "dev": "astro dev",
+    "build": "astro build && node scripts/verify-zero-placeholders.mjs",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource/be-vietnam-pro": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/qrcode": "^1.5.6",
+    "astro": "^5.7.0",
+    "qrcode": "^1.5.4",
+    "tailwindcss": "^4.1.0"
+  }
+}

@@ -1,0 +1,41 @@
+---
+import type { BrokerData } from '../data/schema';
+import type { Locale } from '../i18n/config';
+import { UI } from '../i18n/ui';
+
+interface Props {
+  broker: BrokerData;
+  locale: Locale;
+}
+
+const { broker, locale } = Astro.props;
+const ui = UI[locale];
+---
+
+<section id="editorial-methodology" aria-labelledby="eeat-heading" class="card-glass rounded-2xl p-6 space-y-4" data-reveal>
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
+    <h2 id="eeat-heading" class="text-lg font-bold text-text">
+      {ui.eeatHeading}
+    </h2>
+    <p class="text-xs font-medium text-muted tabular-mono">
+      {ui.updatedLabel}: <time datetime={broker.lastUpdated} dir="ltr" class="text-lime ltr-isolate">{broker.lastUpdated}</time>
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+    <div class="rounded-xl bg-well/85 border border-border p-4 space-y-1">
+      <p class="text-xs font-semibold uppercase tracking-wider text-mint">{ui.writtenBy}</p>
+      <p class="font-semibold text-text">{ui.authorName} — {ui.authorRole}</p>
+      <p class="text-xs text-muted leading-relaxed">{ui.authorBio}</p>
+    </div>
+    <div class="rounded-xl bg-well/85 border border-border p-4 space-y-1">
+      <p class="text-xs font-semibold uppercase tracking-wider text-muted">{ui.factCheckedBy}</p>
+      <p class="font-semibold text-text">{ui.reviewerName} — {ui.reviewerRole}</p>
+      <p class="text-xs text-muted leading-relaxed">{ui.reviewerBio}</p>
+    </div>
+  </div>
+
+  <p class="text-xs text-muted leading-relaxed">
+    <strong class="text-text">{ui.adDisclosureLabel}</strong> {ui.advertisingDisclosure}
+  </p>
+</section>

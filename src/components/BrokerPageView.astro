@@ -1,0 +1,173 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BrokerSchema from './BrokerSchema.astro';
+import BrokerBadge from './BrokerBadge.astro';
+import RebateTable from './RebateTable.astro';
+import RebateCalculator from './RebateCalculator.astro';
+import AccountSetupTabs from './AccountSetupTabs.astro';
+import ConditionsBlock from './ConditionsBlock.astro';
+import FaqSection from './FaqSection.astro';
+import EeatFooterBlock from './EeatFooterBlock.astro';
+import Icon from './Icon.astro';
+import site from '../data/site.json';
+import { getLocalizedPath, type Locale } from '../i18n/config';
+import { UI } from '../i18n/ui';
+import { getLocalizedBrokers } from '../i18n/brokers';
+import type { BrokerData } from '../data/schema';
+
+interface Props {
+  broker: BrokerData;
+  locale: Locale;
+}
+
+const { broker, locale } = Astro.props;
+const ui = UI[locale];
+const allBrokers = getLocalizedBrokers(locale);
+const otherBrokers = allBrokers.filter((b) => b.slug !== broker.slug);
+const basePath = `/brokers/${broker.slug}/`;
+const homeHref = getLocalizedPath(locale, '/');
+---
+
+<BaseLayout
+  title={broker.seoTitle}
+  description={broker.metaDescription}
+  basePath={basePath}
+  locale={locale}
+  ogType="article"
+>
+  <BrokerSchema slot="head" broker={broker} site={site} locale={locale} />
+
+  <div class="relative overflow-hidden bg-tech-grid border-b border-border">
+    <div aria-hidden="true" class="pointer-events-none absolute -top-24 -start-24 w-96 h-96 rounded-full bg-lime blur-[120px]" style="opacity: var(--rl-ambient-opacity)"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute top-10 -end-24 w-96 h-96 rounded-full bg-mint blur-[120px]" style="opacity: var(--rl-ambient-opacity)"></div>
+
+    <div class="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6">
+      <nav aria-label="Breadcrumb" class="text-xs text-muted">
+        <ol class="flex flex-wrap items-center gap-2">
+          <li><a href={homeHref} class="hover:text-lime transition-colors">{ui.navHome}</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a href={`${homeHref}#choose-broker`} class="hover:text-lime transition-colors">{ui.navBrokers}</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="font-medium text-text">{broker.h1}</li>
+        </ol>
+      </nav>
+
+      <header class="space-y-5">
+        <div class="flex items-center gap-3.5">
+          <BrokerBadge slug={broker.slug} size="lg" />
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-text">
+            {broker.h1}
+          </h1>
+        </div>
+
+        <!-- Direct Answer 45-60 words Summary Box -->
+        <div class="card-glass rounded-2xl border-lime/35 p-5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 border-b border-border pb-2 text-xs tabular-mono text-lime">
+            <span class="inline-flex items-center gap-1.5">
+              <Icon name="terminal" class="w-3.5 h-3.5" />
+              {broker.name} — {ui.summaryLabelSuffix}
+            </span>
+            <span class="text-muted">
+              {ui.updatedLabel} <span dir="ltr" class="ltr-isolate">{broker.lastUpdated}</span>
+            </span>
+          </div>
+          <p class="text-sm sm:text-base text-text leading-relaxed">
+            {broker.directAnswer}
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a
+            href="#account-setup"
+            class="btn-cta-lime inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm"
+          >
+            <span>{ui.activateCtaPrefix}{broker.name}{ui.activateCtaSuffix}</span>
+            <Icon name="arrow-right" class="w-4 h-4 rtl:rotate-180" />
+          </a>
+          <a
+            href="#rebate-calculator"
+            class="inline-flex items-center gap-2 rounded-xl border border-border bg-elevated px-5 py-2.5 text-sm font-semibold text-text hover:border-lime/50 transition-colors"
+          >
+            <Icon name="calculator" class="w-4 h-4 text-lime" />
+            <span>{ui.openCalcCta}</span>
+          </a>
+          <a
+            href="#conditions-exclusions"
+            class="text-sm font-medium text-muted hover:text-lime underline underline-offset-4 px-2 py-1 transition-colors"
+          >
+            {ui.checkEligibilityLink}
+          </a>
+        </div>
+      </header>
+    </div>
+  </div>
+
+  <article class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+    <section aria-labelledby="overview-heading" class="card-glass spotlight-card rounded-2xl p-6 space-y-4">
+      <h2 id="overview-heading" class="text-xl font-bold text-text">
+        {broker.name} — {ui.profileHeadingSuffix}
+      </h2>
+      <p class="text-sm text-muted leading-relaxed">{broker.overview}</p>
+      <dl class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 border-t border-border text-sm">
+        <div>
+          <dt class="text-xs font-semibold uppercase tracking-wider text-muted">{ui.foundedLabel}</dt>
+          <dd dir="ltr" class="mt-1 font-medium text-text tabular-mono ltr-isolate">{broker.foundedYear}</dd>
+        </div>
+        <div>
+          <dt class="text-xs font-semibold uppercase tracking-wider text-muted">{ui.officialSiteLabel}</dt>
+          <dd class="mt-1">
+            <a
+              href={broker.officialUrl}
+              rel="noopener noreferrer"
+              target="_blank"
+              dir="ltr"
+              class="font-medium text-lime hover:underline tabular-mono ltr-isolate"
+            >
+              {broker.officialUrl}
+            </a>
+          </dd>
+        </div>
+        <div>
+          <dt class="text-xs font-semibold uppercase tracking-wider text-muted">
+            {broker.alternateNames.length > 0 ? ui.alternateNamesLabel : ui.hqLabel}
+          </dt>
+          <dd class="mt-1 font-medium text-text">
+            {broker.alternateNames.length > 0 ? broker.alternateNames.join(', ') : broker.headquarters}
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <RebateTable broker={broker} locale={locale} />
+
+    <RebateCalculator broker={broker} locale={locale} />
+
+    <AccountSetupTabs broker={broker} locale={locale} />
+
+    <ConditionsBlock broker={broker} locale={locale} />
+
+    <FaqSection broker={broker} locale={locale} />
+
+    <EeatFooterBlock broker={broker} locale={locale} />
+
+    <section aria-labelledby="other-brokers-heading" class="space-y-4 pt-2" data-reveal>
+      <h2 id="other-brokers-heading" class="text-xl font-bold text-text">
+        {ui.otherBrokersHeading}
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        {otherBrokers.map((other) => (
+          <a
+            href={getLocalizedPath(locale, `/brokers/${other.slug}/`)}
+            class="card-glass spotlight-card rounded-2xl p-4 flex items-center gap-3"
+          >
+            <BrokerBadge slug={other.slug} size="md" />
+            <div>
+              <p class="font-semibold text-text text-sm">{other.h1}</p>
+              <p class="text-xs text-muted">{other.accountTypes.join(' · ')}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </article>
+</BaseLayout>

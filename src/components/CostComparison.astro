@@ -1,0 +1,124 @@
+---
+import type { Locale } from '../i18n/config';
+import { UI } from '../i18n/ui';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = UI[locale];
+const vizPayload = JSON.stringify({
+  perMo: ui.costPerMonth,
+  perYr: ui.costPerYear,
+  savedPrefix: ui.costSavedPrefix,
+});
+---
+
+<section id="cost-comparison" aria-labelledby="cost-comp-heading" class="card-glass spotlight-card rounded-3xl p-6 sm:p-8 space-y-6" data-reveal>
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <h2 id="cost-comp-heading" class="text-2xl sm:text-3xl font-bold text-text">
+        {ui.costTitle}
+      </h2>
+      <p class="mt-1.5 text-sm text-muted max-w-2xl">
+        {ui.costSub}
+      </p>
+    </div>
+    <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-well px-3 py-1 text-xs text-muted tabular-mono">
+      <Icon name="bar-chart" class="w-3.5 h-3.5 text-lime" />
+      {ui.costBadge}
+    </span>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-center" data-cost-visualizer={vizPayload}>
+    <div class="space-y-5 rounded-2xl border border-border bg-well/90 p-5">
+      <div class="space-y-2.5">
+        <div class="flex justify-between text-xs">
+          <label for="viz-cost-slider" class="text-muted font-medium">{ui.costMonthlyLabel}</label>
+          <span id="viz-cost-val" dir="ltr" class="text-text font-bold tabular-mono ltr-isolate">$1,000 {ui.costPerMonth}</span>
+        </div>
+        <input id="viz-cost-slider" type="range" min="100" max="5000" step="100" value="1000" class="rebate-slider" />
+      </div>
+
+      <div class="space-y-2.5">
+        <div class="flex justify-between text-xs">
+          <label for="viz-rebate-pct" class="text-muted font-medium">{ui.costReturnLabel}</label>
+          <span id="viz-pct-val" dir="ltr" class="text-lime font-bold tabular-mono ltr-isolate">25%</span>
+        </div>
+        <input id="viz-rebate-pct" type="range" min="5" max="45" step="5" value="25" class="rebate-slider" />
+      </div>
+    </div>
+
+    <div class="space-y-5 rounded-2xl border border-border bg-well/90 p-5">
+      <div class="space-y-2">
+        <div class="flex justify-between text-xs">
+          <span class="font-medium text-muted">{ui.costWithout}</span>
+          <span id="viz-bar-without-label" dir="ltr" class="font-bold text-text tabular-mono ltr-isolate">$1,000</span>
+        </div>
+        <div class="h-3.5 w-full rounded-full bg-elevated overflow-hidden">
+          <div class="h-full w-full rounded-full" style="background-color: var(--rl-bar-muted)"></div>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <div class="flex justify-between text-xs">
+          <span class="font-semibold text-mint">{ui.costWith}</span>
+          <span id="viz-bar-with-label" dir="ltr" class="font-bold text-lime tabular-mono ltr-isolate">$750</span>
+        </div>
+        <div class="h-3.5 w-full rounded-full bg-elevated overflow-hidden flex">
+          <div id="viz-bar-net" class="h-full transition-all duration-300" style="width: 75%; background: linear-gradient(90deg, var(--rl-slider-fill-start), var(--rl-slider-fill-end));"></div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between border-t border-border pt-3 text-xs">
+        <span class="text-muted">{ui.costAnnualSavings}</span>
+        <span id="viz-annual-saved" dir="ltr" class="text-lg font-bold text-lime tabular-mono ltr-isolate">$3,000 {ui.costPerYear}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const viz = document.querySelector<HTMLElement>('[data-cost-visualizer]');
+  if (viz) {
+    const cfg = JSON.parse(viz.dataset.costVisualizer || '{}');
+    const costSlider = document.getElementById('viz-cost-slider') as HTMLInputElement | null;
+    const pctSlider = document.getElementById('viz-rebate-pct') as HTMLInputElement | null;
+    const costVal = document.getElementById('viz-cost-val');
+    const pctVal = document.getElementById('viz-pct-val');
+    const withoutLbl = document.getElementById('viz-bar-without-label');
+    const withLbl = document.getElementById('viz-bar-with-label');
+    const barNet = document.getElementById('viz-bar-net');
+    const annualSaved = document.getElementById('viz-annual-saved');
+
+    const renderViz = () => {
+      const cost = parseInt(costSlider?.value || '1000', 10);
+      const pct = parseInt(pctSlider?.value || '25', 10);
+      const saved = Math.round((cost * pct) / 100);
+      const net = cost - saved;
+
+      if (costVal) costVal.textContent = `$${cost.toLocaleString()} ${cfg.perMo || '/ mo'}`;
+      if (pctVal) pctVal.textContent = `${pct}%`;
+      if (withoutLbl) withoutLbl.textContent = `$${cost.toLocaleString()}`;
+      if (withLbl) withLbl.textContent = `$${net.toLocaleString()} (${cfg.savedPrefix || 'Saved'} $${saved.toLocaleString()})`;
+      if (barNet) barNet.style.width = `${100 - pct}%`;
+      if (annualSaved) annualSaved.textContent = `$${(saved * 12).toLocaleString()} ${cfg.perYr || '/ year'}`;
+
+      if (costSlider) {
+        const cPct = ((cost - 100) / (5000 - 100)) * 100;
+        costSlider.style.background = `linear-gradient(90deg, var(--rl-slider-fill-start) 0%, var(--rl-slider-fill-end) ${cPct}%, var(--rl-slider-track) ${cPct}%)`;
+      }
+      if (pctSlider) {
+        const pPct = ((pct - 5) / (45 - 5)) * 100;
+        pctSlider.style.background = `linear-gradient(90deg, var(--rl-slider-fill-start) 0%, var(--rl-slider-fill-end) ${pPct}%, var(--rl-slider-track) ${pPct}%)`;
+      }
+    };
+
+    costSlider?.addEventListener('input', renderViz);
+    pctSlider?.addEventListener('input', renderViz);
+    window.addEventListener('rebatelab:theme-change', renderViz);
+    renderViz();
+  }
+</script>

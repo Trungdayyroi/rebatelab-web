@@ -1,0 +1,95 @@
+---
+import { LOCALES, LOCALE_META, getLocalizedPath, type Locale } from '../i18n/config';
+import CountryFlag from './CountryFlag.astro';
+
+interface Props {
+  locale: Locale;
+  basePath: string;
+  label: string;
+}
+
+const { locale, basePath, label } = Astro.props;
+const current = LOCALE_META[locale];
+---
+
+<div class="relative shrink-0" data-lang-switcher>
+  <button
+    type="button"
+    id="lang-menu-btn"
+    aria-haspopup="true"
+    aria-expanded="false"
+    aria-controls="lang-menu-panel"
+    aria-label={label}
+    class="inline-flex items-center gap-1.5 h-9 rounded-xl border border-border bg-elevated/80 px-2.5 text-xs font-semibold text-text hover:border-lime/50 transition-colors cursor-pointer"
+  >
+    <CountryFlag locale={locale} class="w-4.5 h-3 rounded-[2px] shrink-0 overflow-hidden" />
+    <span class="tabular-mono">{current.shortLabel}</span>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-3 h-3 text-muted">
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  </button>
+
+  <div
+    id="lang-menu-panel"
+    role="menu"
+    hidden
+    class="absolute end-0 mt-2 w-52 max-h-[70vh] overflow-y-auto rounded-2xl border border-border bg-surface p-1.5 shadow-2xl z-50"
+  >
+    {LOCALES.map((loc) => {
+      const meta = LOCALE_META[loc];
+      const href = getLocalizedPath(loc, basePath);
+      const isCurrent = loc === locale;
+      return (
+        <a
+          href={href}
+          hreflang={meta.hreflang}
+          role="menuitem"
+          aria-current={isCurrent ? 'page' : undefined}
+          class={`flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs font-medium transition-colors ${
+            isCurrent
+              ? 'bg-elevated text-lime font-semibold'
+              : 'text-text hover:bg-elevated/70'
+          }`}
+        >
+          <span class="flex items-center gap-2.5">
+            <CountryFlag locale={loc} class="w-5 h-3.5 rounded-[3px] shrink-0 overflow-hidden" />
+            <span>{meta.nativeName}</span>
+          </span>
+          <span class="tabular-mono text-[10px] text-muted">{meta.shortLabel}</span>
+        </a>
+      );
+    })}
+  </div>
+</div>
+
+<script>
+  const btn = document.getElementById('lang-menu-btn');
+  const panel = document.getElementById('lang-menu-panel');
+  if (btn && panel) {
+    const close = () => {
+      panel.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+    };
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = panel.hidden;
+      if (willOpen) {
+        window.dispatchEvent(new CustomEvent('rebatelab:close-dropdowns', { detail: { except: 'lang' } }));
+      }
+      panel.hidden = !willOpen;
+      btn.setAttribute('aria-expanded', String(willOpen));
+    });
+    window.addEventListener('rebatelab:close-dropdowns', (e: Event) => {
+      const detail = (e as CustomEvent).detail;
+      if (detail?.except !== 'lang') close();
+    });
+    document.addEventListener('click', (e) => {
+      if (!panel.hidden && !panel.contains(e.target as Node) && e.target !== btn) {
+        close();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+  }
+</script>

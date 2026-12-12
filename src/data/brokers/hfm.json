@@ -1,0 +1,161 @@
+{
+  "slug": "hfm-rebates",
+  "name": "HFM",
+  "alternateNames": ["HotForex"],
+  "officialUrl": "https://www.hfm.com/",
+  "foundedYear": 2010,
+  "headquarters": "Larnaca, Cyprus / Global Entities",
+  "regulators": ["FSA (Seychelles)", "FSCA (South Africa)", "DFSA (Dubai)", "CMA (Kenya)", "FCA (UK)", "CySEC"],
+  "eligibleEntities": [
+    "HF Markets (SV) Ltd / HF Markets (Seychelles) Ltd",
+    "HF Markets SA (PTY) Ltd — FSCA"
+  ],
+  "restrictedRegions": [
+    "EEA / EU retail clients (CySEC entity restrictions)",
+    "United Kingdom (FCA retail clients)",
+    "United States (USA) & Canada"
+  ],
+  "seoTitle": "HFM (HotForex) Rebates | Up to $4.50/Lot Cashback",
+  "metaDescription": "Earn HFM (HotForex) net client rebates: $3.60/lot EURUSD & $4.50/lot XAUUSD on Premium, $0.45/lot EURUSD & $0.90/lot XAUUSD on Pro via Affiliate ID 30611541.",
+  "h1": "HFM (HotForex) Rebates & Cashback",
+  "directAnswer": "HFM (formerly HotForex) net client rebates pay $3.60/lot on EURUSD and $4.50/lot on XAUUSD for Premium accounts, and $0.45/lot on EURUSD and $0.90/lot on XAUUSD for Pro accounts with zero spread markup. Register via Affiliate ID 30611541; payouts run Weekly or Monthly ($10 minimum, $0 fee).",
+  "overview": "HFM — widely known under its former brand name HotForex — is a global multi-asset broker operating since 2010 across MT4, MT5, and the HFM App. Traders searching for either HFM rebates or HotForex cashback use the same myHF client portal under Affiliate ID 30611541, where partner attribution depends on your regulatory entity and account tier.",
+  "accountTypes": ["Premium", "Pro", "Cent", "Zero"],
+  "rebateUnitNote": "Published figures are Net Client Rebates (USD per standard round-turn lot) with zero spread markup. Cent and Zero account rates vary by traded instrument.",
+  "rebateMatrix": [
+    {
+      "assetClass": "Forex Majors (EUR/USD)",
+      "rates": {
+        "Premium": "$3.60/lot",
+        "Pro": "$0.45/lot",
+        "Cent": "Varies by instrument",
+        "Zero": "Varies by instrument"
+      }
+    },
+    {
+      "assetClass": "Metals (XAU/USD)",
+      "rates": {
+        "Premium": "$4.50/lot",
+        "Pro": "$0.90/lot",
+        "Cent": "Varies by instrument",
+        "Zero": "Varies by instrument"
+      }
+    },
+    {
+      "assetClass": "Energies & Commodities",
+      "rates": {
+        "Premium": "Varies by instrument",
+        "Pro": "Varies by instrument",
+        "Cent": "Not available on Cent",
+        "Zero": "Varies by instrument"
+      }
+    },
+    {
+      "assetClass": "Indices",
+      "rates": {
+        "Premium": "Varies by instrument",
+        "Pro": "Varies by instrument",
+        "Cent": "Not available on Cent",
+        "Zero": "Varies by instrument"
+      }
+    },
+    {
+      "assetClass": "Stocks & Cryptocurrencies",
+      "rates": {
+        "Premium": "Varies by instrument",
+        "Pro": "Varies by instrument",
+        "Cent": "Not available on Cent",
+        "Zero": "Varies by instrument"
+      }
+    }
+  ],
+  "accountCalc": {
+    "Premium": {
+      "calcMode": "fixed",
+      "calcRatePerLot": 3.6,
+      "typicalSpreadUsdPerLot": 12,
+      "calcNote": "Fixed $3.60/lot EURUSD ($4.50/lot XAUUSD) on Premium account"
+    },
+    "Pro": {
+      "calcMode": "fixed",
+      "calcRatePerLot": 0.45,
+      "typicalSpreadUsdPerLot": 6,
+      "calcNote": "Fixed $0.45/lot EURUSD ($0.90/lot XAUUSD) on Pro account"
+    },
+    "Cent": {
+      "calcMode": "on_request",
+      "calcRatePerLot": 0,
+      "typicalSpreadUsdPerLot": 12,
+      "calcNote": "Cent account rebates vary by instrument — contact support for pair schedule"
+    },
+    "Zero": {
+      "calcMode": "on_request",
+      "calcRatePerLot": 0,
+      "typicalSpreadUsdPerLot": 6,
+      "calcNote": "Zero account rebates vary by instrument — contact support for pair schedule"
+    }
+  },
+  "heroCalc": {
+    "calcMode": "fixed",
+    "ratePerLot": 4.5,
+    "note": "Fixed $4.50/lot · HFM Premium XAUUSD"
+  },
+  "partnerLink": "https://www.hfm.com/sv/en/?refid=30611541",
+  "ibCode": "30611541",
+  "payoutFrequency": "Weekly / Monthly (upon account registration)",
+  "payoutMethods": "USDT (TRC20/ERC20), Broker Internal Transfer",
+  "minWithdrawal": "$10",
+  "withdrawalFee": "$0",
+  "exclusions": [
+    "Trades closed within the broker's minimum holding-time or minimum pip-difference threshold under HFM partner rules may not earn rebates.",
+    "Bonus-funded trades (such as Top-Up Bonus accounts) may have reduced or excluded rebate calculations.",
+    "Accounts registered under EU CySEC or UK FCA entities are excluded from retail IB cashback.",
+    "Abusive volume churning or arbitrage strategies are voided under HFM partner compliance rules."
+  ],
+  "newAccountSteps": [
+    "Register a new myHF profile via our HFM (HotForex) partner link or enter Affiliate ID 30611541 during signup.",
+    "Complete KYC verification under an eligible HFM entity.",
+    "Open a Premium, Pro, Cent, or Zero live trading account inside myHF and submit your trading account ID in the Registration Form directly below."
+  ],
+  "existingAccountFlow": {
+    "supported": "Supported via myHF Support Email / Affiliate Transfer Request (subject to HFM approval)",
+    "channel": "HFM (myHF) Client Support Email",
+    "supportEmail": "support@hfm.com",
+    "steps": [
+      "Email support@hfm.com from the email address registered on your myHF account using the template below.",
+      "Include your myHF ID and request assignment under Affiliate ID 30611541.",
+      "After HFM confirms the IB transfer, check whether HFM requires opening a new live trading account inside myHF so future volume tracks under Affiliate ID 30611541.",
+      "Submit your linked trading account ID in the Registration Form directly below to activate tracking."
+    ],
+    "emailSubject": "Request to transfer myHF account under Affiliate ID 30611541",
+    "emailTemplate": "Dear HFM Support,\n\nPlease link my myHF ID [YOUR_MYHF_ID] and trading account [YOUR_ACCOUNT_NUMBER] under Affiliate / IB ID 30611541.\n\nKind regards,\n[YOUR_FULL_NAME]",
+    "fallbackNote": "Note: Affiliate reassignment on existing myHF profiles is subject to HFM partner policy, particularly if your profile was previously linked to another introducer."
+  },
+  "faqs": [
+    {
+      "question": "Are HFM rebates and HotForex rebates the same program?",
+      "answer": "Yes. HotForex rebranded globally to HFM (HF Markets). Both names refer to the same broker and myHF client portal, so legacy HotForex clients follow the exact same HFM rebate eligibility and IB linking process under Affiliate ID 30611541."
+    },
+    {
+      "question": "What are the net client rebate rates for HFM Premium and Pro accounts?",
+      "answer": "HFM Premium accounts earn $3.60/lot on EURUSD and $4.50/lot on XAUUSD, while HFM Pro accounts earn $0.45/lot on EURUSD and $0.90/lot on XAUUSD. Cent and Zero rates vary by instrument."
+    },
+    {
+      "question": "How do I move my existing myHF account to Affiliate ID 30611541?",
+      "answer": "Email support@hfm.com from your registered myHF email address requesting attachment to Affiliate ID 30611541 using the one-click copy template in the Existing Account tab above, then register your account ID in the form below."
+    },
+    {
+      "question": "Do HFM bonus accounts or very short trades qualify for rebates?",
+      "answer": "HFM partner programs apply minimum holding-time or pip-difference criteria and restrict bonus-credit volume per active broker terms."
+    },
+    {
+      "question": "When are HFM rebates paid and what is the minimum withdrawal?",
+      "answer": "HFM rebates are paid Weekly or Monthly upon account registration via USDT (TRC20/ERC20) or Broker Internal Transfer, with a $10 minimum withdrawal and $0 fee."
+    },
+    {
+      "question": "Which HFM regulatory entities support IB cashback?",
+      "answer": "International entities such as HF Markets (SV/Seychelles) and HF Markets SA (FSCA) typically qualify for IB rebates, while EU CySEC and UK FCA retail accounts are excluded."
+    }
+  ],
+  "lastUpdated": "2026-12-04"
+}

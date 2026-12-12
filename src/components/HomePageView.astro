@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroVisualHub from './HeroVisualHub.astro';
+import BrokerMarquee from './BrokerMarquee.astro';
+import BrokerShowcase from './BrokerShowcase.astro';
+import CostComparison from './CostComparison.astro';
+import CashflowSteps from './CashflowSteps.astro';
+import HomeFaqBlock from './HomeFaqBlock.astro';
+import Icon from './Icon.astro';
+import { LOCALE_META, getLocalizedPath, type Locale } from '../i18n/config';
+import { UI } from '../i18n/ui';
+import { getLocalizedBrokers } from '../i18n/brokers';
+import { getHomeFaq } from '../i18n/home_faq';
+import site from '../data/site.json';
+import { buildOrganizationNode } from '../data/orgSchema';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = UI[locale];
+const meta = LOCALE_META[locale];
+const allBrokers = getLocalizedBrokers(locale);
+const homeFaq = getHomeFaq(locale);
+const origin = site.siteUrl.replace(/\/$/, '');
+const homeUrl = `${origin}${getLocalizedPath(locale, '/')}`;
+
+const homeSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    buildOrganizationNode(),
+    {
+      '@type': 'WebSite',
+      '@id': `${homeUrl}#website`,
+      url: homeUrl,
+      name: site.brandName,
+      description: ui.homeDesc,
+      inLanguage: meta.htmlLang,
+      publisher: { '@id': `${origin}/#organization` },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${homeUrl}#faq`,
+      inLanguage: meta.htmlLang,
+      mainEntity: homeFaq.faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout title={ui.homeTitle} description={ui.homeDesc} basePath="/" locale={locale}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(homeSchema)} />
+  <!-- 1. Hero 2 Columns with Dual Ambient Glow Orbs -->
+  <div class="relative overflow-hidden bg-tech-grid">
+    <div aria-hidden="true" class="pointer-events-none absolute -top-28 -start-24 w-96 h-96 rounded-full bg-lime blur-[120px]" style="opacity: var(--rl-ambient-opacity)"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute top-16 -end-24 w-[28rem] h-[28rem] rounded-full bg-mint blur-[130px]" style="opacity: var(--rl-ambient-opacity)"></div>
+
+    <section class="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-16 sm:pb-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 rounded-full border border-lime/35 bg-surface/90 px-3.5 py-1.5 text-xs font-medium text-lime">
+            <span class="w-2 h-2 rounded-full bg-lime animate-pulse" aria-hidden="true"></span>
+            {ui.heroBadge}
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.12] text-text">
+            {ui.heroTitlePre}<span class="text-gradient-lime">{ui.heroTitleHighlight}</span>{ui.heroTitlePost}
+          </h1>
+
+          <p class="text-base text-muted leading-relaxed">
+            {ui.heroSubtitle}
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a
+              href="#choose-broker"
+              class="btn-cta-lime inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm"
+            >
+              <span>{ui.heroCtaPrimary}</span>
+              <Icon name="arrow-right" class="w-4 h-4 rtl:rotate-180" />
+            </a>
+            <a
+              href="#cost-comparison"
+              class="inline-flex items-center gap-2 rounded-xl border border-border bg-surface/90 hover:border-lime/50 hover:bg-elevated px-5 py-3 text-sm font-semibold text-text transition-colors"
+            >
+              <span>{ui.heroCtaSecondary}</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 border-t border-border pt-6">
+            <div>
+              <p dir="ltr" class="text-2xl font-bold text-text tabular-mono ltr-isolate">5</p>
+              <p class="text-[11px] uppercase tracking-wider text-muted">{ui.statBrokers}</p>
+            </div>
+            <div>
+              <p dir="ltr" class="text-2xl font-bold text-lime tabular-mono ltr-isolate">0%</p>
+              <p class="text-[11px] uppercase tracking-wider text-muted">{ui.statMarkup}</p>
+            </div>
+            <div>
+              <p dir="ltr" class="text-2xl font-bold text-text tabular-mono ltr-isolate">1-Click</p>
+              <p class="text-[11px] uppercase tracking-wider text-muted">{ui.statTransfer}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <HeroVisualHub brokers={allBrokers} locale={locale} />
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Smooth Infinite Marquee (LTR isolated) -->
+  <BrokerMarquee locale={locale} />
+
+  <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-16">
+    <!-- 2. Choose Your Broker -->
+    <BrokerShowcase brokers={allBrokers} locale={locale} />
+
+    <!-- 3. With vs Without Rebates -->
+    <CostComparison locale={locale} />
+
+    <!-- 4. 3 Steps -->
+    <CashflowSteps locale={locale} />
+
+    <!-- 5. Conversion FAQ Accordion + 3 Commitments (Synced with FAQPage JSON-LD) -->
+    <HomeFaqBlock locale={locale} />
+
+    <!-- Transparency & Disclosure -->
+    <section aria-labelledby="disclosure-heading" class="card-glass rounded-2xl p-6 space-y-2" data-reveal>
+      <h2 id="disclosure-heading" class="text-lg font-bold text-text">
+        {ui.disclosureTitle}
+      </h2>
+      <p class="text-sm text-muted leading-relaxed">
+        {ui.advertisingDisclosure}
+      </p>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,1562 @@
+{
+  "generated_at": "2026-12-03T04:28:29.866994+00:00",
+  "site": "https://rebatelab.org",
+  "total_pages": 80,
+  "locales": [
+    "ar",
+    "en",
+    "es",
+    "id",
+    "ja",
+    "ko",
+    "pt",
+    "th",
+    "vi",
+    "zh-Hans"
+  ],
+  "sitemap_loc_count": 80,
+  "sitemap_xhtml_link_count": 800,
+  "audit_errors_count": 0,
+  "representative_page_checks": {
+    "https://rebatelab.org/": {
+      "summary": {
+        "Critical": 0,
+        "High": 0,
+        "Medium": 0,
+        "Low": 0,
+        "total": 0,
+        "checks_run": 45
+      },
+      "findings": []
+    },
+    "https://rebatelab.org/how-it-works/": {
+      "summary": {
+        "Critical": 0,
+        "High": 0,
+        "Medium": 0,
+        "Low": 0,
+        "total": 0,
+        "checks_run": 45
+      },
+      "findings": []
+    },
+    "https://rebatelab.org/tools/": {
+      "summary": {
+        "Critical": 0,
+        "High": 0,
+        "Medium": 0,
+        "Low": 0,
+        "total": 0,
+        "checks_run": 45
+      },
+      "findings": []
+    },
+    "https://rebatelab.org/support/": {
+      "summary": {
+        "Critical": 0,
+        "High": 0,
+        "Medium": 0,
+        "Low": 0,
+        "total": 0,
+        "checks_run": 45
+      },
+      "findings": []
+    },
+    "https://rebatelab.org/brokers/exness-rebates/": {
+      "summary": {
+        "Critical": 0,
+        "High": 0,
+        "Medium": 0,
+        "Low": 0,
+        "total": 0,
+        "checks_run": 45
+      },
+      "findings": []
+    },
+    "https://rebatelab.org/vi/how-it-works/": {
+      "summary": {
+        "Critical": 0,
+        "High": 0,
+        "Medium": 0,
+        "Low": 0,
+        "total": 0,
+        "checks_run": 45
+      },
+      "findings": []
+    },
+    "https://rebatelab.org/vi/brokers/exness-rebates/": {
+      "summary": {
+        "Critical": 0,
+        "High": 0,
+        "Medium": 0,
+        "Low": 0,
+        "total": 0,
+        "checks_run": 45
+      },
+      "findings": []
+    },
+    "https://rebatelab.org/ar/": {
+      "summary": {
+        "Critical": 0,
+        "High": 0,
+        "Medium": 0,
+        "Low": 0,
+        "total": 0,
+        "checks_run": 45
+      },
+      "findings": []
+    },
+    "https://rebatelab.org/ar/support/": {
+      "summary": {
+        "Critical": 0,
+        "High": 0,
+        "Medium": 0,
+        "Low": 0,
+        "total": 0,
+        "checks_run": 45
+      },
+      "findings": []
+    },
+    "https://rebatelab.org/pt/brokers/exness-rebates/": {
+      "summary": {
+        "Critical": 0,
+        "High": 0,
+        "Medium": 0,
+        "Low": 0,
+        "total": 0,
+        "checks_run": 45
+      },
+      "findings": []
+    },
+    "https://rebatelab.org/ja/tools/": {
+      "summary": {
+        "Critical": 0,
+        "High": 0,
+        "Medium": 0,
+        "Low": 0,
+        "total": 0,
+        "checks_run": 42
+      },
+      "findings": []
+    },
+    "https://rebatelab.org/zh/brokers/exness-rebates/": {
+      "summary": {
+        "Critical": 0,
+        "High": 0,
+        "Medium": 0,
+        "Low": 0,
+        "total": 0,
+        "checks_run": 42
+      },
+      "findings": []
+    },
+    "https://rebatelab.org/ko/brokers/exness-rebates/": {
+      "summary": {
+        "Critical": 0,
+        "High": 0,
+        "Medium": 0,
+        "Low": 0,
+        "total": 0,
+        "checks_run": 45
+      },
+      "findings": []
+    }
+  },
+  "metadata_template": {
+    "pages_checked": 13,
+    "templated_count": 0,
+    "site_risk": "low"
+  },
+  "pages": [
+    {
+      "url": "https://rebatelab.org/ar/brokers/exness-rebates/",
+      "lang": "ar",
+      "dir": "rtl",
+      "title": "كاش باك Exness | جدول الحسابات ودليل نقل رمز IB",
+      "title_length": 47,
+      "meta_description_length": 135,
+      "h1": "كاش باك واسترداد عمولات Exness",
+      "canonical": "https://rebatelab.org/ar/brokers/exness-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/ar/brokers/hfm-rebates/",
+      "lang": "ar",
+      "dir": "rtl",
+      "title": "كاش باك HFM (HotForex) | Cent و Zero و Pro و Premium",
+      "title_length": 52,
+      "meta_description_length": 128,
+      "h1": "كاش باك واسترداد عمولات HFM (HotForex)",
+      "canonical": "https://rebatelab.org/ar/brokers/hfm-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/ar/brokers/tickmill-rebates/",
+      "lang": "ar",
+      "dir": "rtl",
+      "title": "كاش باك Tickmill | حسابات Classic و Raw ودليل IB",
+      "title_length": 48,
+      "meta_description_length": 125,
+      "h1": "كاش باك واسترداد عمولات Tickmill",
+      "canonical": "https://rebatelab.org/ar/brokers/tickmill-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/ar/brokers/xm-rebates/",
+      "lang": "ar",
+      "dir": "rtl",
+      "title": "كاش باك XM | حسابات Standard و Micro و Ultra Low",
+      "title_length": 48,
+      "meta_description_length": 134,
+      "h1": "كاش باك واسترداد عمولات XM",
+      "canonical": "https://rebatelab.org/ar/brokers/xm-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/ar/how-it-works/",
+      "lang": "ar",
+      "dir": "rtl",
+      "title": "كيف يعمل كاش باك الفوركس؟ | آلية الشريك IB | RebateLab",
+      "title_length": 54,
+      "meta_description_length": 147,
+      "h1": "كيف يعمل كاش باك الفوركس؟",
+      "canonical": "https://rebatelab.org/ar/how-it-works/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "HowTo"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/ar/",
+      "lang": "ar",
+      "dir": "rtl",
+      "title": "RebateLab | كاش باك فوركس Exness و XM و Tickmill و HFM",
+      "title_length": 54,
+      "meta_description_length": 132,
+      "h1": "المنصة الرائدة لـ استرداد عمولات الفوركس للمتداولين",
+      "canonical": "https://rebatelab.org/ar/",
+      "hreflang_count": 11,
+      "schema_types": []
+    },
+    {
+      "url": "https://rebatelab.org/ar/support/",
+      "lang": "ar",
+      "dir": "rtl",
+      "title": "مركز الدعم ونقل رمز IB بنقرة واحدة | RebateLab",
+      "title_length": 46,
+      "meta_description_length": 141,
+      "h1": "مركز الدعم ونقل رمز IB بنقرة واحدة",
+      "canonical": "https://rebatelab.org/ar/support/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "ContactPage",
+        "BreadcrumbList",
+        "Organization",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/ar/tools/",
+      "lang": "ar",
+      "dir": "rtl",
+      "title": "حاسبة كاش باك الفوركس وأدوات التكلفة | RebateLab",
+      "title_length": 48,
+      "meta_description_length": 129,
+      "h1": "حاسبة كاش باك الفوركس وأدوات التكلفة",
+      "canonical": "https://rebatelab.org/ar/tools/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "WebApplication"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/brokers/exness-rebates/",
+      "lang": "en",
+      "dir": "ltr",
+      "title": "Exness Rebates & Cashback Rates | Account Guide",
+      "title_length": 47,
+      "meta_description_length": 149,
+      "h1": "Exness Rebates & Cashback",
+      "canonical": "https://rebatelab.org/brokers/exness-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/brokers/hfm-rebates/",
+      "lang": "en",
+      "dir": "ltr",
+      "title": "HFM (HotForex) Rebates & Cashback Rates Guide",
+      "title_length": 45,
+      "meta_description_length": 151,
+      "h1": "HFM (HotForex) Rebates & Cashback",
+      "canonical": "https://rebatelab.org/brokers/hfm-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/brokers/tickmill-rebates/",
+      "lang": "en",
+      "dir": "ltr",
+      "title": "Tickmill Rebates & Cashback Rates | Classic & Raw",
+      "title_length": 49,
+      "meta_description_length": 155,
+      "h1": "Tickmill Rebates & Cashback",
+      "canonical": "https://rebatelab.org/brokers/tickmill-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/brokers/xm-rebates/",
+      "lang": "en",
+      "dir": "ltr",
+      "title": "XM Rebates & Cashback Rates | Standard & Ultra Low",
+      "title_length": 50,
+      "meta_description_length": 157,
+      "h1": "XM Rebates & Cashback",
+      "canonical": "https://rebatelab.org/brokers/xm-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/es/brokers/exness-rebates/",
+      "lang": "es",
+      "dir": "ltr",
+      "title": "Rebates Exness y Cashback | Guía de Cuentas e IB",
+      "title_length": 48,
+      "meta_description_length": 142,
+      "h1": "Rebates y Cashback de Exness",
+      "canonical": "https://rebatelab.org/es/brokers/exness-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/es/brokers/hfm-rebates/",
+      "lang": "es",
+      "dir": "ltr",
+      "title": "Rebates HFM (HotForex) | Cent, Zero, Pro y Premium",
+      "title_length": 50,
+      "meta_description_length": 150,
+      "h1": "Rebates y Cashback de HFM (HotForex)",
+      "canonical": "https://rebatelab.org/es/brokers/hfm-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/es/brokers/tickmill-rebates/",
+      "lang": "es",
+      "dir": "ltr",
+      "title": "Rebates Tickmill y Cashback | Classic y Raw",
+      "title_length": 43,
+      "meta_description_length": 152,
+      "h1": "Rebates y Cashback de Tickmill",
+      "canonical": "https://rebatelab.org/es/brokers/tickmill-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/es/brokers/xm-rebates/",
+      "lang": "es",
+      "dir": "ltr",
+      "title": "Rebates XM y Cashback | Standard, Micro y Ultra Low",
+      "title_length": 51,
+      "meta_description_length": 151,
+      "h1": "Rebates y Cashback de XM",
+      "canonical": "https://rebatelab.org/es/brokers/xm-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/es/how-it-works/",
+      "lang": "es",
+      "dir": "ltr",
+      "title": "Cómo Funcionan Los Rebates Forex | IB | RebateLab",
+      "title_length": 49,
+      "meta_description_length": 153,
+      "h1": "Cómo Funcionan Los Rebates Forex",
+      "canonical": "https://rebatelab.org/es/how-it-works/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "HowTo"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/es/",
+      "lang": "es",
+      "dir": "ltr",
+      "title": "RebateLab | Rebates Forex Exness, XM, Tickmill y HFM",
+      "title_length": 52,
+      "meta_description_length": 156,
+      "h1": "La Plataforma Líder de Rebates Forex Para Traders",
+      "canonical": "https://rebatelab.org/es/",
+      "hreflang_count": 11,
+      "schema_types": []
+    },
+    {
+      "url": "https://rebatelab.org/es/support/",
+      "lang": "es",
+      "dir": "ltr",
+      "title": "Soporte y Centro de Cambio de IB en 1 Clic | RebateLab",
+      "title_length": 54,
+      "meta_description_length": 152,
+      "h1": "Soporte y Centro de Cambio de IB en 1 Clic",
+      "canonical": "https://rebatelab.org/es/support/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "ContactPage",
+        "BreadcrumbList",
+        "Organization",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/es/tools/",
+      "lang": "es",
+      "dir": "ltr",
+      "title": "Calculadora de Rebates Forex y Costes | RebateLab",
+      "title_length": 49,
+      "meta_description_length": 143,
+      "h1": "Calculadora de Rebates Forex y Herramientas",
+      "canonical": "https://rebatelab.org/es/tools/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "WebApplication"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/how-it-works/",
+      "lang": "en",
+      "dir": "ltr",
+      "title": "How Forex Rebates Work | IB Revenue Sharing | RebateLab",
+      "title_length": 55,
+      "meta_description_length": 157,
+      "h1": "How Forex Rebates Work",
+      "canonical": "https://rebatelab.org/how-it-works/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "HowTo"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/id/brokers/exness-rebates/",
+      "lang": "id",
+      "dir": "ltr",
+      "title": "Rebate Exness & Cashback | Panduan Akun & IB",
+      "title_length": 44,
+      "meta_description_length": 147,
+      "h1": "Rebate & Cashback Exness",
+      "canonical": "https://rebatelab.org/id/brokers/exness-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/id/brokers/hfm-rebates/",
+      "lang": "id",
+      "dir": "ltr",
+      "title": "Rebate HFM (HotForex) | Cent, Zero, Pro & Premium",
+      "title_length": 49,
+      "meta_description_length": 152,
+      "h1": "Rebate & Cashback HFM (HotForex)",
+      "canonical": "https://rebatelab.org/id/brokers/hfm-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/id/brokers/tickmill-rebates/",
+      "lang": "id",
+      "dir": "ltr",
+      "title": "Rebate Tickmill & Cashback | Akun Classic & Raw",
+      "title_length": 47,
+      "meta_description_length": 144,
+      "h1": "Rebate & Cashback Tickmill",
+      "canonical": "https://rebatelab.org/id/brokers/tickmill-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/id/brokers/xm-rebates/",
+      "lang": "id",
+      "dir": "ltr",
+      "title": "Rebate XM & Cashback | Standard, Micro & Ultra Low",
+      "title_length": 50,
+      "meta_description_length": 141,
+      "h1": "Rebate & Cashback XM",
+      "canonical": "https://rebatelab.org/id/brokers/xm-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/id/how-it-works/",
+      "lang": "id",
+      "dir": "ltr",
+      "title": "Cara Kerja Rebate Forex | Bagi Hasil IB | RebateLab",
+      "title_length": 51,
+      "meta_description_length": 160,
+      "h1": "Cara Kerja Rebate Forex",
+      "canonical": "https://rebatelab.org/id/how-it-works/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "HowTo"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/id/",
+      "lang": "id",
+      "dir": "ltr",
+      "title": "RebateLab | Rebate Forex Exness, XM, Tickmill & HFM",
+      "title_length": 51,
+      "meta_description_length": 159,
+      "h1": "Platform Rebate Forex Terdepan Untuk Trader",
+      "canonical": "https://rebatelab.org/id/",
+      "hreflang_count": 11,
+      "schema_types": []
+    },
+    {
+      "url": "https://rebatelab.org/id/support/",
+      "lang": "id",
+      "dir": "ltr",
+      "title": "Pusat Dukungan & Pindah IB 1 Klik | RebateLab",
+      "title_length": 45,
+      "meta_description_length": 149,
+      "h1": "Pusat Dukungan & Pindah IB 1 Klik",
+      "canonical": "https://rebatelab.org/id/support/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "ContactPage",
+        "BreadcrumbList",
+        "Organization",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/id/tools/",
+      "lang": "id",
+      "dir": "ltr",
+      "title": "Kalkulator Rebate Forex & Simulasi Biaya | RebateLab",
+      "title_length": 52,
+      "meta_description_length": 142,
+      "h1": "Kalkulator Rebate Forex & Alat Biaya Trading",
+      "canonical": "https://rebatelab.org/id/tools/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "WebApplication"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/",
+      "lang": "en",
+      "dir": "ltr",
+      "title": "RebateLab | Forex Rebates for Exness, XM, Tickmill & HFM",
+      "title_length": 56,
+      "meta_description_length": 156,
+      "h1": "The Leading Forex Rebates Platform For Traders",
+      "canonical": "https://rebatelab.org/",
+      "hreflang_count": 11,
+      "schema_types": []
+    },
+    {
+      "url": "https://rebatelab.org/ja/brokers/exness-rebates/",
+      "lang": "ja",
+      "dir": "ltr",
+      "title": "Exness キャッシュバック・リベート｜口座比較とIB紐付け手順",
+      "title_length": 33,
+      "meta_description_length": 88,
+      "h1": "Exness キャッシュバック・リベート",
+      "canonical": "https://rebatelab.org/ja/brokers/exness-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/ja/brokers/hfm-rebates/",
+      "lang": "ja",
+      "dir": "ltr",
+      "title": "HFM（旧HotForex）キャッシュバック｜Cent・Zero・Pro・Premium",
+      "title_length": 44,
+      "meta_description_length": 89,
+      "h1": "HFM（旧HotForex）キャッシュバック",
+      "canonical": "https://rebatelab.org/ja/brokers/hfm-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/ja/brokers/tickmill-rebates/",
+      "lang": "ja",
+      "dir": "ltr",
+      "title": "Tickmill キャッシュバック・リベート｜Classic・Raw口座ガイド",
+      "title_length": 39,
+      "meta_description_length": 84,
+      "h1": "Tickmill キャッシュバック・リベート",
+      "canonical": "https://rebatelab.org/ja/brokers/tickmill-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/ja/brokers/xm-rebates/",
+      "lang": "ja",
+      "dir": "ltr",
+      "title": "XM キャッシュバック・リベート｜Standard・Micro・Ultra Low",
+      "title_length": 41,
+      "meta_description_length": 90,
+      "h1": "XM キャッシュバック・リベート",
+      "canonical": "https://rebatelab.org/ja/brokers/xm-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/ja/how-it-works/",
+      "lang": "ja",
+      "dir": "ltr",
+      "title": "海外FXキャッシュバックの仕組み｜IB報酬還元｜RebateLab",
+      "title_length": 33,
+      "meta_description_length": 79,
+      "h1": "海外FXキャッシュバックの仕組み",
+      "canonical": "https://rebatelab.org/ja/how-it-works/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "HowTo"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/ja/",
+      "lang": "ja",
+      "dir": "ltr",
+      "title": "RebateLab｜Exness・XM・Tickmill・HFM 海外FXキャッシュバック比較",
+      "title_length": 47,
+      "meta_description_length": 90,
+      "h1": "トレーダーのための FXキャッシュバック プラットフォーム",
+      "canonical": "https://rebatelab.org/ja/",
+      "hreflang_count": 11,
+      "schema_types": []
+    },
+    {
+      "url": "https://rebatelab.org/ja/support/",
+      "lang": "ja",
+      "dir": "ltr",
+      "title": "海外FXサポート・ワンクリックIB移管センター｜RebateLab",
+      "title_length": 33,
+      "meta_description_length": 86,
+      "h1": "サポート＆ワンクリックIB移管センター",
+      "canonical": "https://rebatelab.org/ja/support/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "ContactPage",
+        "BreadcrumbList",
+        "Organization",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/ja/tools/",
+      "lang": "ja",
+      "dir": "ltr",
+      "title": "海外FXキャッシュバック計算機・コスト比較ツール｜RebateLab",
+      "title_length": 34,
+      "meta_description_length": 82,
+      "h1": "海外FXキャッシュバック計算機＆コスト比較ツール",
+      "canonical": "https://rebatelab.org/ja/tools/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "WebApplication"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/ko/brokers/exness-rebates/",
+      "lang": "ko",
+      "dir": "ltr",
+      "title": "Exness 리베이트 및 캐시백｜계좌별 비교와 IB 변경 가이드",
+      "title_length": 35,
+      "meta_description_length": 108,
+      "h1": "Exness 리베이트 & 캐시백",
+      "canonical": "https://rebatelab.org/ko/brokers/exness-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/ko/brokers/hfm-rebates/",
+      "lang": "ko",
+      "dir": "ltr",
+      "title": "HFM(구 HotForex) 리베이트｜Cent·Zero·Pro·Premium 안내",
+      "title_length": 45,
+      "meta_description_length": 106,
+      "h1": "HFM (HotForex) 리베이트 & 캐시백",
+      "canonical": "https://rebatelab.org/ko/brokers/hfm-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/ko/brokers/tickmill-rebates/",
+      "lang": "ko",
+      "dir": "ltr",
+      "title": "Tickmill 리베이트 및 캐시백｜Classic·Raw 계좌 안내",
+      "title_length": 37,
+      "meta_description_length": 102,
+      "h1": "Tickmill 리베이트 & 캐시백",
+      "canonical": "https://rebatelab.org/ko/brokers/tickmill-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/ko/brokers/xm-rebates/",
+      "lang": "ko",
+      "dir": "ltr",
+      "title": "XM 리베이트 및 캐시백｜Standard·Micro·Ultra Low 비교",
+      "title_length": 41,
+      "meta_description_length": 117,
+      "h1": "XM 리베이트 & 캐시백",
+      "canonical": "https://rebatelab.org/ko/brokers/xm-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/ko/how-it-works/",
+      "lang": "ko",
+      "dir": "ltr",
+      "title": "외환 리베이트 작동 방식｜IB 수익 공유｜RebateLab",
+      "title_length": 32,
+      "meta_description_length": 92,
+      "h1": "외환 리베이트는 어떻게 작동하나요?",
+      "canonical": "https://rebatelab.org/ko/how-it-works/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "HowTo"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/ko/",
+      "lang": "ko",
+      "dir": "ltr",
+      "title": "RebateLab | Exness·XM·Tickmill·HFM 외환 리베이트 비교",
+      "title_length": 45,
+      "meta_description_length": 106,
+      "h1": "트레이더를 위한 외환 리베이트 전문 플랫폼",
+      "canonical": "https://rebatelab.org/ko/",
+      "hreflang_count": 11,
+      "schema_types": []
+    },
+    {
+      "url": "https://rebatelab.org/ko/support/",
+      "lang": "ko",
+      "dir": "ltr",
+      "title": "지원 센터 및 원클릭 IB 이전 허브｜RebateLab",
+      "title_length": 30,
+      "meta_description_length": 95,
+      "h1": "지원 센터 & 원클릭 IB 이전 허브",
+      "canonical": "https://rebatelab.org/ko/support/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "ContactPage",
+        "BreadcrumbList",
+        "Organization",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/ko/tools/",
+      "lang": "ko",
+      "dir": "ltr",
+      "title": "외환 리베이트 계산기 및 거래 비용 도구｜RebateLab",
+      "title_length": 32,
+      "meta_description_length": 90,
+      "h1": "외환 리베이트 계산기 및 비용 비교 도구",
+      "canonical": "https://rebatelab.org/ko/tools/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "WebApplication"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/pt/brokers/exness-rebates/",
+      "lang": "pt",
+      "dir": "ltr",
+      "title": "Rebates Exness e Cashback | Contas e Troca de IB",
+      "title_length": 48,
+      "meta_description_length": 145,
+      "h1": "Rebates e Cashback Exness",
+      "canonical": "https://rebatelab.org/pt/brokers/exness-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/pt/brokers/hfm-rebates/",
+      "lang": "pt",
+      "dir": "ltr",
+      "title": "Rebates HFM (HotForex) | Cent, Zero, Pro e Premium",
+      "title_length": 50,
+      "meta_description_length": 147,
+      "h1": "Rebates e Cashback HFM (HotForex)",
+      "canonical": "https://rebatelab.org/pt/brokers/hfm-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/pt/brokers/tickmill-rebates/",
+      "lang": "pt",
+      "dir": "ltr",
+      "title": "Rebates Tickmill e Cashback | Classic e Raw",
+      "title_length": 43,
+      "meta_description_length": 149,
+      "h1": "Rebates e Cashback Tickmill",
+      "canonical": "https://rebatelab.org/pt/brokers/tickmill-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/pt/brokers/xm-rebates/",
+      "lang": "pt",
+      "dir": "ltr",
+      "title": "Rebates XM e Cashback | Standard, Micro e Ultra Low",
+      "title_length": 51,
+      "meta_description_length": 146,
+      "h1": "Rebates e Cashback XM",
+      "canonical": "https://rebatelab.org/pt/brokers/xm-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/pt/how-it-works/",
+      "lang": "pt",
+      "dir": "ltr",
+      "title": "Como Funcionam os Rebates Forex | IB | RebateLab",
+      "title_length": 48,
+      "meta_description_length": 149,
+      "h1": "Como Funcionam os Rebates Forex",
+      "canonical": "https://rebatelab.org/pt/how-it-works/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "HowTo"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/pt/",
+      "lang": "pt",
+      "dir": "ltr",
+      "title": "RebateLab | Cashback Forex Exness, XM, Tickmill e HFM",
+      "title_length": 53,
+      "meta_description_length": 156,
+      "h1": "A Plataforma Líder de Rebates Forex Para Traders",
+      "canonical": "https://rebatelab.org/pt/",
+      "hreflang_count": 11,
+      "schema_types": []
+    },
+    {
+      "url": "https://rebatelab.org/pt/support/",
+      "lang": "pt",
+      "dir": "ltr",
+      "title": "Suporte e Central de Troca de IB em 1 Clique | RebateLab",
+      "title_length": 56,
+      "meta_description_length": 150,
+      "h1": "Suporte e Central de Troca de IB em 1 Clique",
+      "canonical": "https://rebatelab.org/pt/support/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "ContactPage",
+        "BreadcrumbList",
+        "Organization",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/pt/tools/",
+      "lang": "pt",
+      "dir": "ltr",
+      "title": "Calculadora de Rebates Forex e Custos | RebateLab",
+      "title_length": 49,
+      "meta_description_length": 135,
+      "h1": "Calculadora de Rebates Forex e Ferramentas",
+      "canonical": "https://rebatelab.org/pt/tools/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "WebApplication"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/support/",
+      "lang": "en",
+      "dir": "ltr",
+      "title": "Support & 1-Click IB Transfer Center | RebateLab",
+      "title_length": 48,
+      "meta_description_length": 147,
+      "h1": "Support & 1-Click IB Transfer Center",
+      "canonical": "https://rebatelab.org/support/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "ContactPage",
+        "BreadcrumbList",
+        "Organization",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/th/brokers/exness-rebates/",
+      "lang": "th",
+      "dir": "ltr",
+      "title": "รีเบต Exness & แคชแบ็ก | ตารางบัญชีและย้าย IB",
+      "title_length": 45,
+      "meta_description_length": 137,
+      "h1": "รีเบตและแคชแบ็ก Exness",
+      "canonical": "https://rebatelab.org/th/brokers/exness-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/th/brokers/hfm-rebates/",
+      "lang": "th",
+      "dir": "ltr",
+      "title": "รีเบต HFM (HotForex) | Cent, Zero, Pro & Premium",
+      "title_length": 48,
+      "meta_description_length": 133,
+      "h1": "รีเบตและแคชแบ็ก HFM (HotForex)",
+      "canonical": "https://rebatelab.org/th/brokers/hfm-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/th/brokers/tickmill-rebates/",
+      "lang": "th",
+      "dir": "ltr",
+      "title": "รีเบต Tickmill & แคชแบ็ก | บัญชี Classic & Raw",
+      "title_length": 46,
+      "meta_description_length": 130,
+      "h1": "รีเบตและแคชแบ็ก Tickmill",
+      "canonical": "https://rebatelab.org/th/brokers/tickmill-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/th/brokers/xm-rebates/",
+      "lang": "th",
+      "dir": "ltr",
+      "title": "รีเบต XM & แคชแบ็ก | Standard, Micro & Ultra Low",
+      "title_length": 48,
+      "meta_description_length": 134,
+      "h1": "รีเบตและแคชแบ็ก XM",
+      "canonical": "https://rebatelab.org/th/brokers/xm-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/th/how-it-works/",
+      "lang": "th",
+      "dir": "ltr",
+      "title": "รีเบต Forex ทำงานอย่างไร? | กลไก IB | RebateLab",
+      "title_length": 47,
+      "meta_description_length": 135,
+      "h1": "รีเบต Forex ทำงานอย่างไร?",
+      "canonical": "https://rebatelab.org/th/how-it-works/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "HowTo"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/th/",
+      "lang": "th",
+      "dir": "ltr",
+      "title": "RebateLab | รีเบต Forex Exness, XM, Tickmill และ HFM",
+      "title_length": 52,
+      "meta_description_length": 129,
+      "h1": "แพลตฟอร์ม รีเบต Forex ชั้นนำสำหรับเทรดเดอร์",
+      "canonical": "https://rebatelab.org/th/",
+      "hreflang_count": 11,
+      "schema_types": []
+    },
+    {
+      "url": "https://rebatelab.org/th/support/",
+      "lang": "th",
+      "dir": "ltr",
+      "title": "ศูนย์ช่วยเหลือและย้ายรหัส IB คลิกเดียว | RebateLab",
+      "title_length": 50,
+      "meta_description_length": 131,
+      "h1": "ศูนย์ช่วยเหลือและย้ายรหัส IB คลิกเดียว",
+      "canonical": "https://rebatelab.org/th/support/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "ContactPage",
+        "BreadcrumbList",
+        "Organization",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/th/tools/",
+      "lang": "th",
+      "dir": "ltr",
+      "title": "เครื่องคำนวณรีเบต Forex และจำลองต้นทุน | RebateLab",
+      "title_length": 50,
+      "meta_description_length": 124,
+      "h1": "เครื่องคำนวณรีเบต Forex และเครื่องมือต้นทุน",
+      "canonical": "https://rebatelab.org/th/tools/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "WebApplication"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/tools/",
+      "lang": "en",
+      "dir": "ltr",
+      "title": "Forex Rebate Calculator & Cost Tools | RebateLab",
+      "title_length": 48,
+      "meta_description_length": 140,
+      "h1": "Forex Rebate Calculator & Cost Tools",
+      "canonical": "https://rebatelab.org/tools/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "WebApplication"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/vi/brokers/exness-rebates/",
+      "lang": "vi",
+      "dir": "ltr",
+      "title": "Hoàn Phí Exness (Backcom) | Bảng Tỷ Lệ & Đổi IB",
+      "title_length": 47,
+      "meta_description_length": 136,
+      "h1": "Hoàn Phí Exness (Backcom)",
+      "canonical": "https://rebatelab.org/vi/brokers/exness-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/vi/brokers/hfm-rebates/",
+      "lang": "vi",
+      "dir": "ltr",
+      "title": "Hoàn Phí HFM (HotForex) | Cent, Zero, Pro & Premium",
+      "title_length": 51,
+      "meta_description_length": 153,
+      "h1": "Hoàn Phí HFM (HotForex)",
+      "canonical": "https://rebatelab.org/vi/brokers/hfm-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/vi/brokers/tickmill-rebates/",
+      "lang": "vi",
+      "dir": "ltr",
+      "title": "Hoàn Phí Tickmill (Backcom) | Tài Khoản Classic & Raw",
+      "title_length": 53,
+      "meta_description_length": 137,
+      "h1": "Hoàn Phí Tickmill (Backcom)",
+      "canonical": "https://rebatelab.org/vi/brokers/tickmill-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/vi/brokers/xm-rebates/",
+      "lang": "vi",
+      "dir": "ltr",
+      "title": "Hoàn Phí XM (Backcom) | Standard, Micro & Ultra Low",
+      "title_length": 51,
+      "meta_description_length": 158,
+      "h1": "Hoàn Phí XM (Backcom)",
+      "canonical": "https://rebatelab.org/vi/brokers/xm-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/vi/how-it-works/",
+      "lang": "vi",
+      "dir": "ltr",
+      "title": "Cách Hoạt Động Của Hoàn Phí Forex (Backcom) | RebateLab",
+      "title_length": 55,
+      "meta_description_length": 147,
+      "h1": "Hoàn Phí Forex Hoạt Động Như Thế Nào?",
+      "canonical": "https://rebatelab.org/vi/how-it-works/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "HowTo"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/vi/",
+      "lang": "vi",
+      "dir": "ltr",
+      "title": "RebateLab | Hoàn Phí Forex Exness, XM, Tickmill & HFM",
+      "title_length": 53,
+      "meta_description_length": 154,
+      "h1": "Nền Tảng Hoàn Phí Forex Hàng Đầu Cho Trader",
+      "canonical": "https://rebatelab.org/vi/",
+      "hreflang_count": 11,
+      "schema_types": []
+    },
+    {
+      "url": "https://rebatelab.org/vi/support/",
+      "lang": "vi",
+      "dir": "ltr",
+      "title": "Trung Tâm Hỗ Trợ & Đổi Mã IB 1 Chạm | RebateLab",
+      "title_length": 47,
+      "meta_description_length": 149,
+      "h1": "Trung Tâm Hỗ Trợ & Đổi Mã IB 1 Chạm",
+      "canonical": "https://rebatelab.org/vi/support/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "ContactPage",
+        "BreadcrumbList",
+        "Organization",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/vi/tools/",
+      "lang": "vi",
+      "dir": "ltr",
+      "title": "Máy Tính Hoàn Phí Forex & Mô Phỏng Chi Phí | RebateLab",
+      "title_length": 54,
+      "meta_description_length": 147,
+      "h1": "Máy Tính Hoàn Phí Forex & Công Cụ Chi Phí",
+      "canonical": "https://rebatelab.org/vi/tools/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "WebApplication"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/zh/brokers/exness-rebates/",
+      "lang": "zh-Hans",
+      "dir": "ltr",
+      "title": "Exness 外汇返佣与返现标准｜账户对比与老账户换挂 IB 指南",
+      "title_length": 33,
+      "meta_description_length": 70,
+      "h1": "Exness 外汇返佣与返现",
+      "canonical": "https://rebatelab.org/zh/brokers/exness-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/zh/brokers/hfm-rebates/",
+      "lang": "zh-Hans",
+      "dir": "ltr",
+      "title": "HFM（原 HotForex）外汇返佣｜Cent、Zero、Pro 与 Premium",
+      "title_length": 43,
+      "meta_description_length": 80,
+      "h1": "HFM（原 HotForex）外汇返佣",
+      "canonical": "https://rebatelab.org/zh/brokers/hfm-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/zh/brokers/tickmill-rebates/",
+      "lang": "zh-Hans",
+      "dir": "ltr",
+      "title": "Tickmill 外汇返佣与返现标准｜Classic 与 Raw 账户指南",
+      "title_length": 37,
+      "meta_description_length": 82,
+      "h1": "Tickmill 外汇返佣与返现",
+      "canonical": "https://rebatelab.org/zh/brokers/tickmill-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/zh/brokers/xm-rebates/",
+      "lang": "zh-Hans",
+      "dir": "ltr",
+      "title": "XM 外汇返佣与返现标准｜Standard、Micro 与 Ultra Low 账户",
+      "title_length": 42,
+      "meta_description_length": 78,
+      "h1": "XM 外汇返佣与返现",
+      "canonical": "https://rebatelab.org/zh/brokers/xm-rebates/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "Service",
+        "FinancialService",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/zh/how-it-works/",
+      "lang": "zh-Hans",
+      "dir": "ltr",
+      "title": "外汇返佣如何运作｜IB 佣金分成与零加点机制｜RebateLab",
+      "title_length": 32,
+      "meta_description_length": 71,
+      "h1": "外汇返佣如何运作？",
+      "canonical": "https://rebatelab.org/zh/how-it-works/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "HowTo"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/zh/",
+      "lang": "zh-Hans",
+      "dir": "ltr",
+      "title": "RebateLab｜Exness、XM、Tickmill 与 HFM 外汇返佣比较平台",
+      "title_length": 43,
+      "meta_description_length": 82,
+      "h1": "专业交易者的 外汇返佣 透明平台",
+      "canonical": "https://rebatelab.org/zh/",
+      "hreflang_count": 11,
+      "schema_types": []
+    },
+    {
+      "url": "https://rebatelab.org/zh/support/",
+      "lang": "zh-Hans",
+      "dir": "ltr",
+      "title": "外汇返佣支持中心与老账户一键转 IB 邮件模板｜RebateLab",
+      "title_length": 33,
+      "meta_description_length": 79,
+      "h1": "支持中心与一键转 IB 邮件中心",
+      "canonical": "https://rebatelab.org/zh/support/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "ContactPage",
+        "BreadcrumbList",
+        "Organization",
+        "FAQPage"
+      ]
+    },
+    {
+      "url": "https://rebatelab.org/zh/tools/",
+      "lang": "zh-Hans",
+      "dir": "ltr",
+      "title": "多经纪商外汇返佣计算器与净交易成本对比分析工具｜RebateLab",
+      "title_length": 33,
+      "meta_description_length": 82,
+      "h1": "外汇返佣计算器与成本对比工具",
+      "canonical": "https://rebatelab.org/zh/tools/",
+      "hreflang_count": 11,
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList",
+        "Organization",
+        "WebApplication"
+      ]
+    }
+  ]
+}

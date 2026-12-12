@@ -1,0 +1,20 @@
+# Dependencies & Build outputs
+node_modules/
+dist/
+.astro/
+.wrangler/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Internal Affiliate Data & Heavy Crawl/Evidence Archives (NEVER commit)
+code_aff.xlsx
+reports/backcom-full-dump/
+reports/evidence/
+
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+*.log

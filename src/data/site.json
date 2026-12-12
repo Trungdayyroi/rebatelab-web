@@ -1,0 +1,18 @@
+{
+  "brandName": "RebateLab",
+  "siteUrl": "https://rebatelab.org",
+  "defaultOgImage": "/og-default.png",
+  "contactEmail": "support@rebatelab.org",
+  "author": {
+    "name": "RebateLab Research Desk",
+    "role": "Forex Brokerage & IB Structure Analyst",
+    "bio": "Specializes in retail CFD broker account structures, introducing broker (IB) rebate mechanics, regulatory entity mapping, and execution-cost audits."
+  },
+  "reviewer": {
+    "name": "RebateLab Data Operations",
+    "role": "Broker Data & Compliance Verification",
+    "bio": "Audits broker account specifications, regional eligibility restrictions, and payout conditions against published broker partner documentation."
+  },
+  "advertisingDisclosure": "RebateLab earns introducing broker (IB) commissions from partner brokers when traders link eligible accounts through our partner links or IB codes, at no extra spread or commission cost to the trader. A portion of that commission is returned to the trader as cashback rebates.",
+  "riskWarning": "Risk Warning: CFDs and leveraged forex products are complex instruments and come with a high risk of losing money rapidly due to leverage. Rebates reduce net transaction costs on eligible closed trades but do not guarantee profits or eliminate market risk. Ensure you understand how CFDs work and whether you can afford the high risk of losing your money."
+}
