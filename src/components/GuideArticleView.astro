@@ -1,0 +1,332 @@
+---
+import type { Locale } from '../data/schema';
+import { GUIDES, type GuideDefinition } from '../data/guides';
+import { getAllBrokers } from '../i18n/brokers';
+import { getLocalizedPath } from '../i18n/config';
+import { NAV_LABELS } from '../i18n/nav';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageSchema from './PageSchema.astro';
+import FaqSection from './FaqSection.astro';
+import EeatFooterBlock from './EeatFooterBlock.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+  guide: GuideDefinition;
+}
+
+const { locale, guide } = Astro.props;
+const nav = NAV_LABELS[locale];
+const item = guide[locale];
+const brokers = getAllBrokers();
+const homeHref = getLocalizedPath(locale, 'home');
+const guidesHref = getLocalizedPath(locale, 'guides');
+const pageHref = getLocalizedPath(locale, guide.routeKey);
+const otherGuides = GUIDES.filter((g) => g.routeKey !== guide.routeKey);
+
+const labels =
+  locale === 'vi'
+    ? {
+        updated: 'Cập nhật',
+        tocTitle: 'Mục lục bài viết',
+        keyTakeaways: 'Điểm chính cần nắm',
+        faqTitle: 'Câu Hỏi Thường Gặp',
+        relatedTitle: 'Bài viết chuyên sâu liên quan',
+        codesTitle: 'Mã đối tác 0% Markup',
+        compareBtn: 'So sánh 3 sàn ngay →',
+        copy: 'Chép',
+        copied: 'Đã chép',
+      }
+    : {
+        updated: 'Updated',
+        tocTitle: 'In this guide',
+        keyTakeaways: 'Key takeaways',
+        faqTitle: 'Frequently Asked Questions',
+        relatedTitle: 'Related guides',
+        codesTitle: 'Verified 0% Markup Codes',
+        compareBtn: 'Compare all 3 brokers →',
+        copy: 'Copy',
+        copied: 'Copied',
+      };
+---
+
+<BaseLayout title={item.seoTitle} description={item.metaDescription} routeKey={guide.routeKey} locale={locale}>
+  <PageSchema
+    slot="head"
+    kind="article"
+    locale={locale}
+    routeKey={guide.routeKey}
+    title={item.seoTitle}
+    description={item.metaDescription}
+    datePublished={guide.publishedAt}
+    dateModified={guide.updatedAt}
+    breadcrumbs={[
+      { name: nav.guides, href: guidesHref },
+      { name: item.category, href: pageHref },
+    ]}
+    faqs={item.faqs}
+  />
+
+  <div class="max-w-[1140px] mx-auto px-4 py-4 sm:py-5">
+    <nav aria-label="Breadcrumb" class="text-[12px] text-[#5F5F5F] pb-2 mb-4 border-b border-[#E5E7EB]">
+      <ol class="flex flex-wrap items-center gap-1.5">
+        <li><a href={homeHref} class="text-[#0B75B1] hover:underline">{nav.home}</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href={guidesHref} class="text-[#0B75B1] hover:underline">{nav.guides}</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="font-semibold text-[#1C1C1C]">{item.category}</li>
+      </ol>
+    </nav>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_310px] gap-6 items-start">
+      <article class="space-y-5 min-w-0">
+        <header class="cf-panel p-4 sm:p-5 space-y-3 border-t-[3px] border-t-[#004370]">
+          <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
+            <span class="px-2 py-0.5 rounded-[2px] bg-[#EFF6FF] text-[#004370] uppercase tracking-wide">
+              {item.category}
+            </span>
+            <span class="text-[#767676] tabular-mono">{item.readTime}</span>
+            <span class="text-[#CCCCCC]">·</span>
+            <span class="text-[#767676] tabular-mono">
+              {labels.updated}: <time datetime={guide.updatedAt}>{guide.updatedAt}</time>
+            </span>
+          </div>
+
+          <h1 class="text-[22px] sm:text-[26px] font-bold text-[#1C1C1C] leading-tight">
+            {item.h1}
+          </h1>
+
+          <p class="text-[14px] sm:text-[15px] text-[#222222] leading-relaxed bg-[#F8FAFC] border-l-[3px] border-[#004370] px-3.5 py-2.5">
+            {item.directAnswer}
+          </p>
+
+          <div class="pt-1">
+            <p class="text-[12px] font-bold uppercase tracking-wider text-[#5F5F5F] mb-1.5">
+              {labels.keyTakeaways}
+            </p>
+            <ul class="space-y-1.5">
+              {item.summaryPoints.map((pt) => (
+                <li class="flex items-start gap-2 text-[13px] text-[#333333] leading-snug">
+                  <Icon name="check" class="w-4 h-4 text-[#16803C] shrink-0 mt-0.5" />
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </header>
+
+        {item.sections.map((sec) => (
+          <section id={sec.id} class="cf-panel p-4 sm:p-5 space-y-3.5 scroll-mt-20 min-w-0">
+            <div class="cf-section-head">
+              <h2 class="text-[17px] sm:text-[19px] font-bold text-[#1C1C1C]">{sec.heading}</h2>
+            </div>
+
+            {sec.paragraphs?.map((p) => (
+              <p class="text-[14px] text-[#333333] leading-relaxed">{p}</p>
+            ))}
+
+            {sec.bullets && sec.bullets.length > 0 && (
+              <ul class="space-y-2 text-[14px] text-[#333333] leading-relaxed">
+                {sec.bullets.map((b) => (
+                  <li class="flex items-start gap-2">
+                    <span class="text-[#0B75B1] font-bold mt-0.5 shrink-0">•</span>
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {sec.steps && sec.steps.length > 0 && (
+              <ol class="space-y-2.5">
+                {sec.steps.map((st, idx) => (
+                  <li class="border border-[#E5E7EB] rounded-[4px] bg-[#FAFBFC] p-3 flex items-start gap-3">
+                    <span class="w-6 h-6 rounded-full bg-[#004370] text-white text-[12px] font-bold flex items-center justify-center shrink-0 mt-0.5 tabular-mono">
+                      {idx + 1}
+                    </span>
+                    <div class="min-w-0 space-y-0.5">
+                      <h3 class="text-[14px] font-bold text-[#1C1C1C]">{st.title}</h3>
+                      <p class="text-[13px] text-[#444444] leading-relaxed break-words">{st.detail}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            )}
+
+            {sec.table && (
+              <div class="space-y-1.5">
+                {sec.table.caption && (
+                  <p class="text-[12px] font-semibold text-[#5F5F5F]">{sec.table.caption}</p>
+                )}
+                <div class="overflow-x-auto border border-[#E5E7EB] rounded-[4px]">
+                  <table class="cf-table">
+                    <thead>
+                      <tr>
+                        {sec.table.headers.map((h) => (
+                          <th scope="col">{h}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {sec.table.rows.map((row) => (
+                        <tr
+                          class={
+                            row.tone === 'good'
+                              ? 'bg-[#ECFDF3]/40'
+                              : row.tone === 'warn'
+                                ? 'bg-[#FEF2F2]/40'
+                                : ''
+                          }
+                        >
+                          {row.cells.map((cell, ci) =>
+                            ci === 0 ? (
+                              <th scope="row" class="font-semibold text-[#1C1C1C] text-[13px]">
+                                {cell}
+                              </th>
+                            ) : (
+                              <td class="text-[13px] text-[#333333] tabular-mono break-words">{cell}</td>
+                            )
+                          )}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
+            {sec.callout && (
+              <div
+                class={`rounded-[4px] border-l-4 px-3.5 py-3 space-y-1 text-[13px] leading-relaxed ${
+                  sec.callout.tone === 'warn'
+                    ? 'border-[#C32022] bg-[#FEF2F2] text-[#7F1D1D]'
+                    : 'border-[#004370] bg-[#EFF6FF] text-[#1E3A5F]'
+                }`}
+              >
+                <p class="font-bold">{sec.callout.title}</p>
+                <p>{sec.callout.body}</p>
+              </div>
+            )}
+
+            {sec.ctaLinks && sec.ctaLinks.length > 0 && (
+              <div class="pt-1 flex flex-wrap gap-2">
+                {sec.ctaLinks.map((lnk) => (
+                  <a
+                    href={getLocalizedPath(locale, lnk.routeKey)}
+                    class="inline-flex items-center gap-1 px-3 py-1.5 rounded-[3px] border border-[#0B75B1] bg-white hover:bg-[#EFF6FF] text-[#0B75B1] text-[12px] font-bold transition-colors"
+                  >
+                    <span>{lnk.label}</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                ))}
+              </div>
+            )}
+          </section>
+        ))}
+
+        <FaqSection heading={labels.faqTitle} faqs={item.faqs} sectionId="guide-faq" />
+
+        <section class="cf-panel p-4 sm:p-5 space-y-3">
+          <h2 class="text-[16px] font-bold text-[#1C1C1C] border-b border-[#EEEEEE] pb-2">
+            {labels.relatedTitle}
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {otherGuides.map((og) => {
+              const other = og[locale];
+              return (
+                <a
+                  href={getLocalizedPath(locale, og.routeKey)}
+                  class="block border border-[#E5E7EB] hover:border-[#0B75B1] rounded-[4px] p-3 bg-[#FAFBFC] space-y-1 transition-colors"
+                >
+                  <span class="text-[11px] font-bold uppercase text-[#004370]">{other.category}</span>
+                  <p class="text-[14px] font-bold text-[#1C1C1C] leading-snug">{other.h1}</p>
+                </a>
+              );
+            })}
+          </div>
+        </section>
+
+        <EeatFooterBlock locale={locale} lastVerified={guide.updatedAt} />
+      </article>
+
+      <aside class="space-y-4 lg:sticky lg:top-[58px]">
+        <nav aria-label={labels.tocTitle} class="cf-panel p-4 space-y-2">
+          <p class="text-[12px] font-bold uppercase tracking-wider text-[#1C1C1C] border-b border-[#EEEEEE] pb-2">
+            {labels.tocTitle}
+          </p>
+          <ol class="space-y-1.5 text-[13px]">
+            {item.sections.map((sec) => (
+              <li>
+                <a href={`#${sec.id}`} class="text-[#0B75B1] hover:underline block leading-snug">
+                  {sec.heading}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a href="#guide-faq" class="text-[#0B75B1] hover:underline block leading-snug">
+                {labels.faqTitle}
+              </a>
+            </li>
+          </ol>
+        </nav>
+
+        <section class="cf-panel p-4 space-y-3 border-t-[3px] border-t-[#0E8A38]">
+          <p class="text-[12px] font-bold uppercase tracking-wider text-[#1C1C1C] border-b border-[#EEEEEE] pb-2">
+            {labels.codesTitle}
+          </p>
+          <div class="divide-y divide-[#EEEEEE]">
+            {brokers.map((b) => (
+              <div class="py-2.5 first:pt-0 last:pb-0 space-y-1.5">
+                <div class="flex items-center justify-between gap-2 text-[13px]">
+                  <a
+                    href={getLocalizedPath(locale, b.routeKey)}
+                    class="font-bold text-[#004370] hover:underline"
+                  >
+                    {b.name}
+                  </a>
+                  <span class="text-[12px] font-bold text-[#16803C] tabular-mono">
+                    XAU ${b.xauRebatePerLot.toFixed(2)}/lot
+                  </span>
+                </div>
+                <div class="flex items-center justify-between gap-1.5 bg-[#F8FAFC] border border-[#E5E7EB] rounded-[3px] px-2 py-1">
+                  <code class="text-[12px] font-bold text-[#1C1C1C] tabular-mono">{b.ibCode}</code>
+                  <button
+                    type="button"
+                    data-guide-copy={b.ibCode}
+                    data-copy-label={labels.copy}
+                    data-copied-label={labels.copied}
+                    class="px-2 py-0.5 rounded-[2px] bg-[#004370] hover:bg-[#003153] text-white text-[11px] font-semibold cursor-pointer"
+                  >
+                    {labels.copy}
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+          <a
+            href={getLocalizedPath(locale, 'compare')}
+            class="block w-full text-center py-2 px-3 rounded-[3px] bg-[#0E8A38] hover:bg-[#0B722E] text-white text-[12px] font-bold transition-colors"
+          >
+            {labels.compareBtn}
+          </a>
+        </section>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  document.querySelectorAll('[data-guide-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var code = btn.getAttribute('data-guide-copy') || '';
+      var copyLabel = btn.getAttribute('data-copy-label') || 'Copy';
+      var copiedLabel = btn.getAttribute('data-copied-label') || 'Copied';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).catch(function () {});
+      }
+      btn.textContent = copiedLabel;
+      setTimeout(function () {
+        btn.textContent = copyLabel;
+      }, 1500);
+    });
+  });
+</script>

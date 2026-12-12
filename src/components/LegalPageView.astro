@@ -1,0 +1,107 @@
+---
+import type { Locale } from '../data/schema';
+import { LEGAL_CONTENT, type LegalKey } from '../data/legal';
+import { getLocalizedPath } from '../i18n/config';
+import { NAV_LABELS } from '../i18n/nav';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageSchema from './PageSchema.astro';
+import AccountRegisterForm from './AccountRegisterForm.astro';
+
+interface Props {
+  locale: Locale;
+  legalKey: LegalKey;
+}
+
+const { locale, legalKey } = Astro.props;
+const nav = NAV_LABELS[locale];
+const spec = LEGAL_CONTENT[legalKey][locale];
+const homeHref = getLocalizedPath(locale, 'home');
+const pageHref = getLocalizedPath(locale, legalKey);
+const schemaKind = legalKey === 'about' ? 'about' : legalKey === 'contact' ? 'contact' : 'legal';
+
+const allLegalLinks: { key: LegalKey; label: string }[] = [
+  { key: 'about', label: nav.about },
+  { key: 'contact', label: nav.contact },
+  { key: 'risk-disclaimer', label: nav.riskDisclaimer },
+  { key: 'privacy', label: nav.privacy },
+  { key: 'terms', label: nav.terms },
+];
+---
+
+<BaseLayout title={spec.seoTitle} description={spec.metaDescription} routeKey={legalKey} locale={locale}>
+  <PageSchema
+    slot="head"
+    kind={schemaKind}
+    locale={locale}
+    routeKey={legalKey}
+    title={spec.seoTitle}
+    description={spec.metaDescription}
+    breadcrumbs={[{ name: spec.breadcrumb, href: pageHref }]}
+  />
+
+  <div class="max-w-[1140px] mx-auto px-4 py-4 sm:py-5">
+    <nav aria-label="Breadcrumb" class="text-[12px] text-[#5F5F5F] pb-2 mb-4 border-b border-[#E5E7EB]">
+      <ol class="flex items-center gap-1.5">
+        <li><a href={homeHref} class="text-[#0B75B1] hover:underline">{nav.home}</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="font-semibold text-[#1C1C1C]">{spec.breadcrumb}</li>
+      </ol>
+    </nav>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_300px] gap-6 items-start">
+      <article class="space-y-5 min-w-0">
+        <header class="cf-panel p-4 sm:p-5 space-y-2.5 border-t-[3px] border-t-[#004370]">
+          <h1 class="text-[22px] sm:text-[26px] font-bold text-[#1C1C1C] leading-tight">{spec.h1}</h1>
+          <p class="text-[12px] text-[#767676] tabular-mono">
+            {locale === 'vi' ? 'Cập nhật gần nhất: 2026-12-12' : 'Last Updated: 2026-12-12'} ·{' '}
+            <a href="mailto:support@rebatelab.org" class="text-[#0B75B1] hover:underline">support@rebatelab.org</a>
+          </p>
+          <p class="text-[14px] text-[#333333] leading-relaxed">{spec.intro}</p>
+        </header>
+
+        {spec.showContactForm && <AccountRegisterForm locale={locale} headingLevel="h2" />}
+
+        <div class="cf-panel p-4 sm:p-5 divide-y divide-[#EEEEEE]">
+          {spec.sections.map((sec) => (
+            <section class="py-4 first:pt-1 last:pb-1 space-y-2.5">
+              <h2 class="text-[17px] font-bold text-[#004370]">{sec.heading}</h2>
+              {sec.paragraphs.map((p) => (
+                <p class="text-[14px] text-[#333333] leading-relaxed">{p}</p>
+              ))}
+              {sec.bullets && sec.bullets.length > 0 && (
+                <ul class="list-disc list-inside space-y-1.5 text-[14px] text-[#333333] leading-relaxed">
+                  {sec.bullets.map((b) => (
+                    <li>{b}</li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))}
+        </div>
+      </article>
+
+      <aside class="cf-panel p-4 space-y-2.5 lg:sticky lg:top-[58px]">
+        <p class="text-[12px] font-bold uppercase tracking-wider text-[#1C1C1C] border-b border-[#EEEEEE] pb-2">
+          {nav.footerColLegal}
+        </p>
+        <ul class="space-y-1 text-[13px]">
+          {allLegalLinks.map((item) => (
+            <li>
+              <a
+                href={getLocalizedPath(locale, item.key)}
+                aria-current={item.key === legalKey ? 'page' : undefined}
+                class={`block px-2.5 py-1.5 rounded-[3px] transition-colors ${
+                  item.key === legalKey
+                    ? 'bg-[#004370] text-white font-semibold'
+                    : 'text-[#333333] hover:bg-[#F1F3F6] hover:text-[#0B75B1]'
+                }`}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

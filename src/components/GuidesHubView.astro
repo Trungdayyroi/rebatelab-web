@@ -1,0 +1,178 @@
+---
+import type { Locale } from '../data/schema';
+import { GUIDES } from '../data/guides';
+import { getAllBrokers } from '../i18n/brokers';
+import { getLocalizedPath } from '../i18n/config';
+import { NAV_LABELS } from '../i18n/nav';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageSchema from './PageSchema.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const nav = NAV_LABELS[locale];
+const brokers = getAllBrokers();
+const homeHref = getLocalizedPath(locale, 'home');
+const guidesHref = getLocalizedPath(locale, 'guides');
+
+const copy =
+  locale === 'vi'
+    ? {
+        title: 'Kiến Thức Backcom & Chi Phí Giao Dịch Forex | RebateLab',
+        desc: 'Cẩm nang thực chiến về backcom Forex, cách nhận diện link Markup giãn spread (SP43), phân tích hoàn phí Vàng XAU/USD và mẹo đổi DNS 1.1.1.1 vào sàn bị chặn.',
+        h1: 'Kiến Thức Backcom & Tối Ưu Chi Phí Giao Dịch Forex',
+        lead: 'Tổng hợp hướng dẫn thực tế, số liệu đối chiếu minh bạch về hoàn phí giao dịch, cách tránh bẫy giãn spread Markup và thao tác kỹ thuật an toàn trên Exness, XM và HFM.',
+        readArticle: 'Đọc hướng dẫn →',
+        sidebarBrokersTitle: 'Mã đối tác 0% Markup',
+        sidebarToolsTitle: 'Công cụ tính phí miễn phí',
+      }
+    : {
+        title: 'Forex Rebate Guides & Gold Trading Cost Analysis | RebateLab',
+        desc: 'Practical guides on forex cashback, spotting spread markup traps (SP43), comparing Gold XAU/USD costs on Exness, XM & HFM, and 1.1.1.1 DNS access.',
+        h1: 'Forex Rebate Guides & Execution Cost Research',
+        lead: 'Data-backed reference guides explaining how automated cashback works, how to spot hidden spread markup links, and how to optimize Gold XAU/USD trading costs across Exness, XM, and HFM.',
+        readArticle: 'Read guide →',
+        sidebarBrokersTitle: 'Verified 0% Markup Codes',
+        sidebarToolsTitle: 'Free Trading Calculators',
+      };
+---
+
+<BaseLayout title={copy.title} description={copy.desc} routeKey="guides" locale={locale}>
+  <PageSchema
+    slot="head"
+    kind="guides-hub"
+    locale={locale}
+    routeKey="guides"
+    title={copy.title}
+    description={copy.desc}
+    breadcrumbs={[{ name: nav.guides, href: guidesHref }]}
+  />
+
+  <div class="max-w-[1140px] mx-auto px-4 py-4 sm:py-5">
+    <nav aria-label="Breadcrumb" class="text-[12px] text-[#5F5F5F] pb-2 mb-4 border-b border-[#E5E7EB]">
+      <ol class="flex items-center gap-1.5">
+        <li><a href={homeHref} class="text-[#0B75B1] hover:underline">{nav.home}</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="font-semibold text-[#1C1C1C]">{nav.guides}</li>
+      </ol>
+    </nav>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_310px] gap-6 items-start">
+      <div class="space-y-5 min-w-0">
+        <header class="cf-panel p-4 sm:p-5 space-y-2.5 border-t-[3px] border-t-[#004370]">
+          <h1 class="text-[22px] sm:text-[26px] font-bold text-[#1C1C1C] leading-tight">{copy.h1}</h1>
+          <p class="text-[14px] text-[#5F5F5F] leading-relaxed">{copy.lead}</p>
+        </header>
+
+        <div class="space-y-4">
+          {GUIDES.map((g, idx) => {
+            const item = g[locale];
+            const href = getLocalizedPath(locale, g.routeKey);
+            return (
+              <article class="cf-panel p-4 sm:p-5 hover:border-[#0B75B1] transition-colors space-y-2.5">
+                <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
+                  <span class="px-2 py-0.5 rounded-[2px] bg-[#EFF6FF] text-[#004370] uppercase tracking-wide">
+                    {item.category}
+                  </span>
+                  <span class="text-[#767676] tabular-mono">{item.readTime}</span>
+                  <span class="text-[#CCCCCC]">·</span>
+                  <time datetime={g.updatedAt} class="text-[#767676] tabular-mono">
+                    {g.updatedAt}
+                  </time>
+                </div>
+
+                <h2 class="text-[18px] sm:text-[19px] font-bold text-[#1C1C1C] leading-snug">
+                  <a href={href} class="hover:text-[#0B75B1] transition-colors">
+                    {idx + 1}. {item.h1}
+                  </a>
+                </h2>
+
+                <p class="text-[14px] text-[#444444] leading-relaxed">{item.directAnswer}</p>
+
+                <ul class="space-y-1 pt-1">
+                  {item.summaryPoints.map((pt) => (
+                    <li class="flex items-start gap-2 text-[13px] text-[#333333]">
+                      <Icon name="check" class="w-4 h-4 text-[#16803C] shrink-0 mt-0.5" />
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div class="pt-2 border-t border-[#EEEEEE] flex items-center justify-between">
+                  <a href={href} class="text-[13px] font-bold text-[#0B75B1] hover:underline">
+                    {copy.readArticle}
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+
+      <aside class="space-y-4 lg:sticky lg:top-[58px]">
+        <section class="cf-panel p-4 space-y-3 border-t-[3px] border-t-[#0E8A38]">
+          <h2 class="text-[13px] font-bold uppercase tracking-wider text-[#1C1C1C] border-b border-[#EEEEEE] pb-2">
+            {copy.sidebarBrokersTitle}
+          </h2>
+          <ul class="divide-y divide-[#EEEEEE]">
+            {brokers.map((b) => (
+              <li class="py-2.5 first:pt-0 last:pb-0 flex items-center justify-between gap-2 text-[13px]">
+                <div class="min-w-0">
+                  <a
+                    href={getLocalizedPath(locale, b.routeKey)}
+                    class="font-bold text-[#004370] hover:text-[#0B75B1] hover:underline block"
+                  >
+                    {b.name}
+                  </a>
+                  <span class="text-[12px] text-[#16803C] font-semibold tabular-mono">
+                    XAU ${b.xauRebatePerLot.toFixed(2)}/lot
+                  </span>
+                </div>
+                <code class="px-2 py-0.5 rounded-[3px] bg-[#F1F3F6] border border-[#E5E7EB] text-[12px] font-bold text-[#1C1C1C] tabular-mono shrink-0">
+                  {b.ibCode}
+                </code>
+              </li>
+            ))}
+          </ul>
+          <a
+            href={getLocalizedPath(locale, 'compare')}
+            class="block w-full text-center py-2 px-3 rounded-[3px] bg-[#004370] hover:bg-[#003153] text-white text-[12px] font-bold transition-colors"
+          >
+            {nav.compare} Exness · XM · HFM →
+          </a>
+        </section>
+
+        <section class="cf-panel p-4 space-y-2.5">
+          <h2 class="text-[13px] font-bold uppercase tracking-wider text-[#1C1C1C] border-b border-[#EEEEEE] pb-2">
+            {copy.sidebarToolsTitle}
+          </h2>
+          <ul class="space-y-1.5 text-[13px]">
+            <li>
+              <a href={getLocalizedPath(locale, 'tool-rebate-calc')} class="text-[#0B75B1] hover:underline font-medium">
+                • {nav.toolRebateCalc}
+              </a>
+            </li>
+            <li>
+              <a href={getLocalizedPath(locale, 'tool-position-size')} class="text-[#0B75B1] hover:underline font-medium">
+                • {nav.toolPositionSize}
+              </a>
+            </li>
+            <li>
+              <a href={getLocalizedPath(locale, 'tool-market-hours')} class="text-[#0B75B1] hover:underline font-medium">
+                • {nav.toolMarketHours}
+              </a>
+            </li>
+            <li>
+              <a href={getLocalizedPath(locale, 'ib-transfer')} class="text-[#0B75B1] hover:underline font-medium">
+                • {nav.ibTransfer}
+              </a>
+            </li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

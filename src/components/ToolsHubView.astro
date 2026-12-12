@@ -1,0 +1,228 @@
+---
+import type { Locale, RouteKey } from '../data/schema';
+import { getAllBrokers } from '../i18n/brokers';
+import { getLocalizedPath } from '../i18n/config';
+import { NAV_LABELS } from '../i18n/nav';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageSchema from './PageSchema.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const nav = NAV_LABELS[locale];
+const brokers = getAllBrokers();
+const homeHref = getLocalizedPath(locale, 'home');
+const pageHref = getLocalizedPath(locale, 'tools');
+
+const copy =
+  locale === 'vi'
+    ? {
+        title: 'Công Cụ Forex Miễn Phí 2026: Tính Hoàn Phí & Lot Vàng',
+        desc: 'Bộ 3 công cụ miễn phí cho trader Việt: máy tính hoàn phí Exness/XM/HFM, tính lot Vàng XAU/USD chuẩn 1% rủi ro và đồng hồ 4 phiên Forex giờ Việt Nam.',
+        h1: 'Bộ Công Cụ Giao Dịch Forex & Vàng Miễn Phí (2026)',
+        sub: 'Tính nhanh tiền backcom hằng tháng trên Exness, XM, HFM, quy đổi khối lượng vào lệnh XAU/USD chuẩn quản lý vốn và theo dõi 4 phiên Á–Âu–Mỹ theo giờ Việt Nam.',
+        tools: [
+          {
+            key: 'tool-rebate-calc' as RouteKey,
+            icon: 'calculator' as const,
+            badge: 'Phổ biến nhất',
+            title: 'Máy Tính Hoàn Phí 3 Sàn (Exness · XM · HFM)',
+            desc: 'Nhập số lot Vàng XAU/USD mỗi tháng để xem ngay tiền hoàn thực nhận theo tháng, cả năm và chi phí ròng sau hoàn trên cả 3 sàn.',
+            cta: 'Mở máy tính hoàn phí →',
+          },
+          {
+            key: 'tool-position-size' as RouteKey,
+            icon: 'sliders' as const,
+            badge: 'Quản lý vốn 1–2%',
+            title: 'Tính Lot Vàng XAU/USD & Forex Chuẩn Rủi Ro',
+            desc: 'Nhập số dư tài khoản, % rủi ro chấp nhận và khoảng cách Stop Loss (pip) để ra ngay số lot chuẩn và tiền hoàn ước tính cho từng lệnh.',
+            cta: 'Mở công cụ tính lot →',
+          },
+          {
+            key: 'tool-market-hours' as RouteKey,
+            icon: 'clock' as const,
+            badge: 'Giờ Việt Nam UTC+7',
+            title: 'Đồng Hồ 4 Phiên Forex & Giờ Nghỉ Vàng',
+            desc: 'Theo dõi phiên Úc, Á, Âu, Mỹ theo giờ Việt Nam, khung giao thoa thanh khoản cao nhất 19:00–23:00 và giờ nghỉ Vàng 70 phút của XM.',
+            cta: 'Xem giờ giao dịch →',
+          },
+        ],
+        workflowTitle: 'Quy Trình 3 Bước Kết Hợp Công Cụ Trước Khi Vào Lệnh Vàng',
+        workflowSteps: [
+          {
+            title: 'Bước 1: Chọn khung giờ thanh khoản cao (Đồng hồ 4 phiên)',
+            body: 'Ưu tiên giao dịch XAU/USD trong khung giao thoa Phiên Âu – Phiên Mỹ (19:00–23:00 giờ Việt Nam) khi spread mỏng nhất và tránh khung nghỉ sáng 04:00–05:10 dễ giãn spread.',
+          },
+          {
+            title: 'Bước 2: Quy đổi số lot theo quy tắc 1%–2% (Tính lot Vàng)',
+            body: 'Trước mỗi lệnh, nhập số dư USD và khoảng cách Stop Loss (pip) để khóa cứng mức rủi ro. Với 1 lot Vàng chuẩn, mỗi 1 giá chạy ($1.00) tương ứng $100 nên tính đúng lot giúp tránh cháy tài khoản khi tin ra.',
+          },
+          {
+            title: 'Bước 3: Đối chiếu chi phí ròng & tiền hoàn (Máy tính hoàn phí)',
+            body: 'Kiểm tra tổng tiền backcom tích lũy hằng tháng trên Exness ($3.60/lot), XM ($5.85/lot) và HFM ($5.85/lot) để chọn đúng sàn phù hợp với tần suất giao dịch của bạn.',
+          },
+        ],
+        quickRatesTitle: 'Mức Hoàn Phí Vàng Tham Chiếu Đang Dùng Trong Công Cụ',
+        colBroker: 'Sàn',
+        colXau: 'Hoàn XAU/USD',
+        colMax: 'Tối đa (Up to)',
+        colCode: 'Mã đối tác',
+      }
+    : {
+        title: 'Free Forex Trading Tools 2026: Rebate & Gold Lot Sizing',
+        desc: 'Free tools for Exness, XM, and HFM traders: 3-broker forex rebate calculator, 1% risk Gold XAU/USD position size tool, and live 4-session market clock.',
+        h1: 'Free Forex & Gold (XAU/USD) Trading Tools',
+        sub: 'Estimate recurring cashback across Exness, XM, and HFM, calculate risk-adjusted lot sizes in seconds, and track global Sydney–Tokyo–London–New York sessions.',
+        tools: [
+          {
+            key: 'tool-rebate-calc' as RouteKey,
+            icon: 'calculator' as const,
+            badge: 'Most Used',
+            title: '3-Broker Rebate Calculator (Exness · XM · HFM)',
+            desc: 'Slide monthly XAU/USD volume to compare verified cashback per month, per year, and net effective spread cost across all 3 brokers.',
+            cta: 'Open Rebate Calculator →',
+          },
+          {
+            key: 'tool-position-size' as RouteKey,
+            icon: 'sliders' as const,
+            badge: '1–2% Risk Rule',
+            title: 'Gold (XAU/USD) & Forex Position Size Calculator',
+            desc: 'Enter account balance, risk percentage, and stop-loss pips to calculate exact lot sizing plus estimated rebate per trade.',
+            cta: 'Open Position Size Tool →',
+          },
+          {
+            key: 'tool-market-hours' as RouteKey,
+            icon: 'clock' as const,
+            badge: 'Live UTC & UTC+7',
+            title: '4-Session Forex Market Hours Clock',
+            desc: 'Track Sydney, Tokyo, London, and New York sessions live, pinpoint peak Gold liquidity overlaps, and check daily broker break windows.',
+            cta: 'Open Market Hours →',
+          },
+        ],
+        workflowTitle: '3-Step Pre-Trade Workflow for Lower Execution Costs',
+        workflowSteps: [
+          {
+            title: 'Step 1: Verify Liquidity & Rollover Windows (Market Hours)',
+            body: 'Focus Gold XAU/USD setups during the London–New York overlap (12:00–16:00 UTC) when spreads stay tightest, and avoid illiquid rollover windows around 21:00–22:10 UTC.',
+          },
+          {
+            title: 'Step 2: Lock Position Risk to 1%–2% (Position Size Calculator)',
+            body: 'Compute exact standard lots from your account equity and stop-loss distance before clicking buy or sell. Because 1 standard Gold lot equals $100 per $1.00 price move, disciplined sizing protects capital during high-impact macro releases.',
+          },
+          {
+            title: 'Step 3: Benchmark Net Spread Cost After Cashback (Rebate Calculator)',
+            body: 'Project monthly and annual cashback across Exness ($3.60/lot), XM ($5.85/lot), and HFM ($5.85/lot) on 100% original spreads to verify your lowest-cost broker setup.',
+          },
+        ],
+        quickRatesTitle: 'Verified Gold Rebate Baselines Built Into Our Calculators',
+        colBroker: 'Broker',
+        colXau: 'XAU/USD Rebate',
+        colMax: 'Max Rate',
+        colCode: 'Partner Code',
+      };
+---
+
+<BaseLayout title={copy.title} description={copy.desc} routeKey="tools" locale={locale}>
+  <PageSchema
+    slot="head"
+    kind="tools-hub"
+    locale={locale}
+    routeKey="tools"
+    title={copy.title}
+    description={copy.desc}
+    breadcrumbs={[{ name: nav.tools, href: pageHref }]}
+  />
+
+  <div class="max-w-[1140px] mx-auto px-4 py-4 sm:py-5 space-y-5">
+    <nav aria-label="Breadcrumb" class="text-[12px] text-[#5F5F5F] pb-2 border-b border-[#E5E7EB]">
+      <ol class="flex items-center gap-1.5">
+        <li><a href={homeHref} class="text-[#0B75B1] hover:underline">{nav.home}</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="font-semibold text-[#1C1C1C]">{nav.tools}</li>
+      </ol>
+    </nav>
+
+    <header class="cf-panel p-4 sm:p-5 space-y-2 border-t-[3px] border-t-[#004370]">
+      <h1 class="text-[22px] sm:text-[26px] font-bold text-[#1C1C1C] leading-tight">{copy.h1}</h1>
+      <p class="text-[14px] text-[#5F5F5F] leading-relaxed">{copy.sub}</p>
+    </header>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      {copy.tools.map((t) => (
+        <article class="cf-panel p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-[4px] bg-[#F1F3F6] border border-[#E5E7EB] text-[#004370]">
+                <Icon name={t.icon} class="w-4 h-4" />
+              </span>
+              <span class="px-2 py-0.5 rounded-[3px] bg-[#ECFDF3] border border-[#BBF7D0] text-[11px] font-semibold text-[#16803C]">
+                {t.badge}
+              </span>
+            </div>
+            <h2 class="text-[16px] font-bold text-[#1C1C1C] leading-snug">
+              <a href={getLocalizedPath(locale, t.key)} class="hover:text-[#0B75B1]">
+                {t.title}
+              </a>
+            </h2>
+            <p class="text-[13px] text-[#5F5F5F] leading-relaxed">{t.desc}</p>
+          </div>
+          <a href={getLocalizedPath(locale, t.key)} class="btn-cf-navy w-full py-2 px-3 text-[12px]">
+            {t.cta}
+          </a>
+        </article>
+      ))}
+    </div>
+
+    <section class="cf-panel p-4 sm:p-5 space-y-4">
+      <div class="cf-section-head">
+        <h2 class="text-[17px] sm:text-[19px] font-bold text-[#1C1C1C]">{copy.workflowTitle}</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        {copy.workflowSteps.map((step) => (
+          <div class="rounded-[4px] border border-[#E5E7EB] bg-[#F8FAFC] p-3.5 space-y-1.5">
+            <h3 class="text-[14px] font-bold text-[#004370]">{step.title}</h3>
+            <p class="text-[13px] text-[#444444] leading-relaxed">{step.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="cf-panel p-4 sm:p-5 space-y-3">
+      <div class="cf-section-head">
+        <h2 class="text-[16px] sm:text-[18px] font-bold text-[#1C1C1C]">{copy.quickRatesTitle}</h2>
+        <a href={getLocalizedPath(locale, 'compare')} class="text-[12px] font-semibold text-[#0B75B1] hover:underline">
+          {nav.compare} →
+        </a>
+      </div>
+      <div class="overflow-x-auto border border-[#E5E7EB] rounded-[4px]">
+        <table class="cf-table">
+          <thead>
+            <tr>
+              <th scope="col">{copy.colBroker}</th>
+              <th scope="col">{copy.colXau}</th>
+              <th scope="col">{copy.colMax}</th>
+              <th scope="col">{copy.colCode}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {brokers.map((b) => (
+              <tr>
+                <th scope="row" class="font-bold text-[#004370] text-[13px]">
+                  <a href={getLocalizedPath(locale, b.routeKey)} class="hover:underline">
+                    {b.name}
+                  </a>
+                </th>
+                <td class="tabular-mono font-bold text-[#16803C] text-[13px]">${b.xauRebatePerLot.toFixed(2)}/lot</td>
+                <td class="tabular-mono font-semibold text-[#1C1C1C] text-[13px]">${b.maxRebatePerLot.toFixed(2)}/lot</td>
+                <td class="tabular-mono font-bold text-[#1C1C1C] text-[13px]">{b.ibCode}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

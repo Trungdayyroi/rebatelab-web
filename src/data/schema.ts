@@ -65,6 +65,7 @@ export interface BrokerData {
   foundedYear: number;
   headquarters: LocalizedText;
   regulators: string[];
+  regulatorsShort: string;
   minDeposit: string;
   maxLeverage: string;
   platforms: string[];
@@ -81,6 +82,7 @@ export interface BrokerData {
   typicalXauSpreadUsd: number;
   noMarkupHighlight: boolean;
   noMarkupBadge: LocalizedText;
+  payoutShort: LocalizedText;
   payoutSchedule: LocalizedText;
   payoutWallet: LocalizedText;
   minWithdrawal: string;

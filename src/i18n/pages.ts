@@ -63,8 +63,8 @@ export const CORE_PAGES: Record<Locale, CorePagesContent> = {
       },
     ],
     compare: {
-      seoTitle: 'So Sánh Hoàn Phí Exness vs XM vs HFM 2026 (Chi Phí Ròng & 0% Markup)',
-      metaDescription: 'Đối chiếu trực diện hoàn phí 3 sàn Exness ($3.60/lot Vàng), XM ($5.85/lot), HFM ($5.85/lot 0% Markup): mức tối đa, giờ trả tự động, quy tắc lệnh loại trừ và cách chuyển IB.',
+      seoTitle: 'So Sánh Hoàn Phí Exness vs XM vs HFM 2026 (Spread Gốc 100%)',
+      metaDescription: 'So sánh hoàn phí Exness ($3.60/lot Vàng), XM ($5.85/lot) và HFM ($5.85/lot): mức hoàn tối đa, lịch trả tự động mỗi ngày, điều kiện lệnh và cách chuyển IB.',
       h1: 'So Sánh Hoàn Phí 3 Sàn Cốt Lõi: Exness vs XM vs HFM (2026)',
       directAnswer: 'Trên cùng tiêu chuẩn Spread gốc 0% Markup và trả tự động hằng ngày ($0 tối thiểu): XM và HFM đều hoàn $5.85/lot Vàng XAU/USD (HFM cam kết không dùng link giãn spread SP43), còn Exness hoàn $3.60/lot Vàng và tối đa $15.30/lot với thế mạnh nạp rút tức thì và không giới hạn thời gian giữ lệnh 3 phút.',
       matrixTitle: 'Bảng Đối Chiếu 12 Tiêu Chí Kỹ Thuật & Hoàn Phí',
@@ -93,8 +93,8 @@ export const CORE_PAGES: Record<Locale, CorePagesContent> = {
       ],
     },
     ibTransfer: {
-      seoTitle: 'Hướng Dẫn Chuyển IB Exness, XM, HFM Không Mất Tài Khoản (2026)',
-      metaDescription: 'Trung tâm hướng dẫn chuyển mã IB cho tài khoản đã mở trên Exness (i5fxfd7atc), XM (CHY2C) và HFM (30611541). Kèm mẫu email tiếng Anh copy 1 chạm & form kiểm tra ID.',
+      seoTitle: 'Hướng Dẫn Chuyển IB Exness, XM, HFM Giữ Nguyên Tài Khoản',
+      metaDescription: 'Hướng dẫn chuyển mã IB cho tài khoản đã mở trên Exness (i5fxfd7atc), XM (CHY2C) và HFM (30611541) kèm mẫu email tiếng Anh copy 1 chạm và form kiểm tra ID.',
       h1: 'Trung Tâm Hướng Dẫn Chuyển IB Tài Khoản Cũ — Exness, XM & HFM',
       directAnswer: 'Đã có tài khoản tại Exness, XM hoặc HFM vẫn có thể kích hoạt hoàn phí hằng ngày mà không ảnh hưởng lệnh đang mở hay lịch sử giao dịch: Exness gửi yêu cầu Partner Change, XM mở thêm tài khoản nhập mã CHY2C (2 phút), HFM cập nhật Partner ID 30611541 cho Ví myHF rồi mở tài khoản con mới.',
       quickSummaryTitle: 'Tóm Tắt Cơ Chế Đổi IB Của 3 Sàn',
@@ -145,7 +145,7 @@ export const CORE_PAGES: Record<Locale, CorePagesContent> = {
     ],
     compare: {
       seoTitle: 'Compare Forex Rebates 2026: Exness vs XM vs HFM (0% Markup)',
-      metaDescription: 'Side-by-side comparison of Exness ($3.60/lot Gold), XM ($5.85/lot), and HFM ($5.85/lot guaranteed 0% Markup): max rates, daily auto-payouts, exclusions, and IB transfer.',
+      metaDescription: 'Compare Exness ($3.60/lot Gold), XM ($5.85/lot), and HFM ($5.85/lot): max rates, automated daily broker payouts, trade exclusions, and IB transfer steps.',
       h1: 'Compare 3 Core Brokers: Exness vs XM vs HFM Rebates (2026)',
       directAnswer: 'All three brokers on RebateLab run on 0% Spread Markup with automated daily payouts ($0 min): XM and HFM both pay $5.85/lot on Gold XAU/USD (HFM strictly zero SP43 markup), while Exness pays $3.60/lot on Gold and up to $15.30/lot with instant withdrawals and no 3-minute holding restriction.',
       matrixTitle: '12-Point Execution & Rebate Comparison Matrix',
@@ -175,7 +175,7 @@ export const CORE_PAGES: Record<Locale, CorePagesContent> = {
     },
     ibTransfer: {
       seoTitle: 'Existing-Account IB Transfer Guide: Exness, XM & HFM (2026)',
-      metaDescription: 'Move an existing Exness (i5fxfd7atc), XM (CHY2C), or HFM (30611541) profile to automated daily rebates with 1-click English templates and account ID verification.',
+      metaDescription: 'Transfer an existing Exness (i5fxfd7atc), XM (CHY2C), or HFM (30611541) profile to automated daily rebates with 1-click email templates and ID check.',
       h1: 'Existing-Account IB Transfer Center — Exness, XM & HFM',
       directAnswer: 'Already trading on Exness, XM, or HFM? You can activate automated daily rebates without disturbing open positions: request a Partner Change on Exness, open an Additional Account with code CHY2C on XM (~2 min), or update your myHF Wallet Partner ID to 30611541 on HFM before opening a fresh trading account.',
       quickSummaryTitle: 'How Existing-Account Transfers Work Across All 3 Brokers',

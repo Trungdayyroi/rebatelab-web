@@ -59,7 +59,7 @@ const pageHref = getLocalizedPath(locale, 'ib-transfer');
       </div>
     </header>
 
-    <!-- Quick 3-Broker IB Transfer Summary Table -->
+    {/* Quick 3-Broker IB Transfer Summary Table */}
     <section class="cf-panel p-4 sm:p-5 space-y-3">
       <div class="cf-section-head">
         <h2 class="text-[17px] sm:text-[19px] font-bold text-[#1C1C1C]">{c.quickSummaryTitle}</h2>
@@ -105,7 +105,7 @@ const pageHref = getLocalizedPath(locale, 'ib-transfer');
       </div>
     </section>
 
-    <!-- Detailed Broker Transfer Cards + 1-Click English Templates -->
+    {/* Detailed Broker Transfer Cards + 1-Click English Templates */}
     <section class="space-y-4">
       <h2 class="text-[18px] font-bold text-[#1C1C1C] px-0.5">{c.cardsTitle}</h2>
       {brokers.map((b) => (
@@ -166,10 +166,10 @@ const pageHref = getLocalizedPath(locale, 'ib-transfer');
       ))}
     </section>
 
-    <!-- Zero-Lead-Loss Account Verification Form -->
+    {/* Zero-Lead-Loss Account Verification Form */}
     <AccountRegisterForm locale={locale} />
 
-    <!-- Transfer FAQs -->
+    {/* Transfer FAQs */}
     <FaqSection heading={c.faqTitle} faqs={c.faqs} sectionId="ib-faq" />
   </div>
 </BaseLayout>

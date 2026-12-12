@@ -8,9 +8,10 @@ interface Props {
   locale: Locale;
   defaultBroker?: 'Exness' | 'XM' | 'HFM';
   compact?: boolean;
+  headingLevel?: 'h2' | 'h3';
 }
 
-const { locale, defaultBroker = 'Exness', compact = false } = Astro.props;
+const { locale, defaultBroker = 'Exness', compact = false, headingLevel = 'h3' } = Astro.props;
 const t = FORM_STRINGS[locale];
 const brokerOptions: ('Exness' | 'XM' | 'HFM')[] = ['Exness', 'XM', 'HFM'];
 const formId = compact ? 'broker-verify-form' : 'account-verify-form';
@@ -33,9 +34,15 @@ const endpoint = customEndpoint || '/api/register';
   data-copy-manual={t.copyManualBtn}
 >
   <div class="space-y-1">
-    <h3 id={`${formId}-heading`} class="text-[16px] sm:text-[17px] font-bold text-[#004370]">
-      {t.heading}
-    </h3>
+    {headingLevel === 'h2' ? (
+      <h2 id={`${formId}-heading`} class="text-[16px] sm:text-[17px] font-bold text-[#004370]">
+        {t.heading}
+      </h2>
+    ) : (
+      <h3 id={`${formId}-heading`} class="text-[16px] sm:text-[17px] font-bold text-[#004370]">
+        {t.heading}
+      </h3>
+    )}
     <p class="text-[13px] text-[#5F5F5F] leading-relaxed">{t.sub}</p>
   </div>
 
@@ -138,7 +145,7 @@ const endpoint = customEndpoint || '/api/register';
       </p>
     </div>
 
-    <!-- Real Server-Confirmed Delivery Status (ONLY shown when API returns delivered: true) -->
+    {/* Real Server-Confirmed Delivery Status (ONLY shown when API returns delivered: true) */}
     <div
       data-delivered-box
       role="status"
@@ -149,7 +156,7 @@ const endpoint = customEndpoint || '/api/register';
       {t.deliveredMsg}
     </div>
 
-    <!-- Zero-Lead-Loss Mailto + 1-Tap Manual Copy Fallback (Shown whenever API is not configured or fails) -->
+    {/* Zero-Lead-Loss Mailto + 1-Tap Manual Copy Fallback (Shown whenever API is not configured or fails) */}
     <div
       data-fallback-box
       role="status"

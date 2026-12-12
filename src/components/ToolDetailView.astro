@@ -1,0 +1,201 @@
+---
+import type { Locale, RouteKey } from '../data/schema';
+import { getAllBrokers } from '../i18n/brokers';
+import { getLocalizedPath } from '../i18n/config';
+import { NAV_LABELS } from '../i18n/nav';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageSchema from './PageSchema.astro';
+import MultiBrokerCalculator from './MultiBrokerCalculator.astro';
+import PositionSizeCalculator from './PositionSizeCalculator.astro';
+import MarketHoursClock from './MarketHoursClock.astro';
+import FaqSection from './FaqSection.astro';
+
+interface Props {
+  locale: Locale;
+  toolKey: Extract<RouteKey, 'tool-rebate-calc' | 'tool-position-size' | 'tool-market-hours'>;
+}
+
+const { locale, toolKey } = Astro.props;
+const nav = NAV_LABELS[locale];
+const brokers = getAllBrokers();
+const homeHref = getLocalizedPath(locale, 'home');
+const toolsHref = getLocalizedPath(locale, 'tools');
+const currentHref = getLocalizedPath(locale, toolKey);
+
+const META = {
+  'tool-rebate-calc': {
+    vi: {
+      crumb: 'Tính hoàn phí 3 sàn',
+      title: 'Máy Tính Hoàn Phí Forex 2026: Tính Backcom Exness, XM, HFM',
+      desc: 'Công cụ tính hoàn phí Forex (backcom) tự động cho Exness ($3.60/lot Vàng), XM ($5.85/lot) và HFM ($5.85/lot). Xem tiền hoàn theo tháng, năm và chi phí ròng.',
+      h1: 'Máy Tính Hoàn Phí Forex 3 Sàn (Exness · XM · HFM)',
+      lead: 'Chọn khối lượng Vàng XAU/USD giao dịch mỗi tháng để so sánh trực tiếp số tiền backcom thực nhận và chi phí spread ròng giữa Exness ($3.60/lot), XM ($5.85/lot) và HFM ($5.85/lot).',
+      faqs: [
+        {
+          question: 'Đánh 10 lot Vàng XAU/USD mỗi tháng nhận lại bao nhiêu tiền hoàn phí?',
+          answer: 'Với 10 lot XAU/USD mỗi tháng trên spread gốc 100%, bạn nhận khoảng $36/tháng ($432/năm) ở Exness, $58.50/tháng ($702/năm) ở XM và $58.50/tháng ($702/năm) ở HFM.',
+        },
+        {
+          question: 'Đánh khối lượng nhỏ 0.01 lot hay 0.10 lot có được hoàn phí không?',
+          answer: 'Có. Tiền hoàn phí tính tỷ lệ chính xác theo từng 0.01 lot đóng lệnh (ví dụ 0.10 lot Vàng trên XM hoặc HFM hoàn $0.585) và vẫn tự động cộng mỗi ngày với mức tối thiểu $0.',
+        },
+      ],
+    },
+    en: {
+      crumb: 'Rebate Calculator',
+      title: 'Forex Rebate Calculator 2026: Exness, XM & HFM Cashback',
+      desc: 'Calculate monthly and annual Gold XAU/USD forex cashback across Exness ($3.60/lot), XM ($5.85/lot), and HFM ($5.85/lot) on 100% original broker spreads.',
+      h1: '3-Broker Forex Rebate Calculator (Exness · XM · HFM)',
+      lead: 'Adjust monthly XAU/USD volume below to compare verified daily cashback and net spread costs side-by-side across Exness ($3.60/lot), XM ($5.85/lot), and HFM ($5.85/lot).',
+      faqs: [
+        {
+          question: 'How much cashback do 10 lots of Gold (XAU/USD) per month generate?',
+          answer: 'At 10 standard lots/month on 100% original spreads, you earn approximately $36/mo ($432/yr) on Exness, $58.50/mo ($702/yr) on XM, and $58.50/mo ($702/yr) on HFM.',
+        },
+        {
+          question: 'Do micro lots (0.01 lot) qualify for forex rebates?',
+          answer: 'Yes. Rebates scale proportionally down to 0.01 lot (for example 0.10 lot XAU/USD earns $0.585 on XM or HFM) and credit daily with a $0 minimum threshold.',
+        },
+      ],
+    },
+  },
+  'tool-position-size': {
+    vi: {
+      crumb: 'Tính lot Vàng & Forex',
+      title: 'Tính Lot Vàng XAUUSD & Forex Chuẩn 1% Rủi Ro (Position Size)',
+      desc: 'Công cụ tính khối lượng vào lệnh Vàng XAU/USD và các cặp Forex theo quy tắc quản lý vốn 1%–2% tài khoản, kèm bảng tra nhanh cho vốn $500–$10,000.',
+      h1: 'Công Cụ Tính Lot Vàng XAU/USD & Forex Chuẩn 1–2% Rủi Ro',
+      lead: 'Kiểm soát chặt rủi ro trước khi vào lệnh: nhập số dư USD, mức cắt lỗ chấp nhận (1%–2%) và khoảng cách Stop Loss (pip) để tính ngay khối lượng lot chính xác nhất.',
+      faqs: [
+        {
+          question: '1 pip Vàng XAU/USD bằng bao nhiêu USD trên 1 lot tiêu chuẩn?',
+          answer: 'Trên hầu hết các sàn Forex (Exness, XM, HFM), 1 lot tiêu chuẩn XAU/USD tương ứng 100 ounce vàng: giá chạy 0.10 (1 pip) = $10, giá chạy 1.00 (10 pip / 1 giá) = $100. Với 0.01 lot, 1 giá tương đương $1.',
+        },
+        {
+          question: 'Tài khoản $1,000 đánh Vàng dừng lỗ 3 giá (30 pip) nên đi bao nhiêu lot?',
+          answer: 'Theo quy tắc rủi ro 1% ($10), công thức tính: $10 ÷ (30 pip × $10) = 0.033 lot → làm tròn xuống 0.03 lot để không vượt mức rủi ro cho phép.',
+        },
+      ],
+    },
+    en: {
+      crumb: 'Position Size Calculator',
+      title: 'Gold (XAU/USD) & Forex Position Size Calculator (1% Risk)',
+      desc: 'Calculate exact standard lot sizes for Gold XAU/USD and major FX pairs using your account balance, 1–2% risk limit, and stop-loss distance in pips.',
+      h1: 'Gold (XAU/USD) & Forex Position Size Calculator',
+      lead: 'Size every position cleanly before entry: enter account balance, risk percentage (0.5%–2%), and stop-loss pips to compute exact standard lots and per-trade cashback.',
+      faqs: [
+        {
+          question: 'How much is 1 pip of Gold (XAU/USD) worth per standard lot?',
+          answer: 'On Exness, XM, and HFM, 1 standard lot of XAU/USD equals 100 troy ounces: a 0.10 move (1 pip) equals $10, and a $1.00 price move equals $100. At 0.01 lot, a $1.00 move equals $1.',
+        },
+        {
+          question: 'What lot size fits a $1,000 balance with 1% risk and a 30-pip Gold stop loss?',
+          answer: 'Risking 1% ($10) over 30 pips ($3.00 move): $10 ÷ (30 × $10) = 0.033 lots, rounded down safely to 0.03 lots.',
+        },
+      ],
+    },
+  },
+  'tool-market-hours': {
+    vi: {
+      crumb: 'Giờ giao dịch Forex',
+      title: 'Giờ Giao Dịch Forex Giờ Việt Nam (UTC+7): 4 Phiên Á–Âu–Mỹ',
+      desc: 'Tra cứu đồng hồ 4 phiên Forex (Úc, Á, Âu, Mỹ) theo giờ Việt Nam UTC+7, khung giờ Vàng XAU/USD chạy mạnh 19:00–23:00 và lịch nghỉ sáng của Exness, XM, HFM.',
+      h1: 'Giờ Giao Dịch Forex Theo Giờ Việt Nam (UTC+7) — 4 Phiên Á–Âu–Mỹ',
+      lead: 'Thị trường Forex hoạt động liên tục 24/5 từ rạng sáng Thứ Hai tới rạng sáng Thứ Bảy theo giờ Việt Nam. Nắm rõ 4 phiên và khung giờ nghỉ Vàng giúp tránh giãn spread bất lợi.',
+      faqs: [
+        {
+          question: 'Khung giờ giao dịch Vàng XAU/USD đẹp nhất theo giờ Việt Nam là mấy giờ?',
+          answer: 'Thanh khoản lớn nhất và spread ổn định nhất rơi vào khung giao thoa Phiên Âu – Phiên Mỹ từ 19:00 đến 23:00 (giờ Việt Nam, lệch +1 giờ vào mùa đông).',
+        },
+        {
+          question: 'Giờ nghỉ Vàng mỗi ngày trên XM, Exness và HFM là khi nào?',
+          answer: 'Vàng XAU/USD tạm nghỉ giao dịch giao ngày quanh 04:00–05:00 sáng giờ Việt Nam (riêng XM nghỉ 70 phút từ 04:00–05:10). Trong 15 phút trước và sau giờ mở lại, spread thường giãn cao.',
+        },
+      ],
+    },
+    en: {
+      crumb: 'Forex Market Hours',
+      title: 'Forex Market Hours Clock (UTC & UTC+7): 4 Sessions & Gold',
+      desc: 'Live 4-session Forex clock (Sydney, Tokyo, London, New York) with peak Gold XAU/USD overlap windows and daily rollover break schedules for Exness, XM, and HFM.',
+      h1: 'Forex Market Hours Clock — 4 Global Sessions & Gold Schedule',
+      lead: 'Spot Forex trades 24 hours a day Monday through Friday across four overlapping financial hubs. Track active sessions live and avoid illiquid rollover spread spikes.',
+      faqs: [
+        {
+          question: 'When is the best window to trade Gold (XAU/USD)?',
+          answer: 'Peak volume and tightest spreads occur during the London–New York overlap (12:00–16:00 UTC / 19:00–23:00 UTC+7 during daylight saving time).',
+        },
+        {
+          question: 'When is the daily Gold market break on Exness, XM, and HFM?',
+          answer: 'Gold pauses daily around 21:00–22:00 UTC (04:00–05:00 UTC+7), with XM observing a 70-minute daily break. Spreads temporarily widen immediately around rollover.',
+        },
+      ],
+    },
+  },
+}[toolKey][locale];
+
+const otherTools = (['tool-rebate-calc', 'tool-position-size', 'tool-market-hours'] as const).filter(
+  (k) => k !== toolKey
+);
+---
+
+<BaseLayout title={META.title} description={META.desc} routeKey={toolKey} locale={locale}>
+  <PageSchema
+    slot="head"
+    kind="tool"
+    locale={locale}
+    routeKey={toolKey}
+    title={META.title}
+    description={META.desc}
+    appDescription={META.desc}
+    breadcrumbs={[
+      { name: nav.tools, href: toolsHref },
+      { name: META.crumb, href: currentHref },
+    ]}
+    faqs={META.faqs}
+  />
+
+  <div class="max-w-[1140px] mx-auto px-4 py-4 sm:py-5 space-y-5">
+    <nav aria-label="Breadcrumb" class="text-[12px] text-[#5F5F5F] pb-2 border-b border-[#E5E7EB]">
+      <ol class="flex flex-wrap items-center gap-1.5">
+        <li><a href={homeHref} class="text-[#0B75B1] hover:underline">{nav.home}</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href={toolsHref} class="text-[#0B75B1] hover:underline">{nav.tools}</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="font-semibold text-[#1C1C1C]">{META.crumb}</li>
+      </ol>
+    </nav>
+
+    <header class="cf-panel p-4 sm:p-5 space-y-2.5 border-t-[3px] border-t-[#004370]">
+      <h1 class="text-[22px] sm:text-[26px] font-bold text-[#1C1C1C] leading-tight">{META.h1}</h1>
+      <p class="text-[14px] text-[#5F5F5F] leading-relaxed">{META.lead}</p>
+    </header>
+
+    {toolKey === 'tool-rebate-calc' && <MultiBrokerCalculator brokers={brokers} locale={locale} />}
+    {toolKey === 'tool-position-size' && <PositionSizeCalculator locale={locale} />}
+    {toolKey === 'tool-market-hours' && <MarketHoursClock locale={locale} />}
+
+    <FaqSection
+      heading={locale === 'vi' ? 'Câu Hỏi Thường Gặp' : 'Frequently Asked Questions'}
+      faqs={META.faqs}
+      sectionId="tool-faq"
+    />
+
+    <section class="cf-panel p-4 flex flex-wrap items-center justify-between gap-3 bg-[#F8FAFC] text-[13px]">
+      <span class="font-bold text-[#1C1C1C]">
+        {locale === 'vi' ? 'Công cụ miễn phí khác:' : 'Other free tools:'}
+      </span>
+      <div class="flex flex-wrap items-center gap-3">
+        {otherTools.map((k) => (
+          <a href={getLocalizedPath(locale, k)} class="font-semibold text-[#0B75B1] hover:underline">
+            {k === 'tool-rebate-calc'
+              ? nav.toolRebateCalc
+              : k === 'tool-position-size'
+                ? nav.toolPositionSize
+                : nav.toolMarketHours}{' '}
+            →
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

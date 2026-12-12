@@ -74,7 +74,7 @@ const isActive = (k: RouteKey) => {
     {hreflangs.map((item) => (
       <link rel="alternate" hreflang={item.hreflang} href={item.href} />
     ))}
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
 
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={site.brandName} />
@@ -94,10 +94,8 @@ const isActive = (k: RouteKey) => {
     <slot name="head" />
   </head>
   <body class={`min-h-screen flex flex-col bg-white lg:bg-[#F5F6F8] text-[#333333] antialiased ${hasMobileStickyBar ? 'pb-16 lg:pb-0' : ''}`}>
-    <!-- 1. CafeF Market Reference Top Ticker -->
     <TopTicker locale={locale} />
 
-    <!-- 2. Flat Navy Finance Navigation Bar (#004370, 44px, 0px radius) -->
     <header class="sticky top-0 z-40 w-full bg-[#004370] text-white border-b border-[#003152]">
       <div class="max-w-[1140px] mx-auto px-4 h-[44px] flex items-center justify-between gap-3">
         <div class="flex items-center gap-4 min-w-0">
@@ -105,21 +103,22 @@ const isActive = (k: RouteKey) => {
             href={getLocalizedPath(locale, 'home')}
             class="inline-flex items-center gap-2 font-bold tracking-tight text-white shrink-0"
           >
-            <img
-              src="/favicon.svg"
-              alt="RebateLab logo"
-              width="22"
-              height="22"
-              loading="eager"
-              fetchpriority="high"
-              class="w-[22px] h-[22px] rounded-[3px]"
-            />
+            <span class="inline-flex items-center justify-center bg-white p-0.5 rounded-[3px] shrink-0 shadow-xs">
+              <img
+                src="/images/logo-mark.png"
+                alt="RebateLab logo"
+                width="24"
+                height="24"
+                loading="eager"
+                fetchpriority="high"
+                class="w-6 h-6 object-contain block"
+              />
+            </span>
             <span class="text-[15px] font-bold tracking-tight">
-              REBATELAB<span class="text-[#8CD99B] font-normal">.ORG</span>
+              REBATELAB<span class="text-[#FDE68A] font-normal">.ORG</span>
             </span>
           </a>
 
-          <!-- Desktop Single-Row Flat Category Bar -->
           <nav aria-label="Primary Navigation" class="hidden lg:flex items-center h-[44px] text-[12px] font-semibold uppercase tracking-[0.02em]">
             {navLinks.map((item) => (
               <a
@@ -127,7 +126,7 @@ const isActive = (k: RouteKey) => {
                 aria-current={isActive(item.key) ? 'page' : undefined}
                 class={`h-[44px] inline-flex items-center px-3 border-b-2 transition-colors whitespace-nowrap ${
                   isActive(item.key)
-                    ? 'bg-[#003152] text-white border-[#33A42E]'
+                    ? 'bg-[#003152] text-white border-[#F5A623]'
                     : 'text-white/90 border-transparent hover:bg-[#003152]/70 hover:text-white'
                 }`}
               >
@@ -153,7 +152,6 @@ const isActive = (k: RouteKey) => {
         </div>
       </div>
 
-      {/* Mobile Clean Sub-Bar: Instant 1-Tap Access to 3 Brokers + Compare + IB Transfer (Zero overlap) */}
       <nav
         aria-label="Quick Mobile Links"
         class="lg:hidden bg-[#003152] border-t border-white/10 px-4 h-[34px] flex items-center gap-2 overflow-x-auto whitespace-nowrap text-[12px] font-semibold"
@@ -191,7 +189,6 @@ const isActive = (k: RouteKey) => {
         </a>
       </nav>
 
-      <!-- Clean Mobile Drawer (No overlays/popups blocking fold) -->
       <nav
         id="cf-mobile-drawer"
         aria-label="Mobile Navigation"
@@ -221,19 +218,24 @@ const isActive = (k: RouteKey) => {
       </nav>
     </header>
 
-    <!-- 3. Main Content Area -->
     <main class="flex-1 w-full">
       <slot />
     </main>
 
-    <!-- 4. Compact 3-Column CafeF Finance Footer (#F1F3F6) -->
     <footer class="w-full bg-[#F1F3F6] border-t border-[#D6D8DB] text-[#5F5F5F] mt-10">
       <div class="max-w-[1140px] mx-auto px-4 py-8 space-y-6">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-6 text-[13px]">
           <div class="md:col-span-4 space-y-2">
-            <p class="font-bold text-[15px] text-[#004370] tracking-tight">
-              REBATELAB.ORG
-            </p>
+            <div class="flex items-center gap-2">
+              <img
+                src="/images/logo-mark.png"
+                alt="RebateLab"
+                width="24"
+                height="24"
+                class="w-6 h-6 rounded-[3px] border border-[#D6D8DB] bg-white p-0.5"
+              />
+              <p class="font-bold text-[15px] text-[#004370] tracking-tight">REBATELAB.ORG</p>
+            </div>
             <p class="text-[13px] leading-relaxed text-[#5F5F5F]">
               {ui.footerIndependentNote}
             </p>
@@ -252,9 +254,9 @@ const isActive = (k: RouteKey) => {
           <div class="md:col-span-2 space-y-2">
             <p class="text-[12px] font-bold uppercase tracking-wider text-[#1C1C1C]">{nav.footerColBrokers}</p>
             <ul class="space-y-1.5">
-              <li><a href={getLocalizedPath(locale, 'broker-exness')} class="hover:text-[#0B75B1]">Exness ($3.60/lot)</a></li>
-              <li><a href={getLocalizedPath(locale, 'broker-xm')} class="hover:text-[#0B75B1]">XM ($5.85/lot)</a></li>
-              <li><a href={getLocalizedPath(locale, 'broker-hfm')} class="hover:text-[#0B75B1]">HFM ($5.85/lot)</a></li>
+              <li><a href={getLocalizedPath(locale, 'broker-exness')} class="hover:text-[#0B75B1]">{locale === 'vi' ? 'Backcom Exness ($3.60)' : 'Exness Rebates ($3.60)'}</a></li>
+              <li><a href={getLocalizedPath(locale, 'broker-xm')} class="hover:text-[#0B75B1]">{locale === 'vi' ? 'Backcom XM ($5.85)' : 'XM Rebates ($5.85)'}</a></li>
+              <li><a href={getLocalizedPath(locale, 'broker-hfm')} class="hover:text-[#0B75B1]">{locale === 'vi' ? 'Backcom HFM ($5.85)' : 'HFM Rebates ($5.85)'}</a></li>
               <li><a href={getLocalizedPath(locale, 'compare')} class="hover:text-[#0B75B1] font-medium text-[#0B75B1]">{nav.compare}</a></li>
             </ul>
           </div>

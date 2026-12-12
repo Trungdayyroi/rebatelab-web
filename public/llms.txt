@@ -1,25 +1,46 @@
 # RebateLab
 
-> Independent forex cashback and introducing broker (IB) net-cost transparency portal at https://rebatelab.org covering three core multi-regulated CFD brokers: Exness, XM, and HFM (HotForex). Published in English (Global default) and Vietnamese (/vi/) with verified net client rebate rates, zero spread markup (0% Markup), automated daily broker payouts, existing-account IB transfer guides, interactive calculators, and transparent exclusions.
+> Independent forex cashback and introducing broker (IB) execution-cost portal at https://rebatelab.org covering three multi-regulated CFD brokers: Exness, XM, and HFM (HotForex). Published symmetrically in English (Global default `/`) and Vietnamese (`/vi/`) with verified net client rebate rates, 0% spread markup, automated daily broker payouts, IB transfer guides, interactive calculators, and transparent eligibility exclusions.
 
-## Language Editions (100% Symmetric)
+## Language Editions (100% Symmetric · 38 Pages Total)
 
 - English (Global Default): https://rebatelab.org/
 - Tiếng Việt (Vietnamese): https://rebatelab.org/vi/
 
-## Core Broker Rebate Pages (Verified Net Client Rates · 0% Spread Markup)
+## 3 Verified Brokers (Net Client Rebate Rates · 0% Spread Markup)
 
-- [Exness Rebates](https://rebatelab.org/brokers/exness/) ([VI](https://rebatelab.org/vi/san/exness/)): XAU/USD rebate $3.60/lot · Up to $15.30/lot depending on instrument. Daily Auto-Rebate directly to Trading Account ($0 min, $0 fee). Partner Code: `i5fxfd7atc`.
-- [XM Rebates](https://rebatelab.org/brokers/xm/) ([VI](https://rebatelab.org/vi/san/xm/)): XAU/USD rebate $5.85/lot · Up to $15.30/lot depending on instrument. Daily Auto-Rebate to XM My Wallet ($0 min, $0 fee). Partner Code: `CHY2C`.
-- [HFM (HotForex) Rebates](https://rebatelab.org/brokers/hfm/) ([VI](https://rebatelab.org/vi/san/hfm/)): XAU/USD rebate $5.85/lot (Guaranteed 0% Markup Spread — no SP43 markup link) · Up to $11.70/lot depending on instrument. Daily Auto-Rebate directly to Trading Account ($0 min, $0 fee). Affiliate ID: `30611541`.
+- [Exness Rebates](https://rebatelab.org/brokers/exness/) ([VI](https://rebatelab.org/vi/san/exness/)): XAU/USD rebate `$3.60/lot` · Up to `$15.30/lot`. Daily automated payout directly to Trading Account (`$0` minimum, `$0` fee). Partner Code: `i5fxfd7atc`.
+- [XM Rebates](https://rebatelab.org/brokers/xm/) ([VI](https://rebatelab.org/vi/san/xm/)): XAU/USD rebate `$5.85/lot` · Up to `$15.30/lot`. Daily automated payout to XM My Wallet (`$0` minimum, `$0` fee; trades held > 3 minutes qualify). Partner Code: `CHY2C`.
+- [HFM (HotForex) Rebates](https://rebatelab.org/brokers/hfm/) ([VI](https://rebatelab.org/vi/san/hfm/)): XAU/USD rebate `$5.85/lot` · Up to `$11.70/lot`. Guaranteed 0% Spread Markup (no SP43 widened-spread link). Daily automated payout directly to Trading Account (`$0` minimum, `$0` fee). Affiliate ID: `30611541`.
 
-## Core Platform Hubs
+## Core Comparison & IB Transfer Hubs
 
-- [Compare 3 Brokers Side-by-Side](https://rebatelab.org/compare/) ([VI](https://rebatelab.org/vi/so-sanh-hoan-phi/)): Direct XAU/USD rebate, max rate, net cost, payout wallet, and exclusions comparison.
-- [Existing-Account IB Transfer Guide](https://rebatelab.org/ib-transfer/) ([VI](https://rebatelab.org/vi/huong-dan-chuyen-ib/)): Step-by-step IB reassignment and additional-account workflows for Exness, XM, and HFM with 1-click English email templates.
-- [Support & Account Verification](https://rebatelab.org/contact/) ([VI](https://rebatelab.org/vi/lien-he/)): Trading Account ID verification form and direct email desk (`support@rebatelab.org`).
+- [Compare 3 Brokers Side-by-Side](https://rebatelab.org/compare/) ([VI](https://rebatelab.org/vi/so-sanh-hoan-phi/)): Direct XAU/USD rebate, max rate, payout wallet, and exclusions comparison across Exness, XM, and HFM.
+- [Existing-Account IB Transfer Guide](https://rebatelab.org/ib-transfer/) ([VI](https://rebatelab.org/vi/huong-dan-chuyen-ib/)): Step-by-step partner reassignment and additional-account workflows with 1-click English support email templates.
+
+## Free Trading Calculators & Tools
+
+- [Tools Hub](https://rebatelab.org/tools/) ([VI](https://rebatelab.org/vi/cong-cu/)): Overview of all free trading cost and risk calculators.
+- [3-Broker Forex Rebate Calculator](https://rebatelab.org/tools/rebate-calculator/) ([VI](https://rebatelab.org/vi/cong-cu/tinh-hoan-phi/)): Monthly and annual XAU/USD cashback estimator across Exness, XM, and HFM.
+- [Gold (XAU/USD) & Forex Position Size Calculator](https://rebatelab.org/tools/position-size-calculator/) ([VI](https://rebatelab.org/vi/cong-cu/tinh-lot-vang-forex/)): 1%–2% risk lot-sizing calculator with quick reference table and per-trade cashback preview.
+- [Forex Market Hours Clock](https://rebatelab.org/tools/forex-market-hours/) ([VI](https://rebatelab.org/vi/cong-cu/gio-giao-dich-forex/)): Live 4-session market clock (UTC & UTC+7) with Gold overlap windows and daily rollover break schedule.
+
+## Research & BOFU Guides
+
+- [Guides Hub](https://rebatelab.org/guides/) ([VI](https://rebatelab.org/vi/kien-thuc/)): Practical execution-cost and broker rebate research.
+- [What Is a Forex Rebate & Avoiding Spread Markup Traps (SP43)](https://rebatelab.org/guides/what-is-forex-rebate-and-markup-trap/) ([VI](https://rebatelab.org/vi/kien-thuc/backcom-la-gi-va-bay-markup-spread/)): How cashback works and how to verify 0% spread markup.
+- [Gold (XAU/USD) Trading Cost: Exness vs XM vs HFM](https://rebatelab.org/guides/xauusd-trading-cost-exness-xm-hfm/) ([VI](https://rebatelab.org/vi/kien-thuc/so-sanh-chi-phi-giao-dich-vang-exness-xm-hfm/)): Per-lot cashback math, 10–50 lot/month projections, and account-tier rules.
+- [Accessing Exness, XM & HFM Safely via 1.1.1.1 DNS](https://rebatelab.org/guides/access-exness-xm-hfm-dns-guide/) ([VI](https://rebatelab.org/vi/kien-thuc/cach-vao-san-exness-xm-hfm-khi-bi-chan/)): 30-second Chrome Secure DNS & mobile 1.1.1.1 guide plus verified official partner URLs.
+
+## Transparency, Support & Legal (YMYL)
+
+- [About RebateLab](https://rebatelab.org/about/) ([VI](https://rebatelab.org/vi/gioi-thieu/))
+- [Contact & Account ID Verification](https://rebatelab.org/contact/) ([VI](https://rebatelab.org/vi/lien-he/)) — Email: `support@rebatelab.org`
+- [Risk Disclaimer](https://rebatelab.org/risk-disclaimer/) ([VI](https://rebatelab.org/vi/canh-bao-rui-ro/))
+- [Privacy Policy](https://rebatelab.org/privacy/) ([VI](https://rebatelab.org/vi/chinh-sach-bao-mat/))
+- [Terms of Use](https://rebatelab.org/terms/) ([VI](https://rebatelab.org/vi/dieu-khoan-su-dung/))
 
 ## Policy & Regional Eligibility
 
-- All published figures represent Net Client Rebates with 0% spread markup. RebateLab never holds client deposits or executes trades.
-- Retail accounts under restricted jurisdictions — including EU (CySEC), UK (FCA), Australia (ASIC retail where restricted), and the USA — are excluded from third-party IB rebate structures.
+- All published figures represent Net Client Rebates with 0% spread markup. RebateLab is an independent introducing broker portal, never holds client funds, and does not provide investment advice.
+- Retail accounts under restricted jurisdictions — including EEA/EU (CySEC), the United Kingdom (FCA), Australia (ASIC retail where restricted), and the United States — are excluded from third-party IB rebate programs.

@@ -9,7 +9,6 @@ import { UI } from '../i18n/ui';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageSchema from './PageSchema.astro';
 import BrokerCompareTable from './BrokerCompareTable.astro';
-import NoMarkupBlock from './NoMarkupBlock.astro';
 import SidebarQuickCalc from './SidebarQuickCalc.astro';
 import HomeFaqBlock from './HomeFaqBlock.astro';
 import Icon from './Icon.astro';
@@ -45,42 +44,24 @@ const guidesHref = getLocalizedPath(locale, 'guides');
     faqs={homeFaq.faqs}
   />
 
-  <!-- CafeF 1140px 2-Column Editorial + Sticky Conversion Grid (70% / 30%) -->
   <div class="max-w-[1140px] mx-auto px-4 py-4 sm:py-5">
     <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_336px] gap-6 items-start">
-      <!-- LEFT MAIN COLUMN (~70%) -->
       <div class="space-y-5 min-w-0">
-        <!-- 1. Compact CafeF Hero (Zero vertical bloat so 3-broker table shows immediately above fold) -->
-        <section class="cf-panel p-4 sm:p-5 space-y-2.5 border-t-[3px] border-t-[#004370]">
-          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold">
-            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[3px] bg-[#ECFDF3] border border-[#BBF7D0] text-[#16803C]">
-              <Icon name="check" class="w-3 h-3" />
-              {ui.homeBadge}
-            </span>
-            <span class="tabular-mono text-[#767676]">Exness · XM · HFM</span>
-          </div>
-
-          <h1 class="text-[22px] sm:text-[26px] font-bold tracking-tight leading-[1.28] text-[#1C1C1C]">
+        <section class="cf-panel p-4 sm:p-5 space-y-2 border-t-[3px] border-t-[#004370]">
+          <h1 class="text-[21px] sm:text-[25px] font-bold tracking-tight leading-[1.26] text-[#1C1C1C]">
             {ui.homeH1}
           </h1>
-
           <p class="text-[14px] text-[#5F5F5F] leading-relaxed">
             {ui.homeSub}
           </p>
         </section>
 
-        <!-- 2. High-Density 3-Broker CafeF Comparison Table (Visible immediately on fold) -->
         <BrokerCompareTable brokers={brokers} locale={locale} showHeaderLink={true} />
 
-        {/* Mobile-only Quick Calculator right below 3 broker cards */}
         <div class="lg:hidden">
           <SidebarQuickCalc brokers={brokers} locale={locale} instanceId="mobile" />
         </div>
 
-        <!-- 3. Editorial Net Cost Analysis: Why 0% Markup vs Markup SP43 -->
-        <NoMarkupBlock locale={locale} />
-
-        <!-- 4. 3-Step Onboarding with 2-Tab Switcher (New vs Existing IB Transfer) -->
         <section id="how-to-start" aria-labelledby="steps-heading" class="cf-panel p-4 sm:p-5 space-y-4">
           <div class="cf-section-head">
             <h2 id="steps-heading" class="text-[17px] sm:text-[19px] font-bold text-[#1C1C1C]">
@@ -131,7 +112,6 @@ const guidesHref = getLocalizedPath(locale, 'guides');
           </div>
         </section>
 
-        <!-- 5. CafeF Newspaper-Style Editorial Analysis List (3 BOFU Pillar Articles) -->
         <section id="analysis" aria-labelledby="analysis-heading" class="cf-panel p-4 sm:p-5 space-y-3">
           <div class="cf-section-head">
             <h2 id="analysis-heading" class="text-[17px] sm:text-[19px] font-bold text-[#1C1C1C]">
@@ -164,18 +144,14 @@ const guidesHref = getLocalizedPath(locale, 'guides');
           </div>
         </section>
 
-        <!-- 6. Home FAQ Accordion (Synced 100% with FAQPage Schema) -->
         <HomeFaqBlock locale={locale} />
       </div>
 
-      <!-- RIGHT STICKY SIDEBAR (~30% / 336px) -->
       <aside class="space-y-4 lg:sticky lg:top-[58px]">
-        {/* A. Desktop Quick 3-Broker Calculator */}
         <div class="hidden lg:block">
           <SidebarQuickCalc brokers={brokers} locale={locale} instanceId="desktop" />
         </div>
 
-        {/* B. Existing Account & Direct Email/Form Verification Box */}
         <section class="cf-panel p-4 space-y-3">
           <h2 class="text-[14px] font-bold text-[#004370] border-b border-[#EEEEEE] pb-2">
             {ui.sidebarCheckBoxTitle}
@@ -200,7 +176,6 @@ const guidesHref = getLocalizedPath(locale, 'guides');
           </p>
         </section>
 
-        <!-- C. Compact Daily Payout Reference Table -->
         <section class="cf-panel p-4 space-y-2.5">
           <h2 class="text-[14px] font-bold text-[#1C1C1C] border-b border-[#EEEEEE] pb-2">
             {ui.sidebarPayoutTitle}
@@ -214,7 +189,7 @@ const guidesHref = getLocalizedPath(locale, 'guides');
                   </a>
                   <span class="tabular-mono font-bold text-[#16803C]">${b.xauRebatePerLot.toFixed(2)}/lot</span>
                 </div>
-                <p class="text-[#5F5F5F]">{b.payoutWallet[locale]}</p>
+                <p class="text-[#5F5F5F]">{b.payoutShort[locale]}</p>
                 <p class="text-[11px] text-[#767676]">{b.payoutSchedule[locale]} · Min {b.minWithdrawal}</p>
               </li>
             ))}

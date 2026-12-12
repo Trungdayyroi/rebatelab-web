@@ -10,6 +10,7 @@
     "en": "Global Entities (HF Markets SV / Seychelles / FSCA)"
   },
   "regulators": ["FSA (Seychelles)", "FSCA (South Africa)", "DFSA (Dubai)", "CMA (Kenya)", "FCA (UK)", "CySEC"],
+  "regulatorsShort": "FSA · FSCA · DFSA",
   "minDeposit": "$0",
   "maxLeverage": "1:2000",
   "platforms": ["MT4", "MT5", "HFM App", "WebTerminal"],
@@ -23,56 +24,60 @@
   "typicalXauSpreadUsd": 24.0,
   "noMarkupHighlight": true,
   "noMarkupBadge": {
-    "vi": "Cam kết 0% Markup Spread (Không giãn SP43)",
-    "en": "Guaranteed 0% Spread Markup (No SP43)"
+    "vi": "Spread gốc 100%",
+    "en": "100% Original Spread"
+  },
+  "payoutShort": {
+    "vi": "TK giao dịch · Hằng ngày",
+    "en": "Trading Account · Daily"
   },
   "payoutSchedule": {
     "vi": "Hằng ngày · Buổi sáng (UTC+7)",
     "en": "Daily · Morning (UTC+7)"
   },
   "payoutWallet": {
-    "vi": "Trực tiếp vào Tài khoản giao dịch HFM (Auto Rebate)",
-    "en": "Directly to HFM Trading Account (Auto Rebate)"
+    "vi": "Trực tiếp vào Tài khoản giao dịch HFM",
+    "en": "Directly to HFM Trading Account"
   },
   "minWithdrawal": "$0",
   "withdrawalFee": "$0",
   "accountTiers": [
     {
       "name": "Premium",
-      "spreadInfo": { "vi": "Spread gốc từ 1.2 pip (0% Markup)", "en": "Original spread from 1.2 pips (0% Markup)" },
+      "spreadInfo": { "vi": "Từ 1.2 pip (spread gốc sàn)", "en": "From 1.2 pips (original spread)" },
       "commissionInfo": { "vi": "$0", "en": "$0" },
-      "xauRebateLabel": { "vi": "$5.85 / lot (Vàng XAU · No-Markup)", "en": "$5.85 / lot (XAU/USD · No-Markup)" },
+      "xauRebateLabel": { "vi": "$5.85 / lot (Vàng XAU)", "en": "$5.85 / lot (XAU/USD)" },
       "calcXauRatePerLot": 5.85,
       "typicalCostUsdPerLot": 24.0,
       "eligible": true,
       "note": {
-        "vi": "Nạp tối thiểu $0, giữ nguyên spread gốc HFM — không dùng link cộng phí SP43.",
-        "en": "$0 min deposit on original HFM spreads — zero SP43 markup inflation."
+        "vi": "Nạp tối thiểu $0, giữ nguyên spread gốc của sàn HFM không cộng phí ẩn.",
+        "en": "$0 min deposit on original HFM spreads with zero added markup."
       }
     },
     {
       "name": "Zero",
       "spreadInfo": { "vi": "Từ 0.0 pip", "en": "From 0.0 pips" },
       "commissionInfo": { "vi": "$3/chiều FX ($6/lot)", "en": "$3/side FX ($6/lot RT)" },
-      "xauRebateLabel": { "vi": "Tới $5.85 / lot Vàng (0% Markup)", "en": "Up to $5.85 / lot Gold (0% Markup)" },
+      "xauRebateLabel": { "vi": "Tới $5.85 / lot Vàng", "en": "Up to $5.85 / lot Gold" },
       "calcXauRatePerLot": 5.85,
       "typicalCostUsdPerLot": 16.0,
       "eligible": true,
       "note": {
-        "vi": "Tối ưu cho scalping Vàng & Forex: spread sát 0 kết hợp hoàn phí sạch không giãn spread.",
-        "en": "Ideal for Gold & FX scalpers combining raw spreads with clean no-markup rebates."
+        "vi": "Tối ưu cho scalping Vàng & Forex: spread sát 0 kết hợp hoàn phí đều hằng ngày.",
+        "en": "Ideal for Gold & FX scalpers combining tight spreads with daily rebates."
       }
     },
     {
       "name": "Pro",
-      "spreadInfo": { "vi": "Từ 0.5 pip (nạp tối thiểu $100)", "en": "From 0.5 pips ($100 min deposit)" },
+      "spreadInfo": { "vi": "Từ 0.5 pip (nạp min $100)", "en": "From 0.5 pips ($100 min deposit)" },
       "commissionInfo": { "vi": "$0", "en": "$0" },
-      "xauRebateLabel": { "vi": "Theo biểu phí Pro (0% Markup)", "en": "Pro schedule (0% Markup)" },
+      "xauRebateLabel": { "vi": "Theo biểu phí Pro", "en": "Pro schedule" },
       "calcXauRatePerLot": 3.2,
       "typicalCostUsdPerLot": 15.0,
       "eligible": true,
       "note": {
-        "vi": "Spread thấp không tính commission riêng, cân bằng tốt chi phí ròng.",
+        "vi": "Spread thấp không tính phí commission riêng, tối ưu chi phí ròng.",
         "en": "Tighter spreads with zero separate commission for balanced net costs."
       }
     },
@@ -85,7 +90,7 @@
       "typicalCostUsdPerLot": 0.24,
       "eligible": true,
       "note": {
-        "vi": "Nạp tối thiểu $0, phù hợp người mới hoặc chạy EA quản lý vốn nhỏ.",
+        "vi": "Nạp tối thiểu $0, phù hợp người mới hoặc chạy EA vốn nhỏ.",
         "en": "$0 min deposit, suitable for beginners or low-capital EA testing."
       }
     }
@@ -106,23 +111,23 @@
   },
   "eligibleRules": {
     "vi": [
-      "Tài khoản Premium, Zero, Pro hoặc Cent đăng ký dưới Affiliate ID 30611541 (Link gốc 0% Markup)",
+      "Tài khoản Premium, Zero, Pro hoặc Cent đăng ký dưới Affiliate ID 30611541",
       "Hoàn phí trả thẳng vào tài khoản giao dịch mỗi sáng (UTC+7), mức rút tối thiểu $0",
-      "Khách hàng cũ đã cập nhật Partner ID 30611541 cho Ví myHF và mở tài khoản giao dịch mới trong ví",
+      "Khách hàng cũ đã cập nhật Partner ID 30611541 cho Ví myHF và mở tài khoản giao dịch mới",
       "Tính hoàn cho cả lệnh đóng có lãi và lệnh đóng cắt lỗ hợp lệ"
     ],
     "en": [
-      "Premium, Zero, Pro, or Cent accounts registered under Affiliate ID 30611541 (0% Markup link)",
+      "Premium, Zero, Pro, or Cent accounts registered under Affiliate ID 30611541",
       "Cashback credited directly to your trading account every morning (UTC+7), $0 min payout",
-      "Existing clients who updated their myHF Wallet Partner ID to 30611541 and opened a new trading account",
+      "Existing clients who updated their myHF Wallet Partner ID to 30611541 and opened a new account",
       "Eligible closed trades earn rebates regardless of profit or loss outcome"
     ]
   },
   "exclusionRules": {
     "vi": [
       "Lệnh giao dịch trên tài khoản MT4/MT5 cũ mở trước thời điểm cập nhật Partner ID 30611541 cho Ví myHF",
-      "Tài khoản Demo và khối lượng sử dụng tín dụng Bonus (tùy điều khoản chương trình Top-Up Bonus)",
-      "Các lệnh đóng quá ngắn dưới ngưỡng thời gian/pip tối thiểu hoặc hành vi churning theo quy định HFM",
+      "Tài khoản Demo và khối lượng sử dụng tín dụng Bonus (tùy điều khoản Top-Up Bonus)",
+      "Các lệnh đóng quá ngắn dưới ngưỡng thời gian/pip tối thiểu hoặc hành vi churning",
       "Tài khoản bán lẻ thuộc pháp nhân EU CySEC, UK FCA, USA và Canada"
     ],
     "en": [
@@ -134,13 +139,13 @@
   },
   "newAccountSteps": {
     "vi": [
-      "Mở cửa sổ ẩn danh và bấm link HFM chính chủ 0% Markup (hfm.com/sv/vn/?refid=30611541) — KHÔNG có mã chiến dịch giãn spread.",
-      "Điền thông tin đăng ký cổng myHF, kiểm tra mục Partner / Affiliate ID hiển thị đúng 30611541 và hoàn tất KYC.",
-      "Mở tài khoản live Premium, Zero, Pro hoặc Cent trong myHF, nạp tiền (từ $0 với Premium/Cent) và bắt đầu giao dịch.",
-      "Điền số tài khoản giao dịch vào Form kiểm tra ID bên dưới để RebateLab đối soát và xác nhận kích hoạt hoàn phí."
+      "Mở cửa sổ ẩn danh và bấm link đăng ký HFM chính chủ (hfm.com/sv/vn/?refid=30611541).",
+      "Điền thông tin cổng myHF, kiểm tra ô Affiliate / Partner ID hiển thị đúng 30611541 và hoàn tất KYC.",
+      "Mở tài khoản live Premium, Zero, Pro hoặc Cent trong myHF, nạp tiền (từ $0) và bắt đầu giao dịch.",
+      "Điền số tài khoản MT4/MT5 vào Form kiểm tra ID bên dưới để RebateLab xác nhận hoàn phí tự động."
     ],
     "en": [
-      "Open a private window and click our official 0% Markup HFM link (hfm.com/sv/en/?refid=30611541) — zero spread-markup campaign code.",
+      "Open a private window and click our official HFM link (hfm.com/sv/en/?refid=30611541).",
       "Complete myHF profile signup, verify Affiliate ID 30611541 is set, and pass identity verification (KYC).",
       "Open a Premium, Zero, Pro, or Cent live account inside myHF and fund your trading account.",
       "Submit your trading account ID in the verification form below so RebateLab confirms linkage under 30611541."
@@ -148,8 +153,8 @@
   },
   "existingAccountFlow": {
     "supported": {
-      "vi": "Hỗ trợ cập nhật Partner ID 30611541 cho Ví myHF (Set Partner ID) hoặc gửi email tới support@hfm.com, sau đó mở tài khoản MT4/MT5 mới trong ví và chuyển tiền nội bộ.",
-      "en": "Supported by updating Partner ID 30611541 on your myHF Wallet (or emailing support@hfm.com), then opening a new MT4/MT5 account inside the wallet and transferring funds internally."
+      "vi": "Chuyển IB HFM theo cơ chế Ví: cập nhật Partner ID 30611541 cho Ví myHF (để trống Campaign ID), sau đó mở tài khoản MT4/MT5 mới trong ví và chuyển tiền nội bộ.",
+      "en": "Supported by updating Partner ID 30611541 on your myHF Wallet (leaving Campaign ID blank), then opening a new MT4/MT5 account inside the wallet and transferring funds internally."
     },
     "channel": {
       "vi": "Cổng myHF (Đổi Đối Tác Ví) hoặc Email support@hfm.com",
@@ -158,46 +163,50 @@
     "supportEmail": "support@hfm.com",
     "steps": {
       "vi": [
-        "Đăng nhập cổng myHF (hoặc gửi email từ địa chỉ đăng ký myHF tới support@hfm.com theo mẫu sao chép bên dưới) để yêu cầu gắn Affiliate / Partner ID 30611541 cho Ví myHF.",
-        "Chờ HFM xác nhận cập nhật đối tác cho Ví myHF (lưu ý: chỉ cần nhập mã 30611541, để trống Campaign ID để giữ 0% Markup spread).",
-        "Sau khi ví đã gắn 30611541, tạo 1 tài khoản giao dịch MT4/MT5 mới ngay trong myHF và chuyển tiền nội bộ từ tài khoản cũ sang.",
-        "Gửi số tài khoản giao dịch mới vào Form kiểm tra ID bên dưới để RebateLab xác nhận đối soát hoàn phí hằng ngày."
+        "Đăng nhập cổng myHF (hoặc gửi email từ địa chỉ đăng ký myHF tới support@hfm.com theo mẫu bên dưới) yêu cầu gắn Affiliate ID 30611541 cho Ví myHF.",
+        "Chỉ nhập duy nhất Partner ID 30611541 và để trống mục Campaign ID để giữ nguyên 100% spread gốc.",
+        "Sau khi ví đã gắn 30611541, mở 1 tài khoản MT4/MT5 mới ngay trong myHF và chuyển tiền nội bộ từ tài khoản cũ sang.",
+        "Gửi số tài khoản giao dịch mới vào Form kiểm tra ID bên dưới để RebateLab xác nhận hoàn phí hằng ngày."
       ],
       "en": [
-        "Log in to myHF (or email support@hfm.com from your registered address using the 1-click template below) requesting Partner/Affiliate ID 30611541 for your myHF Wallet.",
-        "Wait for HFM confirmation (enter only Partner ID 30611541 — leave Campaign ID blank to preserve 0% Markup original spreads).",
+        "Log in to myHF (or email support@hfm.com from your registered address using the template below) requesting Partner ID 30611541 for your myHF Wallet.",
+        "Enter only Partner ID 30611541 and leave Campaign ID blank to preserve 100% original broker spreads.",
         "Once confirmed, open a new MT4/MT5 trading account inside myHF and transfer funds internally from your legacy account.",
         "Submit your new trading account ID in the verification form below so RebateLab confirms daily Auto Rebate tracking."
       ]
     },
     "emailSubject": "Request to Set Partner ID 30611541 for myHF Wallet",
-    "emailTemplate": "Dear HFM Support,\n\nPlease assign my myHF ID [YOUR_MYHF_ID] and wallet under Affiliate / Partner ID 30611541 (standard no-markup structure, no markup campaign).\n\nKind regards,\n[YOUR_FULL_NAME]",
+    "emailTemplate": "Dear HFM Support,\n\nPlease assign my myHF ID [YOUR_MYHF_ID] and wallet under Affiliate / Partner ID 30611541 (standard original-spread structure).\n\nKind regards,\n[YOUR_FULL_NAME]",
     "fallbackNote": {
-      "vi": "Cảnh báo quan trọng về Markup: Trên thị trường có các liên kết HFM gắn Campaign ID giãn spread (Markup 1 / SP43) khiến bạn bị tính spread cao hơn ngay khi vào lệnh. Khi gắn mã 30611541 tại RebateLab, tuyệt đối không điền thêm Campaign ID giãn spread — toàn bộ lệnh giữ spread gốc 100%.",
-      "en": "Important No-Markup Safeguard: Some third-party HFM links attach spread-markup Campaign IDs (Markup 1 / SP43) that widen your live trading spread to advertise higher rebates. Always use Partner ID 30611541 alone with zero markup campaign code so your raw HFM spreads remain untouched."
+      "vi": "Lưu ý quan trọng: Khi đổi đối tác cho Ví myHF, chỉ điền đúng Partner ID 30611541 (không nhập thêm Campaign ID) và bắt buộc mở tài khoản MT4/MT5 mới sau khi ví được duyệt để lệnh mới được tính hoàn phí.",
+      "en": "Important note: When updating your myHF Wallet, enter only Partner ID 30611541 (leave Campaign ID blank) and open a fresh MT4/MT5 account afterward so new trades track for daily cashback."
     }
   },
   "seo": {
     "vi": {
-      "title": "Backcom HFM 2026: Hoàn $5.85/Lot Vàng · 0% Markup Spread (Không SP43)",
-      "description": "Hoàn phí HFM (HotForex) cam kết 100% Spread gốc 0% Markup (không link giãn spread SP43): $5.85/lot Vàng XAU/USD, tối đa $11.70/lot, trả hằng ngày. Mã đối tác 30611541.",
-      "h1": "Backcom HFM (HotForex) 2026 — Hoàn $5.85/Lot Vàng · Cam Kết 0% Markup",
-      "directAnswer": "Hoàn phí HFM (HotForex) qua RebateLab (Affiliate ID 30611541) chi trả $5.85/lot cho Vàng XAU/USD và lên tới $11.70/lot tùy mã sản phẩm trên đường dẫn sạch 100% No-Markup (tuyệt đối không gắn mã giãn spread SP43). Tiền hoàn tự động trả mỗi buổi sáng (UTC+7) thẳng vào tài khoản giao dịch với mức rút tối thiểu $0.",
-      "overview": "HFM (trước đây là HotForex) hoạt động từ năm 2010 với đa dạng tài khoản Premium, Zero, Pro và Cent (nạp tối thiểu $0). Khác với các đường dẫn Markup 1 cộng thêm spread trên thị trường, mã 30611541 tại RebateLab bảo toàn 100% spread gốc của HFM để tối ưu chi phí giao dịch ròng thực tế."
+      "title": "Backcom HFM 2026: Hoàn Phí $5.85/Lot Vàng · Mã 30611541",
+      "description": "Backcom HFM (HotForex) tự động mỗi sáng về tài khoản giao dịch: hoàn $5.85/lot Vàng XAU/USD, tối đa $11.70/lot, spread gốc 100%. Chuyển IB mã 30611541.",
+      "h1": "Backcom HFM (HotForex) 2026 — Hoàn $5.85/Lot Vàng · Spread Gốc 100%",
+      "directAnswer": "Backcom HFM (HotForex) qua Affiliate ID 30611541 hoàn $5.85/lot Vàng XAU/USD và lên tới $11.70/lot tùy mã sản phẩm trên spread gốc 100% của sàn. Tiền hoàn trả tự động mỗi buổi sáng (UTC+7) thẳng vào tài khoản giao dịch MT4/MT5, rút tối thiểu $0, áp dụng cho cả lệnh thắng và lệnh thua.",
+      "overview": "HFM (trước đây là HotForex) hoạt động từ năm 2010 với cổng myHF và cơ chế Auto Rebate hằng ngày vào tài khoản giao dịch qua Affiliate ID 30611541."
     },
     "en": {
-      "title": "HFM (HotForex) Rebates 2026: $5.85/Lot Gold · Guaranteed 0% Markup",
-      "description": "Clean No-Markup HFM (HotForex) cashback — zero SP43 spread widening: $5.85/lot on Gold XAU/USD, up to $11.70/lot, daily auto-payout to trading account. Partner ID 30611541.",
-      "h1": "HFM (HotForex) Rebates 2026 — $5.85/Lot Gold · 0% Spread Markup",
-      "directAnswer": "HFM (formerly HotForex) rebates through RebateLab (Affiliate ID 30611541) pay $5.85/lot on Gold (XAU/USD) and up to $11.70/lot depending on instrument using a guaranteed 0% Markup link (no SP43 spread widening). Cashback credits automatically every morning (UTC+7) directly into your HFM trading account ($0 minimum, $0 fee).",
-      "overview": "Operating since 2010 under the myHF client portal, HFM offers Premium, Zero, Pro, and Cent accounts from $0 minimum deposit. Unlike spread-markup affiliate links that inflate execution costs, Affiliate ID 30611541 preserves 100% original HFM spreads for true net-cost savings."
+      "title": "HFM (HotForex) Rebates 2026: $5.85/Lot Gold · ID 30611541",
+      "description": "Automated daily HFM (HotForex) cashback to your trading account: $5.85/lot Gold XAU/USD, up to $11.70/lot on 100% original spreads. Partner ID 30611541.",
+      "h1": "HFM (HotForex) Rebates 2026 — $5.85/Lot Gold · 100% Original Spreads",
+      "directAnswer": "HFM (formerly HotForex) rebates under Affiliate ID 30611541 pay $5.85/lot on Gold (XAU/USD) and up to $11.70/lot depending on instrument on 100% original broker spreads. Cashback credits automatically every morning (UTC+7) straight into your HFM trading account ($0 minimum, $0 fee) on winning and losing trades alike.",
+      "overview": "Operating since 2010 under the myHF client portal, HFM credits daily automated rebates directly into eligible trading accounts linked via Affiliate ID 30611541."
     }
   },
   "faqs": {
     "vi": [
       {
-        "question": "Tại sao RebateLab cam kết 0% Markup Spread trên HFM thay vì quảng cáo mức $18/lot?",
-        "answer": "Một số website mặc định gắn Campaign ID dạng Markup 1 (SP43) làm giãn thêm spread trên mỗi lệnh Vàng để tạo mức hoàn danh nghĩa $18/lot — thực tế trader phải trả thêm chi phí ngay lúc mở lệnh. Link 30611541 của RebateLab là link sạch 100% No-Markup: giữ nguyên spread gốc HFM và hoàn thực $5.85/lot Vàng, giúp chi phí ròng thực tế thấp và minh bạch hơn."
+        "question": "Lệnh thua lỗ trên HFM có được nhận hoàn phí không?",
+        "answer": "Có. Mọi lệnh giao dịch đóng hợp lệ trên HFM (Premium, Zero, Pro, Cent) đều được tính hoàn phí dựa trên khối lượng giao dịch, không phân biệt lệnh thắng hay lệnh thua."
+      },
+      {
+        "question": "Tiền hoàn phí HFM do sàn trả thẳng hay RebateLab giữ hộ?",
+        "answer": "HFM Auto Rebate tự động chuyển tiền hoàn thẳng vào tài khoản giao dịch MT4/MT5 của bạn mỗi buổi sáng (UTC+7), mức tối thiểu $0 và phí rút $0. RebateLab không giữ tiền của khách hàng."
       },
       {
         "question": "Hoàn phí HFM và hoàn phí HotForex có giống nhau không?",
@@ -205,45 +214,41 @@
       },
       {
         "question": "Mức hoàn Vàng XAU/USD và mức tối đa trên HFM là bao nhiêu?",
-        "answer": "Mức hoàn thực nhận cho Vàng XAU/USD là $5.85/lot (không giãn spread) và mức tối đa lên tới $11.70/lot tùy mã sản phẩm."
+        "answer": "Mức hoàn thực nhận cho Vàng XAU/USD là $5.85/lot trên spread gốc 100% và mức tối đa lên tới $11.70/lot tùy mã sản phẩm."
       },
       {
-        "question": "Tiền backcom HFM được trả lúc nào và vào ví nào?",
-        "answer": "HFM Auto Rebate tự động cộng tiền hoàn vào thẳng tài khoản giao dịch của bạn mỗi buổi sáng (UTC+7) với hạn mức tối thiểu $0 và phí $0."
+        "question": "Chuyển IB HFM cho tài khoản myHF cũ làm thế nào?",
+        "answer": "Bạn gửi yêu cầu cập nhật Partner ID 30611541 cho Ví myHF (để trống Campaign ID), sau đó mở 1 tài khoản MT4/MT5 mới trong ví và chuyển tiền nội bộ sang. Tài khoản cũ mở trước khi đổi đối tác ví sẽ không tự động ghi nhận hoàn phí."
       },
       {
-        "question": "Tôi đã có tài khoản myHF cũ thì chuyển sang mã 30611541 như thế nào?",
-        "answer": "Bạn gửi yêu cầu cập nhật Partner ID 30611541 cho Ví myHF (để trống Campaign ID để giữ 0% Markup), sau đó mở 1 tài khoản giao dịch MT4/MT5 mới trong ví và chuyển tiền nội bộ sang. Lưu ý các tài khoản cũ mở trước khi đổi đối tác ví sẽ không tự động ghi nhận hoàn phí."
-      },
-      {
-        "question": "Tài khoản HFM Zero hay Pro có được hưởng mức hoàn sạch 0% Markup không?",
-        "answer": "Có. Toàn bộ 4 loại tài khoản Premium, Zero, Pro và Cent đăng ký qua mã 30611541 đều giữ 100% spread gốc sàn không cộng phí ẩn."
+        "question": "Tài khoản HFM Zero hay Pro có giữ nguyên spread gốc khi gắn mã 30611541 không?",
+        "answer": "Có. Toàn bộ 4 loại tài khoản Premium, Zero, Pro và Cent đăng ký qua mã 30611541 đều giữ nguyên 100% spread gốc và điều kiện khớp lệnh của sàn HFM."
       }
     ],
     "en": [
       {
-        "question": "Why does RebateLab guarantee 0% Markup on HFM instead of advertising $18/lot?",
-        "answer": "Some sites default to SP43 / Markup-1 campaign links that add extra spread onto every Gold order to advertise $18/lot cashback — increasing your upfront cost. RebateLab's Affiliate ID 30611541 is strictly 0% Markup: original HFM spreads with $5.85/lot real Gold cashback for lower net execution cost."
+        "question": "Do losing HFM trades also earn cashback rebates?",
+        "answer": "Yes. All eligible closed trades on HFM Premium, Zero, Pro, and Cent accounts earn rebates based on trading volume, regardless of profit or loss."
+      },
+      {
+        "question": "Does HFM pay rebates directly, or does RebateLab hold client funds?",
+        "answer": "HFM Auto Rebate deposits cashback automatically every morning (UTC+7) straight into your HFM trading account with $0 minimum payout and $0 fee. RebateLab never holds client deposits."
       },
       {
         "question": "Are HFM rebates and HotForex rebates the same?",
         "answer": "Yes. HotForex rebranded globally to HFM (HF Markets). Both share the exact same myHF portal and Affiliate ID 30611541."
       },
       {
-        "question": "What are the verified HFM Gold (XAU/USD) and maximum rebate rates?",
-        "answer": "Eligible HFM accounts earn $5.85/lot on Gold (XAU/USD) with 0% spread markup and up to $11.70/lot depending on instrument."
-      },
-      {
-        "question": "When and where does HFM pay rebates?",
-        "answer": "HFM Auto Rebate credits cashback automatically every morning (UTC+7) directly into your HFM trading account with $0 minimum payout and $0 fee."
+        "question": "What are the verified HFM Gold and maximum rebate rates?",
+        "answer": "Eligible HFM accounts earn $5.85/lot on Gold (XAU/USD) on 100% original spreads and up to $11.70/lot depending on instrument."
       },
       {
         "question": "How do I move an existing myHF account to Affiliate ID 30611541?",
-        "answer": "Request a Wallet Partner Change to ID 30611541 (leaving Campaign ID blank to avoid markup), then open a new MT4/MT5 trading account inside myHF and transfer funds internally. Legacy trading accounts opened before the wallet change do not track retroactively."
+        "answer": "Request a Wallet Partner Change to ID 30611541 (leaving Campaign ID blank), then open a new MT4/MT5 trading account inside myHF and transfer funds internally."
       },
       {
-        "question": "Do HFM Zero and Pro accounts also keep 0% Markup?",
-        "answer": "Yes. Premium, Zero, Pro, and Cent accounts linked via Affiliate ID 30611541 all retain 100% original broker spreads with zero markup."
+        "question": "Do HFM Zero and Pro accounts keep 100% original spreads?",
+        "answer": "Yes. Premium, Zero, Pro, and Cent accounts linked via Affiliate ID 30611541 all retain identical broker spreads and execution."
       }
     ]
   },

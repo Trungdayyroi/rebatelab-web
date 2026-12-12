@@ -32,16 +32,15 @@ const compareHref = getLocalizedPath(locale, 'compare');
     )}
   </div>
 
-  {/* Desktop Dense 5-Column CafeF Table (Fits 100% inside 740px with 0 horizontal scrollbar) */}
   <div class="hidden md:block border border-[#E5E7EB] rounded-[4px] overflow-hidden">
     <table class="cf-table">
       <thead>
         <tr>
-          <th scope="col" class="w-[18%]">{ui.colBroker}</th>
-          <th scope="col" class="w-[21%]">{ui.colXauRebate}</th>
+          <th scope="col" class="w-[17%]">{ui.colBroker}</th>
+          <th scope="col" class="w-[20%]">{ui.colXauRebate}</th>
           <th scope="col" class="w-[24%]">{ui.colSpreadCommitment}</th>
-          <th scope="col" class="w-[19%]">{ui.colCode}</th>
-          <th scope="col" class="w-[18%] text-right">{ui.colAction}</th>
+          <th scope="col" class="w-[23%]">{ui.colCode}</th>
+          <th scope="col" class="w-[16%] text-right">{ui.colAction}</th>
         </tr>
       </thead>
       <tbody>
@@ -75,22 +74,21 @@ const compareHref = getLocalizedPath(locale, 'compare');
                 </div>
               </td>
               <td>
-                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[3px] bg-[#ECFDF3] border border-[#BBF7D0] text-[#16803C] text-[11px] font-semibold leading-tight">
-                  <Icon name="check" class="w-3 h-3 shrink-0" />
-                  <span>{b.slug === 'hfm' ? (locale === 'vi' ? '0% Markup (Không SP43)' : '0% Markup (No SP43)') : (locale === 'vi' ? 'Spread gốc 0% Markup' : '0% Spread Markup')}</span>
-                </span>
-                <p class="mt-1 text-[11px] text-[#5F5F5F] leading-snug">
-                  {b.payoutSchedule[locale]}
-                </p>
+                <div class="text-[12px] font-semibold text-[#1C1C1C] leading-snug">
+                  {b.payoutShort[locale]}
+                </div>
+                <div class="mt-0.5 text-[11px] font-medium text-[#16803C]">
+                  {b.noMarkupBadge[locale]}
+                </div>
               </td>
               <td class="whitespace-nowrap">
-                <div class="inline-flex items-center gap-1 rounded-[3px] border border-[#D6D8DB] bg-[#F8FAFC] px-1.5 py-1">
+                <div class="inline-flex items-center justify-between gap-2 rounded-[3px] border border-[#D6D8DB] bg-[#F8FAFC] px-2.5 py-1.5 min-w-[144px]">
                   <code class="tabular-mono text-[12px] font-bold text-[#004370]">{b.ibCode}</code>
                   <button
                     type="button"
                     data-copy-code={b.ibCode}
                     data-copied-text={ui.copiedLabel}
-                    class="inline-flex items-center gap-0.5 rounded-[2px] bg-[#004370] hover:bg-[#003152] text-white px-1.5 py-0.5 text-[10px] font-semibold cursor-pointer transition-colors"
+                    class="inline-flex items-center gap-1 rounded-[2px] bg-[#004370] hover:bg-[#003152] text-white px-2 py-0.5 text-[10px] font-semibold cursor-pointer transition-colors shrink-0"
                   >
                     <Icon name="copy" class="w-2.5 h-2.5" />
                     <span>{ui.copyLabel}</span>
@@ -122,7 +120,6 @@ const compareHref = getLocalizedPath(locale, 'compare');
     </table>
   </div>
 
-  {/* Mobile Ultra-Compact 3-Card Stack */}
   <div class="md:hidden space-y-2.5">
     {brokers.map((b) => {
       const detailHref = getLocalizedPath(locale, b.routeKey);
@@ -134,7 +131,8 @@ const compareHref = getLocalizedPath(locale, 'compare');
               <BrokerBadge slug={b.slug} size="md" />
               <div class="min-w-0">
                 <h3 class="text-[15px] font-bold text-[#1C1C1C] leading-tight">{b.name}</h3>
-                <p class="text-[11px] text-[#16803C] font-semibold truncate">{b.noMarkupBadge[locale]}</p>
+                <p class="text-[11px] text-[#5F5F5F] leading-snug">{b.payoutShort[locale]}</p>
+                <p class="text-[11px] text-[#16803C] font-semibold leading-snug">{b.noMarkupBadge[locale]}</p>
               </div>
             </a>
             <div class="text-right shrink-0">

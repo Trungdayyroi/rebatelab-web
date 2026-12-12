@@ -1,0 +1,33 @@
+# Legacy v1 to v2 permanent 301 redirects (Cloudflare Pages)
+/brokers/exness-rebates /brokers/exness/ 301
+/brokers/exness-rebates/* /brokers/exness/ 301
+/vi/brokers/exness-rebates /vi/san/exness/ 301
+/vi/brokers/exness-rebates/* /vi/san/exness/ 301
+
+/brokers/xm-rebates /brokers/xm/ 301
+/brokers/xm-rebates/* /brokers/xm/ 301
+/vi/brokers/xm-rebates /vi/san/xm/ 301
+/vi/brokers/xm-rebates/* /vi/san/xm/ 301
+
+/brokers/hfm-rebates /brokers/hfm/ 301
+/brokers/hfm-rebates/* /brokers/hfm/ 301
+/vi/brokers/hfm-rebates /vi/san/hfm/ 301
+/vi/brokers/hfm-rebates/* /vi/san/hfm/ 301
+
+/how-it-works /ib-transfer/ 301
+/how-it-works/* /ib-transfer/ 301
+/vi/how-it-works /vi/huong-dan-chuyen-ib/ 301
+/vi/how-it-works/* /vi/huong-dan-chuyen-ib/ 301
+
+/support /contact/ 301
+/support/* /contact/ 301
+/vi/support /vi/lien-he/ 301
+/vi/support/* /vi/lien-he/ 301
+
+/vi/tools /vi/cong-cu/ 301
+/vi/tools/* /vi/cong-cu/ 301
+
+/vi/about /vi/gioi-thieu/ 301
+/vi/privacy /vi/chinh-sach-bao-mat/ 301
+/vi/terms /vi/dieu-khoan-su-dung/ 301
+/vi/risk-disclaimer /vi/canh-bao-rui-ro/ 301

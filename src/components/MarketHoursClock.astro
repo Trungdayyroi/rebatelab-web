@@ -1,0 +1,227 @@
+---
+import type { Locale } from '../data/schema';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+interface SessionSpec {
+  id: string;
+  name: { vi: string; en: string };
+  vnHours: string;
+  utcHours: string;
+  openUtc: number; // hour UTC
+  closeUtc: number; // hour UTC
+  pairs: string;
+  volatility: { vi: string; en: string };
+}
+
+const sessions: SessionSpec[] = [
+  {
+    id: 'sydney',
+    name: { vi: 'Phiên Úc (Sydney)', en: 'Sydney Session' },
+    vnHours: '04:00 – 13:00 (UTC+7)',
+    utcHours: '21:00 – 06:00 UTC',
+    openUtc: 21,
+    closeUtc: 6,
+    pairs: 'AUD/USD, NZD/USD',
+    volatility: { vi: 'Thấp · Dễ giãn spread đầu tuần', en: 'Low · Wider rollover spreads' },
+  },
+  {
+    id: 'tokyo',
+    name: { vi: 'Phiên Á (Tokyo)', en: 'Tokyo Session (Asia)' },
+    vnHours: '07:00 – 16:00 (UTC+7)',
+    utcHours: '00:00 – 09:00 UTC',
+    openUtc: 0,
+    closeUtc: 9,
+    pairs: 'USD/JPY, EUR/JPY, XAU/USD',
+    volatility: { vi: 'Trung bình · Đi biên độ ổn định', en: 'Moderate · Range-bound flows' },
+  },
+  {
+    id: 'london',
+    name: { vi: 'Phiên Âu (London)', en: 'London Session (Europe)' },
+    vnHours: '14:00 – 23:00 (UTC+7)',
+    utcHours: '07:00 – 16:00 UTC',
+    openUtc: 7,
+    closeUtc: 16,
+    pairs: 'EUR/USD, GBP/USD, XAU/USD',
+    volatility: { vi: 'Cao · Thanh khoản lớn nhất thế giới', en: 'High · Deepest global FX liquidity' },
+  },
+  {
+    id: 'newyork',
+    name: { vi: 'Phiên Mỹ (New York)', en: 'New York Session (US)' },
+    vnHours: '19:00 – 04:00 (UTC+7)',
+    utcHours: '12:00 – 21:00 UTC',
+    openUtc: 12,
+    closeUtc: 21,
+    pairs: 'XAU/USD, USD Majors, US30',
+    volatility: { vi: 'Rất cao · Giao thoa Âu–Mỹ 19:00–23:00 VN', en: 'Very High · London–NY overlap 12:00–16:00 UTC' },
+  },
+];
+---
+
+<section
+  id="forex-market-hours"
+  aria-labelledby="mh-heading"
+  class="cf-panel p-4 sm:p-5 space-y-5"
+  data-market-hours
+  data-open-label={locale === 'vi' ? 'ĐANG MỞ' : 'OPEN'}
+  data-closed-label={locale === 'vi' ? 'ĐÃ ĐÓNG' : 'CLOSED'}
+  data-weekend-label={locale === 'vi' ? 'NGHỈ CUỐI TUẦN' : 'WEEKEND'}
+>
+  <div class="cf-section-head flex-wrap">
+    <h2 id="mh-heading" class="text-[18px] font-bold text-[#1C1C1C]">
+      {locale === 'vi'
+        ? 'Đồng Hồ 4 Phiên Forex Theo Giờ Việt Nam (UTC+7)'
+        : 'Live 4-Session Forex Market Hours Clock (UTC & UTC+7)'}
+    </h2>
+    <div class="inline-flex items-center gap-2 rounded-[3px] border border-[#D6D8DB] bg-[#F8FAFC] px-2.5 py-1 text-[12px] tabular-mono">
+      <Icon name="clock" class="w-3.5 h-3.5 text-[#004370]" />
+      <span id="mh-clock-vn" class="font-bold text-[#004370]">UTC+7</span>
+      <span class="text-[#767676]">|</span>
+      <span id="mh-clock-utc" class="text-[#5F5F5F]">UTC</span>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+    {sessions.map((s) => (
+      <article
+        class="rounded-[4px] border border-[#E5E7EB] bg-[#F8FAFC] p-3.5 space-y-2"
+        data-session-card={s.id}
+        data-open-utc={String(s.openUtc)}
+        data-close-utc={String(s.closeUtc)}
+      >
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-[14px] font-bold text-[#1C1C1C]">{s.name[locale]}</h3>
+          <span
+            data-session-badge={s.id}
+            class="px-1.5 py-0.5 rounded-[2px] text-[10px] font-bold uppercase bg-[#E5E7EB] text-[#5F5F5F]"
+          >
+            UTC+7
+          </span>
+        </div>
+        <p class="tabular-mono text-[13px] font-bold text-[#004370]">{s.vnHours}</p>
+        <p class="tabular-mono text-[11px] text-[#767676]">{s.utcHours}</p>
+        <p class="text-[12px] text-[#333333] pt-1 border-t border-[#E5E7EB]">
+          <strong>{locale === 'vi' ? 'Cặp mạnh:' : 'Key pairs:'}</strong> {s.pairs}
+        </p>
+        <p class="text-[11px] text-[#5F5F5F] leading-snug">{s.volatility[locale]}</p>
+      </article>
+    ))}
+  </div>
+
+  <div class="rounded-[4px] border-l-4 border-[#0E8A38] bg-[#ECFDF3]/60 p-3.5 text-[13px] text-[#1C1C1C] space-y-1">
+    <p class="font-bold text-[#16803C]">
+      {locale === 'vi'
+        ? 'Khung giờ Vàng (XAU/USD) chạy mạnh & spread thấp nhất theo giờ Việt Nam:'
+        : 'Peak Gold (XAU/USD) Liquidity & Tightest Spread Window:'}
+    </p>
+    <p class="text-[#333333] leading-relaxed">
+      {locale === 'vi'
+        ? 'Từ 19:00 đến 23:00 (UTC+7 — mùa hè 19:00–23:00, mùa đông 20:00–00:00) khi phiên London và New York giao thoa, cộng thêm khung 14:00–16:00 mở phiên Âu. Tránh vào lệnh sát giờ giao ngày 04:00–05:15 sáng vì spread giãn mạnh.'
+        : '12:00–16:00 UTC (19:00–23:00 UTC+7 in summer; 20:00–00:00 in winter) during the London–New York overlap. Avoid opening positions during daily rollover (21:00–22:15 UTC) when spreads widen sharply.'}
+    </p>
+  </div>
+
+  <div class="space-y-2">
+    <h3 class="text-[15px] font-bold text-[#1C1C1C]">
+      {locale === 'vi'
+        ? 'Lưu Ý Giờ Nghỉ Vàng (XAU/USD) & Phí Qua Đêm Trên Exness, XM, HFM'
+        : 'Gold Daily Break & Rollover Notes Across Exness, XM & HFM'}
+    </h3>
+    <div class="overflow-x-auto border border-[#E5E7EB] rounded-[4px]">
+      <table class="cf-table">
+        <thead>
+          <tr>
+            <th scope="col">{locale === 'vi' ? 'Sàn' : 'Broker'}</th>
+            <th scope="col">{locale === 'vi' ? 'Giờ mở đầu tuần (VN)' : 'Monday Open (UTC+7)'}</th>
+            <th scope="col">{locale === 'vi' ? 'Giờ nghỉ Vàng XAU mỗi sáng (VN)' : 'Daily XAU Break (UTC+7)'}</th>
+            <th scope="col">{locale === 'vi' ? 'Ghi chú quan trọng' : 'Key Notes'}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" class="font-bold text-[#004370]">Exness</th>
+            <td class="tabular-mono">05:05 (Thứ 2)</td>
+            <td class="tabular-mono">04:00 – 05:00 (60 phút)</td>
+            <td class="text-[12px] text-[#5F5F5F]">
+              {locale === 'vi' ? 'Crypto chạy 24/7 cuối tuần; miễn swap nhiều tài khoản đủ điều kiện.' : 'Crypto runs 24/7 weekends; extended swap-free tiers available.'}
+            </td>
+          </tr>
+          <tr>
+            <th scope="row" class="font-bold text-[#004370]">XM</th>
+            <td class="tabular-mono">05:05 (Thứ 2)</td>
+            <td class="tabular-mono">04:00 – 05:10 (70 phút)</td>
+            <td class="text-[12px] text-[#5F5F5F]">
+              {locale === 'vi' ? 'Vàng nghỉ 70 phút mỗi sáng; phí Swap x3 vào đêm Thứ Tư rạng sáng Thứ Năm.' : 'Gold pauses 70 minutes daily; triple swap applies Wednesday night.'}
+            </td>
+          </tr>
+          <tr>
+            <th scope="row" class="font-bold text-[#004370]">HFM</th>
+            <td class="tabular-mono">05:00 (Thứ 2)</td>
+            <td class="tabular-mono">04:00 – 05:00 (60 phút)</td>
+            <td class="text-[12px] text-[#5F5F5F]">
+              {locale === 'vi' ? 'Đóng cửa cuối tuần lúc 04:00 sáng Thứ Bảy (giờ mùa hè) / 05:00 (mùa đông).' : 'Weekend close Saturday 04:00 UTC+7 (DST) / 05:00 UTC+7 (standard).'}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<script>
+  const box = document.querySelector<HTMLElement>('[data-market-hours]');
+  if (box) {
+    const openLbl = box.dataset.openLabel || 'OPEN';
+    const closedLbl = box.dataset.closedLabel || 'CLOSED';
+    const weekendLbl = box.dataset.weekendLabel || 'WEEKEND';
+    const vnEl = document.getElementById('mh-clock-vn');
+    const utcEl = document.getElementById('mh-clock-utc');
+    const cards = box.querySelectorAll<HTMLElement>('[data-session-card]');
+
+    const pad = (n: number) => String(n).padStart(2, '0');
+
+    const tick = () => {
+      const now = new Date();
+      const utcH = now.getUTCHours();
+      const utcM = now.getUTCMinutes();
+      const utcDay = now.getUTCDay(); // 0=Sun, 6=Sat
+
+      const vnDate = new Date(now.getTime() + 7 * 3600 * 1000);
+      if (vnEl) vnEl.textContent = `${pad(vnDate.getUTCHours())}:${pad(vnDate.getUTCMinutes())} (UTC+7)`;
+      if (utcEl) utcEl.textContent = `${pad(utcH)}:${pad(utcM)} UTC`;
+
+      const isWeekend =
+        (utcDay === 5 && utcH >= 22) ||
+        utcDay === 6 ||
+        (utcDay === 0 && utcH < 21);
+
+      cards.forEach((card) => {
+        const id = card.dataset.sessionCard || '';
+        const openH = parseInt(card.dataset.openUtc || '0', 10);
+        const closeH = parseInt(card.dataset.closeUtc || '0', 10);
+        const badge = card.querySelector<HTMLElement>(`[data-session-badge="${id}"]`);
+        if (!badge) return;
+
+        if (isWeekend) {
+          badge.textContent = weekendLbl;
+          badge.className = 'px-1.5 py-0.5 rounded-[2px] text-[10px] font-bold uppercase bg-[#E5E7EB] text-[#5F5F5F]';
+          return;
+        }
+
+        const isOpen = openH < closeH ? utcH >= openH && utcH < closeH : utcH >= openH || utcH < closeH;
+        badge.textContent = isOpen ? openLbl : closedLbl;
+        badge.className = isOpen
+          ? 'px-1.5 py-0.5 rounded-[2px] text-[10px] font-bold uppercase bg-[#ECFDF3] border border-[#BBF7D0] text-[#16803C]'
+          : 'px-1.5 py-0.5 rounded-[2px] text-[10px] font-bold uppercase bg-[#F1F3F6] text-[#767676]';
+      });
+    };
+
+    tick();
+    window.setInterval(tick, 30000);
+  }
+</script>

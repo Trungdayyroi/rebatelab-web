@@ -1,0 +1,256 @@
+---
+import type { Locale } from '../data/schema';
+import { getAllBrokers } from '../i18n/brokers';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const brokers = getAllBrokers();
+
+// SSR Baseline: $1,000 balance, 1% risk ($10), 30 pips SL on XAU/USD ($10/pip per 1.0 lot) -> 0.03 lot
+const INIT_BAL = 1000;
+const INIT_RISK_PCT = 1;
+const INIT_SL_PIPS = 30;
+const INIT_PIP_VAL = 10; // $10 per 0.10 pip on 1.0 standard lot XAU/USD
+const initRiskUsd = (INIT_BAL * INIT_RISK_PCT) / 100;
+const initLots = Math.floor((initRiskUsd / (INIT_SL_PIPS * INIT_PIP_VAL)) * 100) / 100;
+
+const instruments = [
+  { id: 'XAUUSD', label: locale === 'vi' ? 'XAU/USD — Vàng (1 pip = 0.10 = $10/lot)' : 'XAU/USD — Gold (1 pip = 0.10 = $10/lot)', pipVal: 10 },
+  { id: 'EURUSD', label: 'EUR/USD ($10 / pip / standard lot)', pipVal: 10 },
+  { id: 'GBPUSD', label: 'GBP/USD ($10 / pip / standard lot)', pipVal: 10 },
+  { id: 'USDJPY', label: 'USD/JPY (~$6.50 / pip / standard lot)', pipVal: 6.5 },
+  { id: 'GBPJPY', label: 'GBP/JPY (~$6.50 / pip / standard lot)', pipVal: 6.5 },
+];
+
+const quickTable = [
+  { bal: 500, sl: 30, risk1: '$5.00', lot1: '0.01 lot', risk2: '$10.00', lot2: '0.03 lot' },
+  { bal: 1000, sl: 30, risk1: '$10.00', lot1: '0.03 lot', risk2: '$20.00', lot2: '0.06 lot' },
+  { bal: 5000, sl: 30, risk1: '$50.00', lot1: '0.16 lot', risk2: '$100.00', lot2: '0.33 lot' },
+  { bal: 10000, sl: 30, risk1: '$100.00', lot1: '0.33 lot', risk2: '$200.00', lot2: '0.66 lot' },
+];
+---
+
+<section
+  id="position-size-tool"
+  aria-labelledby="ps-heading"
+  class="cf-panel p-4 sm:p-5 space-y-5"
+  data-pos-calc
+  data-rates={JSON.stringify(brokers.map((b) => ({ name: b.name, rate: b.xauRebatePerLot })))}
+>
+  <div class="cf-section-head">
+    <h2 id="ps-heading" class="text-[18px] font-bold text-[#1C1C1C]">
+      {locale === 'vi'
+        ? 'Công Cụ Tính Lot Vàng XAU/USD & Forex Theo Quy Tắc Quản Lý Vốn'
+        : 'Gold (XAU/USD) & Forex Position Size Calculator'}
+    </h2>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+    <div class="space-y-3.5 rounded-[4px] border border-[#E5E7EB] bg-[#F8FAFC] p-4">
+      <div>
+        <label for="ps-pair" class="block text-[12px] font-semibold text-[#333333] mb-1">
+          {locale === 'vi' ? 'Chọn sản phẩm giao dịch' : 'Trading Instrument'}
+        </label>
+        <select
+          id="ps-pair"
+          class="w-full rounded-[4px] border border-[#D6D8DB] bg-white px-3 py-2 text-[14px] text-[#1C1C1C] focus:border-[#004370] focus:outline-none"
+        >
+          {instruments.map((ins) => (
+            <option value={ins.id} data-pip-val={String(ins.pipVal)}>{ins.label}</option>
+          ))}
+        </select>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label for="ps-balance" class="block text-[12px] font-semibold text-[#333333] mb-1">
+            {locale === 'vi' ? 'Số dư tài khoản (USD)' : 'Account Balance (USD)'}
+          </label>
+          <input
+            id="ps-balance"
+            type="number"
+            min="10"
+            step="50"
+            value={String(INIT_BAL)}
+            class="w-full rounded-[4px] border border-[#D6D8DB] bg-white px-3 py-2 text-[14px] tabular-mono text-[#1C1C1C] focus:border-[#004370] focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label for="ps-risk" class="block text-[12px] font-semibold text-[#333333] mb-1">
+            {locale === 'vi' ? 'Mức rủi ro mỗi lệnh (%)' : 'Risk per Trade (%)'}
+          </label>
+          <input
+            id="ps-risk"
+            type="number"
+            min="0.1"
+            max="20"
+            step="0.5"
+            value={String(INIT_RISK_PCT)}
+            class="w-full rounded-[4px] border border-[#D6D8DB] bg-white px-3 py-2 text-[14px] tabular-mono text-[#1C1C1C] focus:border-[#004370] focus:outline-none"
+          />
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span class="text-[11px] font-semibold text-[#5F5F5F]">{locale === 'vi' ? 'Chọn nhanh:' : 'Presets:'}</span>
+        {[0.5, 1, 2].map((r) => (
+          <button
+            type="button"
+            data-ps-risk-preset={String(r)}
+            class={`px-2.5 py-1 rounded-[3px] border text-[11px] font-semibold tabular-mono cursor-pointer ${
+              r === INIT_RISK_PCT
+                ? 'bg-[#004370] text-white border-[#004370]'
+                : 'bg-white text-[#333333] border-[#D6D8DB] hover:border-[#004370]'
+            }`}
+          >
+            {r}%
+          </button>
+        ))}
+      </div>
+
+      <div>
+        <label for="ps-sl" class="block text-[12px] font-semibold text-[#333333] mb-1">
+          {locale === 'vi' ? 'Khoảng cách Stop Loss (Pips — VD Vàng 30 pip = 3 giá)' : 'Stop Loss Distance (Pips — e.g. Gold 30 pips = $3.00 move)'}
+        </label>
+        <input
+          id="ps-sl"
+          type="number"
+          min="1"
+          step="5"
+          value={String(INIT_SL_PIPS)}
+          class="w-full rounded-[4px] border border-[#D6D8DB] bg-white px-3 py-2 text-[14px] tabular-mono text-[#1C1C1C] focus:border-[#004370] focus:outline-none"
+        />
+      </div>
+    </div>
+
+    <div class="space-y-3.5">
+      <div class="rounded-[4px] border border-[#BBF7D0] bg-[#ECFDF3] p-4 space-y-1">
+        <p class="text-[12px] font-semibold text-[#333333]">
+          {locale === 'vi' ? 'Khối lượng vào lệnh khuyến nghị (Standard Lot)' : 'Recommended Position Size (Standard Lots)'}
+        </p>
+        <p id="ps-out-lot" class="tabular-mono text-[32px] font-bold text-[#16803C] leading-tight">
+          {initLots.toFixed(2)} lot
+        </p>
+        <p class="text-[12px] text-[#5F5F5F] tabular-mono">
+          {locale === 'vi' ? 'Số tiền rủi ro tối đa khi chạm SL:' : 'Max dollar risk at Stop Loss:'}{' '}
+          <strong id="ps-out-risk" class="text-[#C32022]">${initRiskUsd.toFixed(2)}</strong>
+        </p>
+      </div>
+
+      <div class="rounded-[4px] border border-[#E5E7EB] bg-white p-3.5 space-y-2 text-[12px]">
+        <p class="font-bold text-[#004370]">
+          {locale === 'vi' ? 'Ước tính tiền hoàn phí trên lệnh này (XAU/USD):' : 'Estimated Rebate Cashback on This Trade (XAU/USD):'}
+        </p>
+        <div class="grid grid-cols-3 gap-2 text-center">
+          {brokers.map((b) => (
+            <div class="rounded-[3px] border border-[#EEEEEE] bg-[#F8FAFC] p-2">
+              <p class="text-[11px] font-semibold text-[#5F5F5F]">{b.name}</p>
+              <p data-ps-rebate={b.name} class="tabular-mono text-[13px] font-bold text-[#16803C]">
+                +${(initLots * b.xauRebatePerLot).toFixed(2)}
+              </p>
+            </div>
+          ))}
+        </div>
+        <p class="text-[11px] text-[#767676] leading-snug">
+          {locale === 'vi'
+            ? 'Công thức: Lot = (Số dư × % Rủi ro) ÷ (Số pip SL × Giá trị 1 pip). Đánh 100 lệnh/tháng nhân số tiền hoàn tương ứng.'
+            : 'Formula: Lots = (Balance × Risk%) ÷ (SL Pips × Pip Value). Multiply by monthly trades for recurring cashback.'}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="space-y-2">
+    <h3 class="text-[15px] font-bold text-[#1C1C1C]">
+      {locale === 'vi'
+        ? 'Bảng Tra Nhanh Lot Vàng XAU/USD (Stop Loss 30 Pip = 3 Giá)'
+        : 'Quick XAU/USD Lot Reference Table (30-Pip / $3.00 Stop Loss)'}
+    </h3>
+    <div class="overflow-x-auto border border-[#E5E7EB] rounded-[4px]">
+      <table class="cf-table">
+        <thead>
+          <tr>
+            <th scope="col">{locale === 'vi' ? 'Số dư tài khoản' : 'Account Balance'}</th>
+            <th scope="col">Stop Loss</th>
+            <th scope="col">{locale === 'vi' ? 'Rủi ro 1%' : '1% Risk'}</th>
+            <th scope="col">{locale === 'vi' ? 'Lot 1%' : 'Lot (1%)'}</th>
+            <th scope="col">{locale === 'vi' ? 'Rủi ro 2%' : '2% Risk'}</th>
+            <th scope="col">{locale === 'vi' ? 'Lot 2%' : 'Lot (2%)'}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {quickTable.map((row) => (
+            <tr>
+              <th scope="row" class="tabular-mono font-bold text-[#1C1C1C]">${row.bal.toLocaleString('en-US')}</th>
+              <td class="tabular-mono text-[#5F5F5F]">{row.sl} pip</td>
+              <td class="tabular-mono text-[#C32022]">{row.risk1}</td>
+              <td class="tabular-mono font-bold text-[#16803C]">{row.lot1}</td>
+              <td class="tabular-mono text-[#C32022]">{row.risk2}</td>
+              <td class="tabular-mono font-bold text-[#004370]">{row.lot2}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<script>
+  const wrap = document.querySelector<HTMLElement>('[data-pos-calc]');
+  if (wrap) {
+    const rates = JSON.parse(wrap.dataset.rates || '[]');
+    const pairSel = document.getElementById('ps-pair') as HTMLSelectElement | null;
+    const balEl = document.getElementById('ps-balance') as HTMLInputElement | null;
+    const riskEl = document.getElementById('ps-risk') as HTMLInputElement | null;
+    const slEl = document.getElementById('ps-sl') as HTMLInputElement | null;
+    const outLot = document.getElementById('ps-out-lot');
+    const outRisk = document.getElementById('ps-out-risk');
+    const riskPresets = wrap.querySelectorAll<HTMLButtonElement>('[data-ps-risk-preset]');
+
+    const compute = () => {
+      const opt = pairSel?.selectedOptions?.[0];
+      const pipVal = parseFloat(opt?.dataset.pipVal || '10') || 10;
+      const bal = Math.max(10, parseFloat(balEl?.value || '1000') || 0);
+      const riskPct = Math.max(0.1, Math.min(50, parseFloat(riskEl?.value || '1') || 1));
+      const sl = Math.max(1, parseFloat(slEl?.value || '30') || 30);
+
+      const riskUsd = (bal * riskPct) / 100;
+      const rawLot = riskUsd / (sl * pipVal);
+      const safeLot = Math.max(0.01, Math.floor(rawLot * 100) / 100);
+
+      if (outLot) outLot.textContent = `${safeLot.toFixed(2)} lot`;
+      if (outRisk) outRisk.textContent = `$${riskUsd.toFixed(2)}`;
+
+      for (const b of rates) {
+        const el = wrap.querySelector(`[data-ps-rebate="${b.name}"]`);
+        if (el) el.textContent = `+$${(safeLot * b.rate).toFixed(2)}`;
+      }
+
+      riskPresets.forEach((btn) => {
+        const on = parseFloat(btn.dataset.psRiskPreset || '0') === riskPct;
+        btn.classList.toggle('bg-[#004370]', on);
+        btn.classList.toggle('text-white', on);
+        btn.classList.toggle('border-[#004370]', on);
+        btn.classList.toggle('bg-white', !on);
+        btn.classList.toggle('text-[#333333]', !on);
+        btn.classList.toggle('border-[#D6D8DB]', !on);
+      });
+    };
+
+    pairSel?.addEventListener('change', compute);
+    balEl?.addEventListener('input', compute);
+    riskEl?.addEventListener('input', compute);
+    slEl?.addEventListener('input', compute);
+    riskPresets.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (riskEl) riskEl.value = btn.dataset.psRiskPreset || '1';
+        compute();
+      });
+    });
+    compute();
+  }
+</script>

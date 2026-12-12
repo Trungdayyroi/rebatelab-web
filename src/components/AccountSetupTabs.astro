@@ -24,7 +24,7 @@ const brokerTitle = broker.name as 'Exness' | 'XM' | 'HFM';
     </h2>
   </div>
 
-  <!-- Interactive 2-Tab Switcher (New vs Existing Account) -->
+  {/* Interactive 2-Tab Switcher (New vs Existing Account) */}
   <div role="tablist" aria-label={ui.setupSectionTitle} class="grid grid-cols-2 gap-2 border-b border-[#EEEEEE] pb-3">
     <button
       type="button"
@@ -50,7 +50,7 @@ const brokerTitle = broker.name as 'Exness' | 'XM' | 'HFM';
     </button>
   </div>
 
-  <!-- Tab A: New Account -->
+  {/* Tab A: New Account */}
   <div id="panel-setup-new" role="tabpanel" aria-labelledby="tab-setup-new" data-setup-panel="new" class="space-y-4">
     <ol class="space-y-2.5 text-[14px] text-[#333333]">
       {broker.newAccountSteps[locale].map((step, idx) => (
@@ -99,7 +99,7 @@ const brokerTitle = broker.name as 'Exness' | 'XM' | 'HFM';
     </div>
   </div>
 
-  <!-- Tab B: Existing Account / IB Transfer -->
+  {/* Tab B: Existing Account / IB Transfer */}
   <div id="panel-setup-existing" role="tabpanel" aria-labelledby="tab-setup-existing" data-setup-panel="existing" hidden class="space-y-4">
     <div class="rounded-[4px] border-l-4 border-[#004370] bg-[#F8FAFC] px-3.5 py-2.5 text-[13px] text-[#1C1C1C]">
       <strong>{broker.existingAccountFlow.channel[locale]}:</strong>{' '}
@@ -117,7 +117,7 @@ const brokerTitle = broker.name as 'Exness' | 'XM' | 'HFM';
       ))}
     </ol>
 
-    <!-- 1-Click English IB Transfer Email Template -->
+    {/* 1-Click English IB Transfer Email Template */}
     <div class="rounded-[4px] border border-[#D6D8DB] bg-[#F8FAFC] p-3.5 space-y-2.5">
       <p class="text-[12px] font-semibold text-[#004370]">{ui.emailLangNote}</p>
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-2.5 text-[12px]">
@@ -151,7 +151,7 @@ const brokerTitle = broker.name as 'Exness' | 'XM' | 'HFM';
     </p>
   </div>
 
-  <!-- Step 4: Built-in Zero-Lead-Loss Account Verification Form -->
+  {/* Step 4: Built-in Zero-Lead-Loss Account Verification Form */}
   <div class="pt-2 border-t border-[#EEEEEE]">
     <AccountRegisterForm locale={locale} defaultBroker={brokerTitle} compact={true} />
   </div>

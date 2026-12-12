@@ -1,7 +1,6 @@
 ---
 import type { BrokerData, Locale } from '../data/schema';
 import { UI } from '../i18n/ui';
-import Icon from './Icon.astro';
 
 interface Props {
   broker: BrokerData;
@@ -15,17 +14,12 @@ const ui = UI[locale];
 <section id="rebate-rates" aria-labelledby="rebate-rates-heading" class="cf-panel p-4 sm:p-5 space-y-3.5">
   <div class="cf-section-head flex-wrap">
     <h2 id="rebate-rates-heading" class="text-[17px] sm:text-[19px] font-bold text-[#1C1C1C]">
-      {ui.ratesSectionTitle}
+      {ui.ratesSectionTitle} — {broker.name}
     </h2>
-    <span class="inline-flex items-center gap-1 rounded-[3px] bg-[#ECFDF3] border border-[#BBF7D0] px-2 py-0.5 text-[11px] font-semibold text-[#16803C]">
-      <Icon name="check" class="w-3 h-3 shrink-0" />
-      <span>{broker.noMarkupBadge[locale]}</span>
-    </span>
   </div>
 
   <p class="text-[13px] text-[#5F5F5F] leading-relaxed">{ui.ratesSectionNote}</p>
 
-  {/* Desktop Dense 4-Column Table (Zero horizontal overflow inside 740px column) */}
   <div class="hidden sm:block border border-[#E5E7EB] rounded-[4px] overflow-hidden">
     <table class="cf-table">
       <thead>
@@ -58,7 +52,6 @@ const ui = UI[locale];
     </table>
   </div>
 
-  {/* Mobile Compact Account Cards (Zero horizontal table overflow) */}
   <div class="sm:hidden space-y-2.5">
     {broker.accountTiers.map((tier) => (
       <div class="rounded-[4px] border border-[#E5E7EB] bg-[#F8FAFC] p-3 space-y-1.5 text-[13px]">

@@ -9,7 +9,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageSchema from './PageSchema.astro';
 import BrokerBadge from './BrokerBadge.astro';
 import BrokerCompareTable from './BrokerCompareTable.astro';
-import NoMarkupBlock from './NoMarkupBlock.astro';
 import AccountRegisterForm from './AccountRegisterForm.astro';
 
 interface Props {
@@ -124,10 +123,10 @@ const matrixRows: { label: string; values: string[] }[] = [
       </div>
     </header>
 
-    <!-- Core Quick Table -->
+    {/* Core Quick Table */}
     <BrokerCompareTable brokers={brokers} locale={locale} showHeaderLink={false} />
 
-    <!-- 12-Point Technical & Payout Matrix -->
+    {/* 12-Point Technical & Payout Matrix */}
     <section class="cf-panel p-4 sm:p-5 space-y-4">
       <div class="cf-section-head">
         <h2 class="text-[17px] sm:text-[19px] font-bold text-[#1C1C1C]">{c.matrixTitle}</h2>
@@ -163,7 +162,7 @@ const matrixRows: { label: string; values: string[] }[] = [
       </div>
     </section>
 
-    <!-- Volume-Based XAU/USD Cashback Table -->
+    {/* Volume-Based XAU/USD Cashback Table */}
     <section class="cf-panel p-4 sm:p-5 space-y-3">
       <div class="cf-section-head">
         <h2 class="text-[17px] sm:text-[19px] font-bold text-[#1C1C1C]">{c.costTableTitle}</h2>
@@ -201,7 +200,7 @@ const matrixRows: { label: string; values: string[] }[] = [
       </div>
     </section>
 
-    <!-- Verdict Cards -->
+    {/* Verdict Cards */}
     <section class="cf-panel p-4 sm:p-5 space-y-4">
       <div class="cf-section-head">
         <h2 class="text-[17px] sm:text-[19px] font-bold text-[#1C1C1C]">{c.verdictTitle}</h2>
@@ -238,7 +237,23 @@ const matrixRows: { label: string; values: string[] }[] = [
       </div>
     </section>
 
-    <NoMarkupBlock locale={locale} />
+    <section class="cf-panel p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 bg-[#F8FAFC]">
+      <div class="space-y-0.5">
+        <h2 class="text-[15px] font-bold text-[#004370]">
+          {locale === 'vi'
+            ? 'Muốn hiểu sâu cách tính chi phí ròng và bẫy giãn spread Markup?'
+            : 'Want a deeper breakdown of Net Cost and spread-markup links?'}
+        </h2>
+        <p class="text-[13px] text-[#5F5F5F]">
+          {locale === 'vi'
+            ? 'Xem bài phân tích chuyên sâu về cơ chế hoàn phí IB và so sánh chi phí giao dịch Vàng XAU/USD.'
+            : 'Read our full technical guide on IB cashback mechanics and Gold XAU/USD all-in cost analysis.'}
+        </p>
+      </div>
+      <a href={getLocalizedPath(locale, 'guide-markup-trap')} class="btn-cf-navy px-4 py-2 text-[12px] shrink-0">
+        {ui.readArticleBtn} →
+      </a>
+    </section>
 
     <AccountRegisterForm locale={locale} />
   </div>
