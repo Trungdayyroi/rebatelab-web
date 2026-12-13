@@ -10,9 +10,39 @@
       "value": "3,731.42"
     },
     {
+      "id": "xagusd",
+      "label": "XAG/USD",
+      "value": "43.85"
+    },
+    {
+      "id": "btcusd",
+      "label": "BTC/USD",
+      "value": "47,946"
+    },
+    {
       "id": "eurusd",
       "label": "EUR/USD",
       "value": "1.0794"
+    },
+    {
+      "id": "gbpusd",
+      "label": "GBP/USD",
+      "value": "1.2923"
+    },
+    {
+      "id": "usdjpy",
+      "label": "USD/JPY",
+      "value": "161.32"
+    },
+    {
+      "id": "audusd",
+      "label": "AUD/USD",
+      "value": "0.6520"
+    },
+    {
+      "id": "usdcad",
+      "label": "USD/CAD",
+      "value": "1.4370"
     },
     {
       "id": "usdvnd",

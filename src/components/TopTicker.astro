@@ -8,26 +8,44 @@ interface Props {
 
 const { locale } = Astro.props;
 const stamp = tickerData.updatedStamp[locale];
+const items = tickerData.items;
 ---
 
 <div
-  class="w-full bg-[#F1F3F6] border-b border-[#E5E7EB] text-[12px] leading-none"
+  class="w-full bg-[#F1F3F6] border-b border-[#E5E7EB] text-[12px] leading-none overflow-x-clip"
   aria-label={locale === 'vi' ? 'Chỉ số tham chiếu thị trường' : 'Market reference ticker'}
   data-cf-ticker
 >
-  <div class="max-w-[1140px] mx-auto px-4 h-[34px] flex items-center justify-between gap-3 overflow-x-auto whitespace-nowrap">
-    <div class="flex items-center gap-4 sm:gap-5 shrink-0">
-      {tickerData.items.map((item) => (
-        <div class="inline-flex items-center gap-1.5" data-ticker-item={item.id}>
-          <span class="font-semibold text-[#1C1C1C]">{item.label}:</span>
-          <span class="tabular-mono font-semibold text-[#004370]" data-ticker-val={item.id}>
-            {item.value}
-          </span>
+  <div class="max-w-[1140px] mx-auto px-4 h-[34px] flex items-center gap-3">
+    <div class="cf-ticker-viewport h-full flex items-center">
+      <div class="cf-ticker-marquee" data-ticker-marquee>
+        <div class="cf-ticker-group" data-ticker-track="primary">
+          {items.map((item) => (
+            <div class="inline-flex items-center gap-1.5 whitespace-nowrap" data-ticker-item={item.id}>
+              <span class="font-semibold text-[#1C1C1C]">{item.label}</span>
+              <span class="tabular-mono font-semibold text-[#004370]" data-ticker-val={item.id}>
+                {item.value}
+              </span>
+              <span class="text-[#D6D8DB] pl-1 select-none" aria-hidden="true">·</span>
+            </div>
+          ))}
         </div>
-      ))}
+
+        <div class="cf-ticker-group cf-ticker-group-dup" data-ticker-track="clone" aria-hidden="true">
+          {items.map((item) => (
+            <div class="inline-flex items-center gap-1.5 whitespace-nowrap" data-ticker-item={item.id}>
+              <span class="font-semibold text-[#1C1C1C]">{item.label}</span>
+              <span class="tabular-mono font-semibold text-[#004370]" data-ticker-val={item.id}>
+                {item.value}
+              </span>
+              <span class="text-[#D6D8DB] pl-1 select-none">·</span>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
 
-    <div class="hidden sm:inline-flex items-center gap-2 text-[11px] font-medium text-[#5F5F5F] shrink-0">
+    <div class="hidden md:flex items-center gap-2 shrink-0 pl-3 border-l border-[#D6D8DB] text-[11px] font-medium text-[#5F5F5F] whitespace-nowrap">
       <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#33A42E]" aria-hidden="true"></span>
       <span>{stamp}</span>
     </div>
@@ -35,54 +53,138 @@ const stamp = tickerData.updatedStamp[locale];
 </div>
 
 <script>
-  // Non-blocking lightweight ticker refresh (strict <= 1.8s timeout, silent fallback to SSR baseline)
-  window.addEventListener('load', () => {
-    const updateSafe = async () => {
-      try {
-        const ctrl = new AbortController();
-        const timer = window.setTimeout(() => ctrl.abort(), 1800);
-        const [fxRes, goldRes] = await Promise.allSettled([
-          fetch('https://open.er-api.com/v6/latest/USD', { signal: ctrl.signal }),
-          fetch('https://api.gold-api.com/price/XAU', { signal: ctrl.signal }),
-        ]);
-        window.clearTimeout(timer);
+  const CACHE_KEY = 'rl_ticker_prices_v2';
+  const CACHE_TTL_MS = 5 * 60 * 1000;
+  const FETCH_TIMEOUT_MS = 2000;
 
-        if (fxRes.status === 'fulfilled' && fxRes.value.ok) {
-          const fx = await fxRes.value.json();
-          const rates = fx?.rates;
-          if (rates?.EUR && rates.EUR > 0) {
-            const eurUsd = (1 / rates.EUR).toFixed(4);
-            const el = document.querySelector('[data-ticker-val="eurusd"]');
-            if (el) el.textContent = eurUsd;
-          }
-          if (rates?.VND && rates.VND > 10000) {
-            const usdVnd = Math.round(rates.VND).toLocaleString('en-US');
-            const el = document.querySelector('[data-ticker-val="usdvnd"]');
-            if (el) el.textContent = usdVnd;
-          }
-        }
-
-        if (goldRes.status === 'fulfilled' && goldRes.value.ok) {
-          const g = await goldRes.value.json();
-          if (typeof g?.price === 'number' && g.price > 1000) {
-            const el = document.querySelector('[data-ticker-val="xauusd"]');
-            if (el) {
-              el.textContent = g.price.toLocaleString('en-US', {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2,
-              });
-            }
-          }
-        }
-      } catch {
-        // Preserve static SSR numbers silently
-      }
-    };
-
-    if ('requestIdleCallback' in window) {
-      window.requestIdleCallback(() => void updateSafe(), { timeout: 1500 });
-    } else {
-      window.setTimeout(() => void updateSafe(), 300);
+  function applyValues(map: Record<string, string>) {
+    for (const [id, val] of Object.entries(map)) {
+      if (!val) continue;
+      document.querySelectorAll(`[data-ticker-val="${id}"]`).forEach((el) => {
+        el.textContent = val;
+      });
     }
-  });
+  }
+
+  function readCache(): Record<string, string> | null {
+    try {
+      const raw = sessionStorage.getItem(CACHE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed.ts !== 'number' || !parsed.data) return null;
+      if (Date.now() - parsed.ts > CACHE_TTL_MS) return null;
+      return parsed.data as Record<string, string>;
+    } catch {
+      return null;
+    }
+  }
+
+  function writeCache(data: Record<string, string>) {
+    try {
+      sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));
+    } catch {
+      // Ignore storage quota or private-mode restrictions
+    }
+  }
+
+  async function fetchJsonSafe(url: string, signal: AbortSignal): Promise<any | null> {
+    try {
+      const res = await fetch(url, { signal, credentials: 'omit' });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch {
+      return null;
+    }
+  }
+
+  async function refreshTicker() {
+    const cached = readCache();
+    if (cached) {
+      applyValues(cached);
+      return;
+    }
+
+    const ctrl = new AbortController();
+    const timer = window.setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS);
+
+    try {
+      const [fx, xau, xag, btc] = await Promise.all([
+        fetchJsonSafe('https://open.er-api.com/v6/latest/USD', ctrl.signal),
+        fetchJsonSafe('https://api.gold-api.com/price/XAU', ctrl.signal),
+        fetchJsonSafe('https://api.gold-api.com/price/XAG', ctrl.signal),
+        fetchJsonSafe('https://api.gold-api.com/price/BTC', ctrl.signal),
+      ]);
+
+      const next: Record<string, string> = {};
+
+      const rates = fx?.rates;
+      if (rates) {
+        if (typeof rates.EUR === 'number' && rates.EUR > 0) {
+          next.eurusd = (1 / rates.EUR).toFixed(4);
+        }
+        if (typeof rates.GBP === 'number' && rates.GBP > 0) {
+          next.gbpusd = (1 / rates.GBP).toFixed(4);
+        }
+        if (typeof rates.JPY === 'number' && rates.JPY > 0) {
+          next.usdjpy = rates.JPY.toFixed(2);
+        }
+        if (typeof rates.AUD === 'number' && rates.AUD > 0) {
+          next.audusd = (1 / rates.AUD).toFixed(4);
+        }
+        if (typeof rates.CAD === 'number' && rates.CAD > 0) {
+          next.usdcad = rates.CAD.toFixed(4);
+        }
+        if (typeof rates.VND === 'number' && rates.VND > 10000) {
+          next.usdvnd = Math.round(rates.VND).toLocaleString('en-US');
+        }
+      }
+
+      if (typeof xau?.price === 'number' && xau.price > 1000) {
+        next.xauusd = xau.price.toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        });
+      }
+
+      if (typeof xag?.price === 'number' && xag.price > 5) {
+        next.xagusd = xag.price.toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        });
+      }
+
+      let btcPrice = typeof btc?.price === 'number' && btc.price > 1000 ? btc.price : null;
+      if (btcPrice === null && !ctrl.signal.aborted) {
+        const cb = await fetchJsonSafe('https://api.coinbase.com/v2/prices/BTC-USD/spot', ctrl.signal);
+        const amt = parseFloat(cb?.data?.amount);
+        if (Number.isFinite(amt) && amt > 1000) btcPrice = amt;
+      }
+      if (btcPrice !== null) {
+        next.btcusd = Math.round(btcPrice).toLocaleString('en-US');
+      }
+
+      if (Object.keys(next).length > 0) {
+        applyValues(next);
+        writeCache(next);
+      }
+    } catch {
+      // Silently keep static SSR baseline values
+    } finally {
+      window.clearTimeout(timer);
+    }
+  }
+
+  const scheduleRefresh = () => {
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(() => void refreshTicker(), { timeout: 1200 });
+    } else {
+      window.setTimeout(() => void refreshTicker(), 150);
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', scheduleRefresh, { once: true });
+  } else {
+    scheduleRefresh();
+  }
 </script>

@@ -241,3 +241,57 @@ details.cf-accordion > summary {
 details.cf-accordion > summary::-webkit-details-marker {
   display: none;
 }
+
+/* Seamless Infinite Top Market Ticker (CLS = 0, Pure CSS) */
+.cf-ticker-viewport {
+  position: relative;
+  flex: 1 1 0%;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
+}
+
+.cf-ticker-marquee {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  animation: cf-ticker-scroll 38s linear infinite;
+}
+
+.cf-ticker-viewport:hover .cf-ticker-marquee,
+.cf-ticker-viewport:focus-within .cf-ticker-marquee {
+  animation-play-state: paused;
+}
+
+.cf-ticker-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 20px;
+  padding-right: 20px;
+}
+
+@keyframes cf-ticker-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-ticker-marquee {
+    animation: none;
+  }
+  .cf-ticker-group-dup {
+    display: none;
+  }
+  .cf-ticker-viewport {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
