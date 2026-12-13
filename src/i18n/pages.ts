@@ -69,7 +69,7 @@ export const CORE_PAGES: Record<Locale, CorePagesContent> = {
       directAnswer: 'Trên cùng tiêu chuẩn Spread gốc 0% Markup và trả tự động hằng ngày ($0 tối thiểu): XM và HFM đều hoàn $5.85/lot Vàng XAU/USD (HFM cam kết không dùng link giãn spread SP43), còn Exness hoàn $3.60/lot Vàng và tối đa $15.30/lot với thế mạnh nạp rút tức thì và không giới hạn thời gian giữ lệnh 3 phút.',
       matrixTitle: 'Bảng Đối Chiếu 12 Tiêu Chí Kỹ Thuật & Hoàn Phí',
       costTableTitle: 'Ước Tính Tiền Hoàn Thực Tế Theo Khối Lượng Vàng XAU/USD',
-      costTableSub: 'Tính trực tiếp từ số liệu SSOT: Exness $3.60/lot · XM $5.85/lot · HFM $5.85/lot (0% Markup).',
+      costTableSub: 'Tính trực tiếp từ số liệu kiểm chứng: Exness $3.60/lot · XM $5.85/lot · HFM $5.85/lot (0% Markup).',
       verdictTitle: 'Nên Chọn Sàn Nào Theo Phong Cách Giao Dịch?',
       verdicts: [
         {
@@ -149,7 +149,7 @@ export const CORE_PAGES: Record<Locale, CorePagesContent> = {
       h1: 'Compare 3 Core Brokers: Exness vs XM vs HFM Rebates (2026)',
       directAnswer: 'All three brokers on RebateLab run on 0% Spread Markup with automated daily payouts ($0 min): XM and HFM both pay $5.85/lot on Gold XAU/USD (HFM strictly zero SP43 markup), while Exness pays $3.60/lot on Gold and up to $15.30/lot with instant withdrawals and no 3-minute holding restriction.',
       matrixTitle: '12-Point Execution & Rebate Comparison Matrix',
-      costTableTitle: 'Monthly Cashback by XAU/USD Volume (Verified SSOT Figures)',
+      costTableTitle: 'Monthly Cashback by XAU/USD Volume (Verified Net Rates)',
       costTableSub: 'Calculated directly from verified Gold rates: Exness $3.60/lot · XM $5.85/lot · HFM $5.85/lot (0% Markup).',
       verdictTitle: 'Which Broker Fits Your Trading Style?',
       verdicts: [

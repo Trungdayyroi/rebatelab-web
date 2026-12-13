@@ -188,7 +188,7 @@ const matrixRows: { label: string; values: string[] }[] = [
                   const yr = Math.round(mo * 12 * 100) / 100;
                   return (
                     <td class="tabular-mono">
-                      <span class="font-bold text-[#16803C]">+{fmt(mo)}/mo</span>
+                      <span class="font-bold text-[#16803C]">+{fmt(mo)}/{locale === 'vi' ? 'tháng' : 'mo'}</span>
                       <span class="block text-[11px] text-[#767676]">({fmt(yr)}/{locale === 'vi' ? 'năm' : 'yr'})</span>
                     </td>
                   );

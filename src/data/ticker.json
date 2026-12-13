@@ -7,23 +7,17 @@
     {
       "id": "xauusd",
       "label": "XAU/USD",
-      "value": "2,684.50",
-      "changeText": "+0.38%",
-      "direction": "up"
+      "value": "3,731.42"
     },
     {
       "id": "eurusd",
       "label": "EUR/USD",
-      "value": "1.0542",
-      "changeText": "+0.12%",
-      "direction": "up"
+      "value": "1.0794"
     },
     {
       "id": "usdvnd",
       "label": "USD/VND",
-      "value": "25,420",
-      "changeText": "+0.04%",
-      "direction": "flat"
+      "value": "26,075"
     }
   ]
 }

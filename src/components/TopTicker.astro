@@ -17,25 +17,14 @@ const stamp = tickerData.updatedStamp[locale];
 >
   <div class="max-w-[1140px] mx-auto px-4 h-[34px] flex items-center justify-between gap-3 overflow-x-auto whitespace-nowrap">
     <div class="flex items-center gap-4 sm:gap-5 shrink-0">
-      {tickerData.items.map((item) => {
-        const colorCls =
-          item.direction === 'up'
-            ? 'text-[#16803C]'
-            : item.direction === 'down'
-              ? 'text-[#C32022]'
-              : 'text-[#5F5F5F]';
-        return (
-          <div class="inline-flex items-center gap-1.5" data-ticker-item={item.id}>
-            <span class="font-semibold text-[#1C1C1C]">{item.label}:</span>
-            <span class="tabular-mono font-semibold text-[#1C1C1C]" data-ticker-val={item.id}>
-              {item.value}
-            </span>
-            <span class={`tabular-mono text-[11px] font-medium ${colorCls}`} data-ticker-chg={item.id}>
-              {item.changeText}
-            </span>
-          </div>
-        );
-      })}
+      {tickerData.items.map((item) => (
+        <div class="inline-flex items-center gap-1.5" data-ticker-item={item.id}>
+          <span class="font-semibold text-[#1C1C1C]">{item.label}:</span>
+          <span class="tabular-mono font-semibold text-[#004370]" data-ticker-val={item.id}>
+            {item.value}
+          </span>
+        </div>
+      ))}
     </div>
 
     <div class="hidden sm:inline-flex items-center gap-2 text-[11px] font-medium text-[#5F5F5F] shrink-0">

@@ -145,24 +145,24 @@ const sessions: SessionSpec[] = [
         <tbody>
           <tr>
             <th scope="row" class="font-bold text-[#004370]">Exness</th>
-            <td class="tabular-mono">05:05 (Thứ 2)</td>
-            <td class="tabular-mono">04:00 – 05:00 (60 phút)</td>
+            <td class="tabular-mono">{locale === 'vi' ? '05:05 (Thứ 2)' : '05:05 (Mon)'}</td>
+            <td class="tabular-mono">{locale === 'vi' ? '04:00 – 05:00 (60 phút)' : '04:00 – 05:00 (60 min)'}</td>
             <td class="text-[12px] text-[#5F5F5F]">
               {locale === 'vi' ? 'Crypto chạy 24/7 cuối tuần; miễn swap nhiều tài khoản đủ điều kiện.' : 'Crypto runs 24/7 weekends; extended swap-free tiers available.'}
             </td>
           </tr>
           <tr>
             <th scope="row" class="font-bold text-[#004370]">XM</th>
-            <td class="tabular-mono">05:05 (Thứ 2)</td>
-            <td class="tabular-mono">04:00 – 05:10 (70 phút)</td>
+            <td class="tabular-mono">{locale === 'vi' ? '05:05 (Thứ 2)' : '05:05 (Mon)'}</td>
+            <td class="tabular-mono">{locale === 'vi' ? '04:00 – 05:10 (70 phút)' : '04:00 – 05:10 (70 min)'}</td>
             <td class="text-[12px] text-[#5F5F5F]">
               {locale === 'vi' ? 'Vàng nghỉ 70 phút mỗi sáng; phí Swap x3 vào đêm Thứ Tư rạng sáng Thứ Năm.' : 'Gold pauses 70 minutes daily; triple swap applies Wednesday night.'}
             </td>
           </tr>
           <tr>
             <th scope="row" class="font-bold text-[#004370]">HFM</th>
-            <td class="tabular-mono">05:00 (Thứ 2)</td>
-            <td class="tabular-mono">04:00 – 05:00 (60 phút)</td>
+            <td class="tabular-mono">{locale === 'vi' ? '05:00 (Thứ 2)' : '05:00 (Mon)'}</td>
+            <td class="tabular-mono">{locale === 'vi' ? '04:00 – 05:00 (60 phút)' : '04:00 – 05:00 (60 min)'}</td>
             <td class="text-[12px] text-[#5F5F5F]">
               {locale === 'vi' ? 'Đóng cửa cuối tuần lúc 04:00 sáng Thứ Bảy (giờ mùa hè) / 05:00 (mùa đông).' : 'Weekend close Saturday 04:00 UTC+7 (DST) / 05:00 UTC+7 (standard).'}
             </td>

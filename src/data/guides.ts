@@ -385,7 +385,7 @@ export const GUIDES: GuideDefinition[] = [
           id: 'chon-san-theo-phong-cach',
           heading: '2. Nên chọn sàn nào để đánh Vàng tối ưu chi phí nhất?',
           bullets: [
-            'Scalping nhanh dưới 3 phút / Đánh tin mạnh / Social Copy: Chọn Exness ($3.60/lot Vàng). Exness không giới hạn thời gian giữ lệnh 3 phút, nạp rút tự động nhanh và tiền hoàn trả thẳng vào số dư tài khoản giao dịch mỗi ngày.',
+            'Scalping nhanh dưới 3 phút / Đánh tin mạnh: Chọn Exness ($3.60/lot Vàng). Exness không giới hạn thời gian giữ lệnh 3 phút, nạp rút tự động nhanh và tiền hoàn trả thẳng vào số dư tài khoản giao dịch mỗi ngày.',
             'Intraday / Swing giữ lệnh trên 3 phút muốn hoàn phí cao: Chọn XM ($5.85/lot Vàng). Nếu lệnh của bạn luôn giữ tối thiểu 3 phút (180 giây), XM mang lại mức hoàn Vàng cao hơn 62% so với Exness cùng mức tối đa lên tới $15.30/lot.',
             'Đánh đều các dòng tài khoản Zero / Pro / Premium / Cent cần hoàn tự động mỗi sáng: Chọn HFM ($5.85/lot Vàng). Tiền hoàn tự động cộng thẳng vào tài khoản giao dịch mỗi sáng trên spread gốc 100%, không cần rút tối thiểu.',
           ],
