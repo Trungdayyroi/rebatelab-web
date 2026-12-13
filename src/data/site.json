@@ -43,5 +43,13 @@
   "riskWarning": {
     "vi": "Cảnh báo rủi ro: Giao dịch Forex và CFD có sử dụng đòn bẩy tiềm ẩn mức độ rủi ro cao và có thể dẫn đến mất toàn bộ vốn đầu tư nhanh chóng. Hoàn phí giao dịch (backcom/rebate) chỉ giúp giảm chi phí giao dịch ròng trên các lệnh đóng hợp lệ, không đảm bảo lợi nhuận và không loại bỏ rủi ro thị trường. Chương trình hoàn phí không áp dụng cho khách hàng bán lẻ thuộc các khu vực bị hạn chế quy định (bao gồm EEA/EU, Vương quốc Anh UK và Hoa Kỳ).",
     "en": "Risk Warning: CFDs and leveraged forex products are complex instruments and carry a high risk of losing money rapidly due to leverage. Trading rebates reduce net transaction costs on eligible closed trades but do not guarantee profits or eliminate market risk. IB rebate programs are not available to retail clients in restricted jurisdictions, including the EEA/EU, the United Kingdom (FCA), Australia (where restricted), and the United States."
+  },
+  "footerCompactDisclaimer": {
+    "vi": "Công bố & Cảnh báo rủi ro: RebateLab là đối tác giới thiệu (IB) độc lập, không phải sàn giao dịch, không giữ tiền nạp và không tư vấn đầu tư. Giao dịch Forex/CFD dùng đòn bẩy có rủi ro mất toàn bộ vốn; hoàn phí chỉ giúp giảm chi phí giao dịch và không áp dụng tại khu vực hạn chế (EEA, Vương quốc Anh, Hoa Kỳ).",
+    "en": "Disclosure & Risk Warning: RebateLab is an independent IB portal—not a broker, custodian, or investment advisor. Leveraged Forex/CFD trading carries a high risk of capital loss; rebates only reduce net trading costs and are unavailable in restricted regions (EEA, UK, US)."
+  },
+  "footerDisclaimerLinkText": {
+    "vi": "Xem chi tiết →",
+    "en": "Read full disclaimer →"
   }
 }
