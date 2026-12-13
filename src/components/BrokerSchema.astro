@@ -21,6 +21,7 @@ const homeUrl = `${origin}${getLocalizedPath(locale, 'home')}`;
 const compareUrl = `${origin}${getLocalizedPath(locale, 'compare')}`;
 const pageUrl = `${origin}${getLocalizedPath(locale, broker.routeKey)}`;
 const orgId = `${origin}/#organization`;
+const websiteId = `${origin}/#website`;
 const webpageId = `${pageUrl}#webpage`;
 const breadcrumbId = `${pageUrl}#breadcrumb`;
 const serviceId = `${pageUrl}#rebate-service`;
@@ -53,10 +54,18 @@ const jsonLd = {
       datePublished: broker.datePublished,
       dateModified: broker.lastUpdated,
       inLanguage: htmlLang,
-      isPartOf: { '@id': orgId },
+      isPartOf: { '@id': websiteId },
       breadcrumb: { '@id': breadcrumbId },
       mainEntity: { '@id': serviceId },
       about: { '@id': brokerGlobalId },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      url: `${origin}/`,
+      name: site.brandName,
+      inLanguage: ['en', 'vi'],
+      publisher: { '@id': orgId },
     },
     {
       '@type': 'BreadcrumbList',

@@ -173,7 +173,13 @@ const brokerTitle = broker.name as 'Exness' | 'XM' | 'HFM';
       t.classList.toggle('border-[#D6D8DB]', !on);
     });
     setupPanels.forEach((p) => {
-      p.hidden = p.dataset.setupPanel !== target;
+      const show = p.dataset.setupPanel === target;
+      p.hidden = !show;
+      if (show) {
+        p.classList.remove('cf-tab-fade');
+        void p.offsetWidth;
+        p.classList.add('cf-tab-fade');
+      }
     });
   };
 

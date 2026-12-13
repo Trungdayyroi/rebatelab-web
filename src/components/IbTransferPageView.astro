@@ -173,24 +173,3 @@ const pageHref = getLocalizedPath(locale, 'ib-transfer');
     <FaqSection heading={c.faqTitle} faqs={c.faqs} sectionId="ib-faq" />
   </div>
 </BaseLayout>
-
-<script>
-  document.querySelectorAll<HTMLButtonElement>('[data-copy-code]').forEach((btn) => {
-    if (btn.dataset.copyBound === '1') return;
-    btn.dataset.copyBound = '1';
-    btn.addEventListener('click', async () => {
-      const text = btn.dataset.copyCode || '';
-      const span = btn.querySelector('span');
-      const orig = span ? span.textContent : '';
-      try {
-        await navigator.clipboard.writeText(text);
-        if (span) span.textContent = btn.dataset.copiedText || 'Copied';
-        setTimeout(() => {
-          if (span && orig) span.textContent = orig;
-        }, 1600);
-      } catch {
-        // ignore clipboard denial
-      }
-    });
-  });
-</script>

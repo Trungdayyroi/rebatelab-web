@@ -178,24 +178,3 @@ const compareHref = getLocalizedPath(locale, 'compare');
     })}
   </div>
 </section>
-
-<script>
-  document.querySelectorAll<HTMLButtonElement>('[data-copy-code]').forEach((btn) => {
-    if (btn.dataset.copyBound === '1') return;
-    btn.dataset.copyBound = '1';
-    btn.addEventListener('click', async () => {
-      const code = btn.dataset.copyCode || '';
-      const span = btn.querySelector('span');
-      const orig = span ? span.textContent : btn.textContent;
-      try {
-        await navigator.clipboard.writeText(code);
-        if (span) span.textContent = btn.dataset.copiedText || 'Copied';
-        setTimeout(() => {
-          if (span && orig) span.textContent = orig;
-        }, 1600);
-      } catch {
-        // ignore clipboard denial
-      }
-    });
-  });
-</script>

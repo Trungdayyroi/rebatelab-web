@@ -176,13 +176,38 @@ const calcPayload = JSON.stringify({
     const barEl = document.getElementById('bc-net-bar');
     const noteEl = document.getElementById('bc-tier-note');
 
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const vals: Record<string, number> = {};
+    const rafs: Record<string, number> = {};
+
     const fmt = (n: number) =>
       `$${n.toLocaleString('en-US', {
         minimumFractionDigits: Math.abs(n - Math.round(n)) > 0.001 ? 2 : 0,
         maximumFractionDigits: 2,
       })}`;
 
-    const update = () => {
+    function roll(key: string, target: number, renderVal: (v: number) => void, animate: boolean) {
+      if (rafs[key]) window.cancelAnimationFrame(rafs[key]);
+      const start = typeof vals[key] === 'number' ? vals[key] : target;
+      if (!animate || reducedMotion || Math.abs(target - start) < 0.01) {
+        vals[key] = target;
+        renderVal(target);
+        return;
+      }
+      const duration = 200;
+      const t0 = performance.now();
+      const tick = (now: number) => {
+        const p = Math.min(1, (now - t0) / duration);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const v = p >= 1 ? target : Math.round((start + (target - start) * eased) * 100) / 100;
+        vals[key] = v;
+        renderVal(v);
+        if (p < 1) rafs[key] = window.requestAnimationFrame(tick);
+      };
+      rafs[key] = window.requestAnimationFrame(tick);
+    }
+
+    const update = (animate = true) => {
       const name = sel?.value || tiers[0]?.name;
       const tier = tiers.find((t: { name: string }) => t.name === name) || tiers[0];
       if (!tier) return;
@@ -203,7 +228,7 @@ const calcPayload = JSON.stringify({
       });
 
       const baseCost = Math.round(lots * tier.cost * 100) / 100;
-      if (baseEl) baseEl.textContent = fmt(baseCost);
+      roll('base', baseCost, (v) => { if (baseEl) baseEl.textContent = fmt(v); }, animate);
 
       if (!tier.eligible || tier.rate <= 0) {
         if (monEl) monEl.textContent = cfg.notEligible || 'Not eligible';
@@ -218,20 +243,22 @@ const calcPayload = JSON.stringify({
       const net = Math.max(0, Math.round((baseCost - monthly) * 100) / 100);
       const pct = baseCost > 0 ? Math.max(15, Math.min(100, Math.round((net / baseCost) * 100))) : 100;
 
-      if (monEl) monEl.textContent = `+${fmt(monthly)}`;
-      if (yrEl) yrEl.textContent = `+${fmt(yearly)}`;
-      if (netEl) netEl.textContent = `${fmt(net)} (${cfg.savedPrefix || 'Saved'} ${fmt(monthly)})`;
+      roll('mo', monthly, (v) => { if (monEl) monEl.textContent = `+${fmt(v)}`; }, animate);
+      roll('yr', yearly, (v) => { if (yrEl) yrEl.textContent = `+${fmt(v)}`; }, animate);
+      roll('net', net, (v) => {
+        if (netEl) netEl.textContent = `${fmt(v)} (${cfg.savedPrefix || 'Saved'} ${fmt(monthly)})`;
+      }, animate);
       if (barEl) barEl.style.width = `${pct}%`;
     };
 
-    sel?.addEventListener('change', update);
-    slider?.addEventListener('input', update);
+    sel?.addEventListener('change', () => update(true));
+    slider?.addEventListener('input', () => update(true));
     presets.forEach((btn) => {
       btn.addEventListener('click', () => {
         if (slider) slider.value = btn.dataset.bcPreset || '50';
-        update();
+        update(true);
       });
     });
-    update();
+    update(false);
   }
 </script>

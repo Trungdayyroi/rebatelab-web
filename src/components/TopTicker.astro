@@ -9,6 +9,13 @@ interface Props {
 const { locale } = Astro.props;
 const stamp = tickerData.updatedStamp[locale];
 const items = tickerData.items;
+
+function formatPct(pct: number | null | undefined): { text: string; cls: string } | null {
+  if (typeof pct !== 'number' || !Number.isFinite(pct)) return null;
+  if (pct > 0) return { text: `▲ +${pct.toFixed(2)}%`, cls: 'text-[#33A42E]' };
+  if (pct < 0) return { text: `▼ ${pct.toFixed(2)}%`, cls: 'text-[#C32022]' };
+  return { text: '0.00%', cls: 'text-[#5F5F5F]' };
+}
 ---
 
 <div
@@ -20,70 +27,142 @@ const items = tickerData.items;
     <div class="cf-ticker-viewport h-full flex items-center">
       <div class="cf-ticker-marquee" data-ticker-marquee>
         <div class="cf-ticker-group" data-ticker-track="primary">
-          {items.map((item) => (
-            <div class="inline-flex items-center gap-1.5 whitespace-nowrap" data-ticker-item={item.id}>
-              <span class="font-semibold text-[#1C1C1C]">{item.label}</span>
-              <span class="tabular-mono font-semibold text-[#004370]" data-ticker-val={item.id}>
-                {item.value}
-              </span>
-              <span class="text-[#D6D8DB] pl-1 select-none" aria-hidden="true">·</span>
-            </div>
-          ))}
+          {items.map((item) => {
+            const pct = formatPct(item.changePct);
+            return (
+              <div
+                class="inline-flex items-center gap-1.5 whitespace-nowrap px-1 py-0.5"
+                data-ticker-item={item.id}
+              >
+                <span class="font-semibold text-[#1C1C1C]">{item.label}</span>
+                <span class="tabular-mono font-semibold text-[#004370]" data-ticker-val={item.id}>
+                  {item.value}
+                </span>
+                <span
+                  class={`tabular-mono text-[11px] font-semibold ${pct ? pct.cls : 'hidden'}`}
+                  data-ticker-pct={item.id}
+                >
+                  {pct ? pct.text : ''}
+                </span>
+                <span class="text-[#D6D8DB] pl-1 select-none" aria-hidden="true">·</span>
+              </div>
+            );
+          })}
         </div>
 
         <div class="cf-ticker-group cf-ticker-group-dup" data-ticker-track="clone" aria-hidden="true">
-          {items.map((item) => (
-            <div class="inline-flex items-center gap-1.5 whitespace-nowrap" data-ticker-item={item.id}>
-              <span class="font-semibold text-[#1C1C1C]">{item.label}</span>
-              <span class="tabular-mono font-semibold text-[#004370]" data-ticker-val={item.id}>
-                {item.value}
-              </span>
-              <span class="text-[#D6D8DB] pl-1 select-none">·</span>
-            </div>
-          ))}
+          {items.map((item) => {
+            const pct = formatPct(item.changePct);
+            return (
+              <div
+                class="inline-flex items-center gap-1.5 whitespace-nowrap px-1 py-0.5"
+                data-ticker-item={item.id}
+              >
+                <span class="font-semibold text-[#1C1C1C]">{item.label}</span>
+                <span class="tabular-mono font-semibold text-[#004370]" data-ticker-val={item.id}>
+                  {item.value}
+                </span>
+                <span
+                  class={`tabular-mono text-[11px] font-semibold ${pct ? pct.cls : 'hidden'}`}
+                  data-ticker-pct={item.id}
+                >
+                  {pct ? pct.text : ''}
+                </span>
+                <span class="text-[#D6D8DB] pl-1 select-none">·</span>
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>
 
     <div class="hidden md:flex items-center gap-2 shrink-0 pl-3 border-l border-[#D6D8DB] text-[11px] font-medium text-[#5F5F5F] whitespace-nowrap">
-      <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#33A42E]" aria-hidden="true"></span>
+      <span class="relative inline-flex w-2 h-2 shrink-0" aria-hidden="true">
+        <span class="cf-live-ping absolute inline-flex h-full w-full rounded-full bg-[#33A42E] opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2 w-2 bg-[#33A42E]"></span>
+      </span>
+      <span class="font-semibold text-[#16803C]">Live</span>
+      <span class="text-[#CCCCCC]" aria-hidden="true">|</span>
       <span>{stamp}</span>
     </div>
   </div>
 </div>
 
 <script>
-  const CACHE_KEY = 'rl_ticker_prices_v2';
-  const CACHE_TTL_MS = 5 * 60 * 1000;
-  const FETCH_TIMEOUT_MS = 2000;
+  const CACHE_KEY = 'rl_ticker_live_v3';
+  const REFRESH_MS = 60 * 1000;
+  const FETCH_TIMEOUT_MS = 2800;
 
-  function applyValues(map: Record<string, string>) {
-    for (const [id, val] of Object.entries(map)) {
-      if (!val) continue;
-      document.querySelectorAll(`[data-ticker-val="${id}"]`).forEach((el) => {
-        el.textContent = val;
+  interface LiveQuote {
+    price: number;
+    formatted: string;
+    changePct: number | null;
+  }
+
+  const lastPrices: Record<string, number> = {};
+
+  function renderPct(pct: number | null | undefined): { text: string; cls: string } | null {
+    if (typeof pct !== 'number' || !Number.isFinite(pct)) return null;
+    if (pct > 0) return { text: `▲ +${pct.toFixed(2)}%`, cls: 'text-[#33A42E]' };
+    if (pct < 0) return { text: `▼ ${pct.toFixed(2)}%`, cls: 'text-[#C32022]' };
+    return { text: '0.00%', cls: 'text-[#5F5F5F]' };
+  }
+
+  function applyQuotes(map: Record<string, LiveQuote>, flashChanges: boolean) {
+    for (const [id, q] of Object.entries(map)) {
+      if (!q || !q.formatted) continue;
+      const prev = lastPrices[id];
+      const changedDir =
+        flashChanges && typeof prev === 'number' && prev !== q.price
+          ? q.price > prev
+            ? 'up'
+            : 'down'
+          : null;
+      lastPrices[id] = q.price;
+
+      document.querySelectorAll<HTMLElement>(`[data-ticker-val="${id}"]`).forEach((el) => {
+        el.textContent = q.formatted;
       });
+
+      const pctInfo = renderPct(q.changePct);
+      document.querySelectorAll<HTMLElement>(`[data-ticker-pct="${id}"]`).forEach((el) => {
+        if (!pctInfo) {
+          el.textContent = '';
+          el.className = 'tabular-mono text-[11px] font-semibold hidden';
+        } else {
+          el.textContent = pctInfo.text;
+          el.className = `tabular-mono text-[11px] font-semibold ${pctInfo.cls}`;
+        }
+      });
+
+      if (changedDir) {
+        const cls = changedDir === 'up' ? 'cf-flash-up' : 'cf-flash-down';
+        document.querySelectorAll<HTMLElement>(`[data-ticker-item="${id}"]`).forEach((el) => {
+          el.classList.remove('cf-flash-up', 'cf-flash-down');
+          void el.offsetWidth;
+          el.classList.add(cls);
+        });
+      }
     }
   }
 
-  function readCache(): Record<string, string> | null {
+  function readCache(): { ts: number; data: Record<string, LiveQuote> } | null {
     try {
       const raw = sessionStorage.getItem(CACHE_KEY);
       if (!raw) return null;
       const parsed = JSON.parse(raw);
       if (!parsed || typeof parsed.ts !== 'number' || !parsed.data) return null;
-      if (Date.now() - parsed.ts > CACHE_TTL_MS) return null;
-      return parsed.data as Record<string, string>;
+      return parsed;
     } catch {
       return null;
     }
   }
 
-  function writeCache(data: Record<string, string>) {
+  function writeCache(data: Record<string, LiveQuote>) {
     try {
       sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));
     } catch {
-      // Ignore storage quota or private-mode restrictions
+      // Ignore storage restrictions
     }
   }
 
@@ -97,94 +176,167 @@ const items = tickerData.items;
     }
   }
 
-  async function refreshTicker() {
-    const cached = readCache();
-    if (cached) {
-      applyValues(cached);
-      return;
+  async function fetchFromEdge(signal: AbortSignal): Promise<Record<string, LiveQuote> | null> {
+    const isLocalAstroPreview =
+      (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') &&
+      window.location.port === '4321';
+    if (isLocalAstroPreview) return null;
+
+    const d = await fetchJsonSafe('/api/market-ticker', signal);
+    if (!d || !Array.isArray(d.items) || d.items.length === 0) return null;
+    const map: Record<string, LiveQuote> = {};
+    for (const item of d.items) {
+      if (item?.id && typeof item.price === 'number' && item.formatted) {
+        map[item.id] = {
+          price: item.price,
+          formatted: item.formatted,
+          changePct: typeof item.changePct === 'number' ? item.changePct : null,
+        };
+      }
+    }
+    return Object.keys(map).length > 0 ? map : null;
+  }
+
+  async function fetchClientFallback(signal: AbortSignal): Promise<Record<string, LiveQuote>> {
+    const start10d = new Date(Date.now() - 10 * 86400 * 1000).toISOString().slice(0, 10);
+    const [binance, frank, erApi, xauApi, xagApi] = await Promise.all([
+      fetchJsonSafe(
+        'https://api.binance.com/api/v3/ticker/24hr?symbols=%5B%22BTCUSDT%22,%22PAXGUSDT%22%5D',
+        signal
+      ),
+      fetchJsonSafe(
+        `https://api.frankfurter.dev/v1/${start10d}..?base=USD&symbols=EUR,GBP,JPY,AUD,CAD`,
+        signal
+      ),
+      fetchJsonSafe('https://open.er-api.com/v6/latest/USD', signal),
+      fetchJsonSafe('https://api.gold-api.com/price/XAU', signal),
+      fetchJsonSafe('https://api.gold-api.com/price/XAG', signal),
+    ]);
+
+    const map: Record<string, LiveQuote> = {};
+
+    let paxgPct: number | null = null;
+    if (Array.isArray(binance)) {
+      for (const row of binance) {
+        const p = parseFloat(row?.lastPrice);
+        const pct = parseFloat(row?.priceChangePercent);
+        if (!Number.isFinite(p) || p <= 0) continue;
+        const cleanPct = Number.isFinite(pct) ? Math.round(pct * 100) / 100 : null;
+        if (row.symbol === 'BTCUSDT') {
+          map.btcusd = { price: p, formatted: Math.round(p).toLocaleString('en-US'), changePct: cleanPct };
+        } else if (row.symbol === 'PAXGUSDT') {
+          paxgPct = cleanPct;
+          map.xauusd = {
+            price: p,
+            formatted: p.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+            changePct: cleanPct,
+          };
+        }
+      }
     }
 
+    if (typeof xauApi?.price === 'number' && xauApi.price > 1000) {
+      map.xauusd = {
+        price: xauApi.price,
+        formatted: xauApi.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+        changePct: paxgPct,
+      };
+    }
+
+    if (typeof xagApi?.price === 'number' && xagApi.price > 5) {
+      map.xagusd = {
+        price: xagApi.price,
+        formatted: xagApi.price.toFixed(2),
+        changePct: null,
+      };
+    }
+
+    const dates = frank?.rates ? Object.keys(frank.rates).sort() : [];
+    if (dates.length >= 2) {
+      const prev = frank.rates[dates[dates.length - 2]];
+      const last = frank.rates[dates[dates.length - 1]];
+      const fxSpecs: [string, string, boolean, number][] = [
+        ['eurusd', 'EUR', true, 4],
+        ['gbpusd', 'GBP', true, 4],
+        ['usdjpy', 'JPY', false, 2],
+        ['audusd', 'AUD', true, 4],
+        ['usdcad', 'CAD', false, 4],
+      ];
+      for (const [id, code, inv, dec] of fxSpecs) {
+        const r0 = prev?.[code];
+        const r1 = last?.[code];
+        if (typeof r0 === 'number' && r0 > 0 && typeof r1 === 'number' && r1 > 0) {
+          const p0 = inv ? 1 / r0 : r0;
+          const p1 = inv ? 1 / r1 : r1;
+          const pct = Math.round(((p1 - p0) / p0) * 10000) / 100;
+          map[id] = { price: p1, formatted: p1.toFixed(dec), changePct: pct };
+        }
+      }
+    }
+
+    const er = erApi?.rates;
+    if (er && typeof er.VND === 'number' && er.VND > 10000) {
+      map.usdvnd = {
+        price: er.VND,
+        formatted: Math.round(er.VND).toLocaleString('en-US'),
+        changePct: null,
+      };
+    }
+
+    return map;
+  }
+
+  let lastFetchTs = 0;
+
+  async function refreshTicker(flashChanges: boolean) {
+    if (document.visibilityState !== 'visible') return;
     const ctrl = new AbortController();
     const timer = window.setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS);
 
     try {
-      const [fx, xau, xag, btc] = await Promise.all([
-        fetchJsonSafe('https://open.er-api.com/v6/latest/USD', ctrl.signal),
-        fetchJsonSafe('https://api.gold-api.com/price/XAU', ctrl.signal),
-        fetchJsonSafe('https://api.gold-api.com/price/XAG', ctrl.signal),
-        fetchJsonSafe('https://api.gold-api.com/price/BTC', ctrl.signal),
-      ]);
-
-      const next: Record<string, string> = {};
-
-      const rates = fx?.rates;
-      if (rates) {
-        if (typeof rates.EUR === 'number' && rates.EUR > 0) {
-          next.eurusd = (1 / rates.EUR).toFixed(4);
-        }
-        if (typeof rates.GBP === 'number' && rates.GBP > 0) {
-          next.gbpusd = (1 / rates.GBP).toFixed(4);
-        }
-        if (typeof rates.JPY === 'number' && rates.JPY > 0) {
-          next.usdjpy = rates.JPY.toFixed(2);
-        }
-        if (typeof rates.AUD === 'number' && rates.AUD > 0) {
-          next.audusd = (1 / rates.AUD).toFixed(4);
-        }
-        if (typeof rates.CAD === 'number' && rates.CAD > 0) {
-          next.usdcad = rates.CAD.toFixed(4);
-        }
-        if (typeof rates.VND === 'number' && rates.VND > 10000) {
-          next.usdvnd = Math.round(rates.VND).toLocaleString('en-US');
-        }
-      }
-
-      if (typeof xau?.price === 'number' && xau.price > 1000) {
-        next.xauusd = xau.price.toLocaleString('en-US', {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2,
-        });
-      }
-
-      if (typeof xag?.price === 'number' && xag.price > 5) {
-        next.xagusd = xag.price.toLocaleString('en-US', {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2,
-        });
-      }
-
-      let btcPrice = typeof btc?.price === 'number' && btc.price > 1000 ? btc.price : null;
-      if (btcPrice === null && !ctrl.signal.aborted) {
-        const cb = await fetchJsonSafe('https://api.coinbase.com/v2/prices/BTC-USD/spot', ctrl.signal);
-        const amt = parseFloat(cb?.data?.amount);
-        if (Number.isFinite(amt) && amt > 1000) btcPrice = amt;
-      }
-      if (btcPrice !== null) {
-        next.btcusd = Math.round(btcPrice).toLocaleString('en-US');
-      }
-
-      if (Object.keys(next).length > 0) {
-        applyValues(next);
-        writeCache(next);
+      const data = (await fetchFromEdge(ctrl.signal)) || (await fetchClientFallback(ctrl.signal));
+      if (data && Object.keys(data).length > 0) {
+        lastFetchTs = Date.now();
+        applyQuotes(data, flashChanges);
+        writeCache(data);
       }
     } catch {
-      // Silently keep static SSR baseline values
+      // Preserve SSR baseline silently
     } finally {
       window.clearTimeout(timer);
     }
   }
 
-  const scheduleRefresh = () => {
-    if ('requestIdleCallback' in window) {
-      window.requestIdleCallback(() => void refreshTicker(), { timeout: 1200 });
+  function initTicker() {
+    const cached = readCache();
+    if (cached && Date.now() - cached.ts < REFRESH_MS) {
+      lastFetchTs = cached.ts;
+      applyQuotes(cached.data, false);
     } else {
-      window.setTimeout(() => void refreshTicker(), 150);
+      if (cached) applyQuotes(cached.data, false);
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(() => void refreshTicker(false), { timeout: 1000 });
+      } else {
+        window.setTimeout(() => void refreshTicker(false), 120);
+      }
     }
-  };
+
+    window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        void refreshTicker(true);
+      }
+    }, REFRESH_MS);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && Date.now() - lastFetchTs >= REFRESH_MS) {
+        void refreshTicker(true);
+      }
+    });
+  }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', scheduleRefresh, { once: true });
+    document.addEventListener('DOMContentLoaded', initTicker, { once: true });
   } else {
-    scheduleRefresh();
+    initTicker();
   }
 </script>

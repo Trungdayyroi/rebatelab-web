@@ -211,7 +211,13 @@ const guidesHref = getLocalizedPath(locale, 'guides');
         t.classList.toggle('border-[#D6D8DB]', !on);
       });
       hPanels.forEach((p) => {
-        p.hidden = p.dataset.homeStepPanel !== target;
+        const show = p.dataset.homeStepPanel === target;
+        p.hidden = !show;
+        if (show) {
+          p.classList.remove('cf-tab-fade');
+          void p.offsetWidth;
+          p.classList.add('cf-tab-fade');
+        }
       });
     });
   });

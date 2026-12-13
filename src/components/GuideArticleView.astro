@@ -50,7 +50,7 @@ const labels =
       };
 ---
 
-<BaseLayout title={item.seoTitle} description={item.metaDescription} routeKey={guide.routeKey} locale={locale}>
+<BaseLayout title={item.seoTitle} description={item.metaDescription} routeKey={guide.routeKey} locale={locale} ogType="article">
   <PageSchema
     slot="head"
     kind="article"
@@ -313,20 +313,3 @@ const labels =
     </div>
   </div>
 </BaseLayout>
-
-<script is:inline>
-  document.querySelectorAll('[data-guide-copy]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var code = btn.getAttribute('data-guide-copy') || '';
-      var copyLabel = btn.getAttribute('data-copy-label') || 'Copy';
-      var copiedLabel = btn.getAttribute('data-copied-label') || 'Copied';
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(code).catch(function () {});
-      }
-      btn.textContent = copiedLabel;
-      setTimeout(function () {
-        btn.textContent = copyLabel;
-      }, 1500);
-    });
-  });
-</script>

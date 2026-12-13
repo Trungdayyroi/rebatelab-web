@@ -1,10 +1,8 @@
 ---
 import '@fontsource/be-vietnam-pro/400.css';
-import '@fontsource/be-vietnam-pro/500.css';
 import '@fontsource/be-vietnam-pro/600.css';
 import '@fontsource/be-vietnam-pro/700.css';
 import '@fontsource/jetbrains-mono/400.css';
-import '@fontsource/jetbrains-mono/500.css';
 import '@fontsource/jetbrains-mono/700.css';
 import '../styles/global.css';
 
@@ -299,6 +297,20 @@ const isActive = (k: RouteKey) => {
       </div>
     </footer>
 
+    <div
+      id="cf-copy-toast"
+      role="status"
+      aria-live="polite"
+      class="cf-toast"
+      data-prefix-code={locale === 'vi' ? 'Đã chép mã:' : 'Copied code:'}
+      data-prefix-text={locale === 'vi' ? 'Đã sao chép nội dung' : 'Copied to clipboard'}
+    >
+      <svg class="w-4 h-4 text-[#4ADE80] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+      <span id="cf-copy-toast-msg"></span>
+    </div>
+
     <script>
       const mBtn = document.getElementById('cf-mobile-menu-btn');
       const mDrawer = document.getElementById('cf-mobile-drawer');
@@ -307,6 +319,70 @@ const isActive = (k: RouteKey) => {
         const willOpen = mDrawer.hidden;
         mDrawer.hidden = !willOpen;
         mBtn.setAttribute('aria-expanded', String(willOpen));
+      });
+
+      const toastEl = document.getElementById('cf-copy-toast');
+      const toastMsg = document.getElementById('cf-copy-toast-msg');
+      let toastTimer = 0;
+
+      const CHECK_SVG = '<polyline points="20 6 9 17 4 12"></polyline>';
+
+      function showCopyToast(value: string) {
+        if (!toastEl || !toastMsg) return;
+        const isShortCode = value.length <= 24 && !value.includes('\n');
+        const prefixCode = toastEl.dataset.prefixCode || 'Copied code:';
+        const prefixText = toastEl.dataset.prefixText || 'Copied to clipboard';
+        toastMsg.textContent = isShortCode ? `${prefixCode} ${value}` : prefixText;
+        toastEl.classList.add('cf-toast-show');
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => {
+          toastEl.classList.remove('cf-toast-show');
+        }, 2000);
+      }
+
+      document.addEventListener('click', async (ev) => {
+        const target = ev.target as HTMLElement | null;
+        const btn = target?.closest<HTMLButtonElement>('[data-copy-code], [data-guide-copy]');
+        if (!btn) return;
+        const value = btn.getAttribute('data-copy-code') || btn.getAttribute('data-guide-copy') || '';
+        if (!value) return;
+
+        try {
+          await navigator.clipboard.writeText(value);
+        } catch {
+          // Fallback silently if clipboard permission denied
+        }
+
+        const copiedText = btn.getAttribute('data-copied-text') || btn.getAttribute('data-copied-label') || 'Copied';
+        const svg = btn.querySelector('svg');
+        const span = btn.querySelector('span');
+        const origSvgHtml = svg ? (btn.dataset.origSvgHtml ?? svg.innerHTML) : '';
+        const origText = span ? (btn.dataset.origText ?? span.textContent ?? '') : (btn.dataset.origText ?? btn.textContent ?? '');
+
+        if (svg && !btn.dataset.origSvgHtml) btn.dataset.origSvgHtml = origSvgHtml;
+        if (!btn.dataset.origText) btn.dataset.origText = origText;
+
+        if (svg) svg.innerHTML = CHECK_SVG;
+        if (span) {
+          span.textContent = svg ? copiedText : `✓ ${copiedText}`;
+        } else {
+          btn.textContent = `✓ ${copiedText}`;
+        }
+
+        const prevReset = Number(btn.dataset.resetTimer || '0');
+        if (prevReset) window.clearTimeout(prevReset);
+        btn.dataset.resetTimer = String(
+          window.setTimeout(() => {
+            if (svg && btn.dataset.origSvgHtml) svg.innerHTML = btn.dataset.origSvgHtml;
+            if (span) {
+              span.textContent = btn.dataset.origText || '';
+            } else {
+              btn.textContent = btn.dataset.origText || '';
+            }
+          }, 1800)
+        );
+
+        showCopyToast(value);
       });
     </script>
   </body>

@@ -214,10 +214,13 @@ const sessions: SessionSpec[] = [
         }
 
         const isOpen = openH < closeH ? utcH >= openH && utcH < closeH : utcH >= openH || utcH < closeH;
-        badge.textContent = isOpen ? openLbl : closedLbl;
-        badge.className = isOpen
-          ? 'px-1.5 py-0.5 rounded-[2px] text-[10px] font-bold uppercase bg-[#ECFDF3] border border-[#BBF7D0] text-[#16803C]'
-          : 'px-1.5 py-0.5 rounded-[2px] text-[10px] font-bold uppercase bg-[#F1F3F6] text-[#767676]';
+        if (isOpen) {
+          badge.innerHTML = `<span class="relative inline-flex w-1.5 h-1.5 shrink-0" aria-hidden="true"><span class="cf-live-ping absolute inline-flex h-full w-full rounded-full bg-[#33A42E] opacity-75"></span><span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#33A42E]"></span></span><span>${openLbl}</span>`;
+          badge.className = 'inline-flex items-center gap-1.5 px-1.5 py-0.5 rounded-[2px] text-[10px] font-bold uppercase bg-[#ECFDF3] border border-[#BBF7D0] text-[#16803C]';
+        } else {
+          badge.textContent = closedLbl;
+          badge.className = 'px-1.5 py-0.5 rounded-[2px] text-[10px] font-bold uppercase bg-[#F1F3F6] text-[#767676]';
+        }
       });
     };
 
