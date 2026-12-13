@@ -44,67 +44,67 @@
   "accountTiers": [
     {
       "name": "Standard",
-      "spreadInfo": { "vi": "Từ 0.2 pip (~$20/lot XAU)", "en": "From 0.2 pips (~$20/lot XAU)" },
-      "commissionInfo": { "vi": "$0", "en": "$0" },
-      "xauRebateLabel": { "vi": "$3.60 / lot (Vàng XAU)", "en": "$3.60 / lot (XAU/USD)" },
+      "spreadInfo": { "vi": "Từ 0.2 pip", "en": "From 0.2 pips" },
+      "commissionInfo": { "vi": "Phí $0", "en": "$0 fee" },
+      "xauRebateLabel": { "vi": "$3.60/lot (XAU)", "en": "$3.60/lot (XAU)" },
       "calcXauRatePerLot": 3.6,
       "typicalCostUsdPerLot": 20.0,
       "eligible": true,
       "note": {
-        "vi": "Phổ biến nhất, không phí commission, hoàn trực tiếp theo spread đóng lệnh.",
-        "en": "Most popular tier, zero commission, automated daily cashback on closed volume."
+        "vi": "Phổ biến nhất",
+        "en": "Most popular"
       }
     },
     {
       "name": "Standard Cent",
-      "spreadInfo": { "vi": "Từ 0.3 pip (đơn vị Cent)", "en": "From 0.3 pips (Cent lots)" },
-      "commissionInfo": { "vi": "$0", "en": "$0" },
-      "xauRebateLabel": { "vi": "Tỷ lệ tương đương Standard (USC)", "en": "Proportional to Standard (USC)" },
+      "spreadInfo": { "vi": "Từ 0.3 pip", "en": "From 0.3 pips" },
+      "commissionInfo": { "vi": "Phí $0", "en": "$0 fee" },
+      "xauRebateLabel": { "vi": "Theo tỷ lệ Standard (USC)", "en": "Standard ratio (USC)" },
       "calcXauRatePerLot": 0.04,
       "typicalCostUsdPerLot": 0.2,
       "eligible": true,
       "note": {
-        "vi": "Phù hợp kiểm thử EA hoặc vốn nhỏ (1 lot Cent = 0.01 lot chuẩn).",
-        "en": "Built for EA testing and smaller balances (1 Cent lot = 0.01 standard lot)."
+        "vi": "Vốn nhỏ · Test EA",
+        "en": "Low capital · EA"
       }
     },
     {
       "name": "Pro",
       "spreadInfo": { "vi": "Từ 0.1 pip", "en": "From 0.1 pips" },
-      "commissionInfo": { "vi": "$0", "en": "$0" },
-      "xauRebateLabel": { "vi": "Theo biểu phí Pro (Tới $15.30/lot)", "en": "Pro schedule (Up to $15.30/lot)" },
+      "commissionInfo": { "vi": "Phí $0", "en": "$0 fee" },
+      "xauRebateLabel": { "vi": "Tới $15.30/lot", "en": "Up to $15.30/lot" },
       "calcXauRatePerLot": 2.25,
       "typicalCostUsdPerLot": 12.5,
       "eligible": true,
       "note": {
-        "vi": "Spread thấp hơn Standard, tổng chi phí ròng tối ưu cho trader vào lệnh nhiều.",
-        "en": "Tighter spreads than Standard with competitive net cost for active traders."
+        "vi": "Khối lượng lớn",
+        "en": "High volume"
       }
     },
     {
       "name": "Raw Spread",
       "spreadInfo": { "vi": "Từ 0.0 pip", "en": "From 0.0 pips" },
-      "commissionInfo": { "vi": "Lên tới $3.50/chiều ($7/lot)", "en": "Up to $3.50/side ($7/lot RT)" },
-      "xauRebateLabel": { "vi": "Cố định theo mã (Tới $15.30/lot)", "en": "Fixed per symbol (Up to $15.30/lot)" },
+      "commissionInfo": { "vi": "$3.50/chiều", "en": "$3.50/side" },
+      "xauRebateLabel": { "vi": "Tới $15.30/lot", "en": "Up to $15.30/lot" },
       "calcXauRatePerLot": 1.35,
       "typicalCostUsdPerLot": 10.5,
       "eligible": true,
       "note": {
-        "vi": "Phù hợp scalping Vàng và Forex chính cần chênh lệch sát 0.",
-        "en": "Designed for Gold and major FX scalpers requiring raw pricing."
+        "vi": "Scalping · Spread 0",
+        "en": "Scalping · Raw 0"
       }
     },
     {
       "name": "Zero",
-      "spreadInfo": { "vi": "0.0 pip phần lớn phiên chính", "en": "0.0 pips on top 30 symbols" },
-      "commissionInfo": { "vi": "Từ $0.20/chiều tùy sản phẩm", "en": "From $0.20/side by symbol" },
-      "xauRebateLabel": { "vi": "Cố định theo mã (Tới $15.30/lot)", "en": "Fixed per symbol (Up to $15.30/lot)" },
+      "spreadInfo": { "vi": "0.0 pip", "en": "0.0 pips" },
+      "commissionInfo": { "vi": "Từ $0.20/chiều", "en": "From $0.20/side" },
+      "xauRebateLabel": { "vi": "Tới $15.30/lot", "en": "Up to $15.30/lot" },
       "calcXauRatePerLot": 1.35,
       "typicalCostUsdPerLot": 11.0,
       "eligible": true,
       "note": {
-        "vi": "Giữ spread 0.0 trên 30 cặp chính, hoàn phí tự động mỗi ngày.",
-        "en": "Zero spread on top 30 instruments with daily automated cashback."
+        "vi": "30 cặp chính · 0 pip",
+        "en": "Top 30 pairs · 0 pip"
       }
     }
   ],

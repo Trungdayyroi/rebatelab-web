@@ -9,7 +9,7 @@ import { UI } from '../i18n/ui';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageSchema from './PageSchema.astro';
 import BrokerCompareTable from './BrokerCompareTable.astro';
-import SidebarQuickCalc from './SidebarQuickCalc.astro';
+import MultiBrokerCalculator from './MultiBrokerCalculator.astro';
 import HomeFaqBlock from './HomeFaqBlock.astro';
 import Icon from './Icon.astro';
 
@@ -44,7 +44,7 @@ const guidesHref = getLocalizedPath(locale, 'guides');
     faqs={homeFaq.faqs}
   />
 
-  <div class="max-w-[1140px] mx-auto px-4 py-4 sm:py-5">
+  <div class="max-w-[1140px] mx-auto px-4 py-4 sm:py-5 space-y-5">
     <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_336px] gap-6 items-start">
       <div class="space-y-5 min-w-0">
         <section class="cf-panel p-4 sm:p-5 space-y-2 border-t-[3px] border-t-[#004370]">
@@ -57,102 +57,10 @@ const guidesHref = getLocalizedPath(locale, 'guides');
         </section>
 
         <BrokerCompareTable brokers={brokers} locale={locale} showHeaderLink={true} />
-
-        <div class="lg:hidden">
-          <SidebarQuickCalc brokers={brokers} locale={locale} instanceId="mobile" />
-        </div>
-
-        <section id="how-to-start" aria-labelledby="steps-heading" class="cf-panel p-4 sm:p-5 space-y-4">
-          <div class="cf-section-head">
-            <h2 id="steps-heading" class="text-[17px] sm:text-[19px] font-bold text-[#1C1C1C]">
-              {ui.stepsSectionTitle}
-            </h2>
-            <a href={ibHref} class="text-[12px] font-semibold text-[#0B75B1] hover:underline whitespace-nowrap shrink-0">
-              {ui.ibTransferCta}
-            </a>
-          </div>
-
-          <div role="tablist" aria-label={ui.stepsSectionTitle} class="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              role="tab"
-              aria-selected="true"
-              data-home-step-tab="new"
-              class="py-2 px-3 rounded-[4px] border text-[13px] font-bold bg-[#004370] text-white border-[#004370] cursor-pointer transition-colors"
-            >
-              {ui.tabNewTrader}
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected="false"
-              data-home-step-tab="existing"
-              class="py-2 px-3 rounded-[4px] border text-[13px] font-bold bg-[#F8FAFC] text-[#333333] border-[#D6D8DB] hover:border-[#004370] cursor-pointer transition-colors"
-            >
-              {ui.tabExistingTrader}
-            </button>
-          </div>
-
-          <div data-home-step-panel="new" class="grid grid-cols-1 md:grid-cols-3 gap-3">
-            {ui.newSteps.map((s) => (
-              <div class="rounded-[4px] border border-[#E5E7EB] bg-[#F8FAFC] p-3.5 space-y-1.5">
-                <h3 class="text-[14px] font-bold text-[#004370]">{s.title}</h3>
-                <p class="text-[13px] text-[#5F5F5F] leading-relaxed">{s.desc}</p>
-              </div>
-            ))}
-          </div>
-
-          <div data-home-step-panel="existing" hidden class="grid grid-cols-1 md:grid-cols-3 gap-3">
-            {ui.existingSteps.map((s) => (
-              <div class="rounded-[4px] border border-[#E5E7EB] bg-[#F8FAFC] p-3.5 space-y-1.5">
-                <h3 class="text-[14px] font-bold text-[#004370]">{s.title}</h3>
-                <p class="text-[13px] text-[#5F5F5F] leading-relaxed">{s.desc}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section id="analysis" aria-labelledby="analysis-heading" class="cf-panel p-4 sm:p-5 space-y-3">
-          <div class="cf-section-head">
-            <h2 id="analysis-heading" class="text-[17px] sm:text-[19px] font-bold text-[#1C1C1C]">
-              {ui.guidesSectionTitle}
-            </h2>
-            <a href={guidesHref} class="text-[12px] font-semibold text-[#0B75B1] hover:underline whitespace-nowrap shrink-0">
-              {ui.guidesAllLink}
-            </a>
-          </div>
-
-          <div class="divide-y divide-[#EEEEEE]">
-            {guides.map((g) => (
-              <article class="py-3 first:pt-1 last:pb-1 space-y-1">
-                <div class="flex flex-wrap items-center gap-2 text-[11px] text-[#767676]">
-                  <span class="px-1.5 py-0.5 rounded-[2px] bg-[#F1F3F6] text-[#004370] font-semibold uppercase">
-                    {g.tag}
-                  </span>
-                  <span class="tabular-mono">{g.date}</span>
-                  <span>·</span>
-                  <span>{g.readTime}</span>
-                </div>
-                <h3 class="text-[15px] sm:text-[16px] font-bold text-[#1C1C1C] leading-snug">
-                  <a href={getLocalizedPath(locale, g.routeKey)} class="hover:text-[#0B75B1] transition-colors">
-                    {g.title}
-                  </a>
-                </h3>
-                <p class="text-[13px] text-[#5F5F5F] leading-relaxed">{g.excerpt}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <HomeFaqBlock locale={locale} />
       </div>
 
-      <aside class="space-y-4 lg:sticky lg:top-[58px]">
-        <div class="hidden lg:block">
-          <SidebarQuickCalc brokers={brokers} locale={locale} instanceId="desktop" />
-        </div>
-
-        <section class="cf-panel p-4 space-y-3">
+      <aside class="space-y-4">
+        <section class="cf-panel p-4 space-y-3 border-t-[3px] border-t-[#004370]">
           <h2 class="text-[14px] font-bold text-[#004370] border-b border-[#EEEEEE] pb-2">
             {ui.sidebarCheckBoxTitle}
           </h2>
@@ -197,6 +105,92 @@ const guidesHref = getLocalizedPath(locale, 'guides');
         </section>
       </aside>
     </div>
+
+    <MultiBrokerCalculator brokers={brokers} locale={locale} />
+
+    <section id="how-to-start" aria-labelledby="steps-heading" class="cf-panel p-4 sm:p-5 space-y-4">
+      <div class="cf-section-head">
+        <h2 id="steps-heading" class="text-[17px] sm:text-[19px] font-bold text-[#1C1C1C]">
+          {ui.stepsSectionTitle}
+        </h2>
+        <a href={ibHref} class="text-[12px] font-semibold text-[#0B75B1] hover:underline whitespace-nowrap shrink-0">
+          {ui.ibTransferCta}
+        </a>
+      </div>
+
+      <div role="tablist" aria-label={ui.stepsSectionTitle} class="grid grid-cols-2 gap-2">
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          data-home-step-tab="new"
+          class="py-2 px-3 rounded-[4px] border text-[13px] font-bold bg-[#004370] text-white border-[#004370] cursor-pointer transition-colors"
+        >
+          {ui.tabNewTrader}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-home-step-tab="existing"
+          class="py-2 px-3 rounded-[4px] border text-[13px] font-bold bg-[#F8FAFC] text-[#333333] border-[#D6D8DB] hover:border-[#004370] cursor-pointer transition-colors"
+        >
+          {ui.tabExistingTrader}
+        </button>
+      </div>
+
+      <div data-home-step-panel="new" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        {ui.newSteps.map((s) => (
+          <div class="rounded-[4px] border border-[#E5E7EB] bg-[#F8FAFC] p-3.5 space-y-1.5">
+            <h3 class="text-[14px] font-bold text-[#004370]">{s.title}</h3>
+            <p class="text-[13px] text-[#5F5F5F] leading-relaxed">{s.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <div data-home-step-panel="existing" hidden class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        {ui.existingSteps.map((s) => (
+          <div class="rounded-[4px] border border-[#E5E7EB] bg-[#F8FAFC] p-3.5 space-y-1.5">
+            <h3 class="text-[14px] font-bold text-[#004370]">{s.title}</h3>
+            <p class="text-[13px] text-[#5F5F5F] leading-relaxed">{s.desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="analysis" aria-labelledby="analysis-heading" class="cf-panel p-4 sm:p-5 space-y-3">
+      <div class="cf-section-head">
+        <h2 id="analysis-heading" class="text-[17px] sm:text-[19px] font-bold text-[#1C1C1C]">
+          {ui.guidesSectionTitle}
+        </h2>
+        <a href={guidesHref} class="text-[12px] font-semibold text-[#0B75B1] hover:underline whitespace-nowrap shrink-0">
+          {ui.guidesAllLink}
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+        {guides.map((g) => (
+          <article class="rounded-[4px] border border-[#E5E7EB] bg-[#FAFBFC] p-3.5 flex flex-col justify-between space-y-2 hover:border-[#0B75B1] transition-colors">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-[#767676]">
+                <span class="px-1.5 py-0.5 rounded-[2px] bg-[#EFF6FF] text-[#004370] font-semibold uppercase">
+                  {g.tag}
+                </span>
+                <span class="tabular-mono">{g.readTime}</span>
+              </div>
+              <h3 class="text-[15px] font-bold text-[#1C1C1C] leading-snug">
+                <a href={getLocalizedPath(locale, g.routeKey)} class="hover:text-[#0B75B1] transition-colors">
+                  {g.title}
+                </a>
+              </h3>
+              <p class="text-[13px] text-[#5F5F5F] leading-relaxed">{g.excerpt}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <HomeFaqBlock locale={locale} />
   </div>
 </BaseLayout>
 

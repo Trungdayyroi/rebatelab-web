@@ -12,59 +12,54 @@ const ui = UI[locale];
 ---
 
 <section id="rebate-rates" aria-labelledby="rebate-rates-heading" class="cf-panel p-4 sm:p-5 space-y-3.5">
-  <div class="cf-section-head flex-wrap">
+  <div class="cf-section-head">
     <h2 id="rebate-rates-heading" class="text-[17px] sm:text-[19px] font-bold text-[#1C1C1C]">
       {ui.ratesSectionTitle} — {broker.name}
     </h2>
   </div>
 
-  <p class="text-[13px] text-[#5F5F5F] leading-relaxed">{ui.ratesSectionNote}</p>
-
   <div class="hidden sm:block border border-[#E5E7EB] rounded-[4px] overflow-hidden">
     <table class="cf-table">
       <thead>
         <tr>
-          <th scope="col" class="w-[16%]">{ui.colAccountTier}</th>
-          <th scope="col" class="w-[26%]">{ui.colSpread} &amp; {ui.colCommission}</th>
-          <th scope="col" class="w-[26%]">{ui.colRebate}</th>
-          <th scope="col" class="w-[32%]">{ui.colNotes}</th>
+          <th scope="col" class="w-[18%]">{ui.colAccountTier}</th>
+          <th scope="col" class="w-[32%]">{ui.colSpread} &amp; {ui.colCommission}</th>
+          <th scope="col" class="w-[27%]">{ui.colRebate}</th>
+          <th scope="col" class="w-[23%]">{ui.colNotes}</th>
         </tr>
       </thead>
       <tbody>
         {broker.accountTiers.map((tier) => (
           <tr>
-            <th scope="row" class="font-bold text-[#1C1C1C] align-top">{tier.name}</th>
-            <td class="text-[12px] text-[#333333] align-top leading-snug">
-              <div class="font-medium">{tier.spreadInfo[locale]}</div>
-              <div class="text-[11px] text-[#767676] mt-0.5">
-                {ui.colCommission}: <span class="tabular-mono text-[#333333]">{tier.commissionInfo[locale]}</span>
-              </div>
+            <th scope="row" class="font-bold text-[#1C1C1C] whitespace-nowrap">{tier.name}</th>
+            <td class="text-[13px] text-[#333333] tabular-mono leading-snug">
+              {tier.spreadInfo[locale]} <span class="text-[#999999]">·</span> {tier.commissionInfo[locale]}
             </td>
-            <td class="align-top leading-snug">
+            <td class="leading-snug">
               <span class={`tabular-mono text-[13px] font-bold ${tier.eligible ? 'text-[#16803C]' : 'text-[#C32022]'}`}>
                 {tier.xauRebateLabel[locale]}
               </span>
             </td>
-            <td class="text-[12px] text-[#5F5F5F] align-top leading-snug">{tier.note[locale]}</td>
+            <td class="text-[12px] text-[#5F5F5F] font-medium leading-snug">{tier.note[locale]}</td>
           </tr>
         ))}
       </tbody>
     </table>
   </div>
 
-  <div class="sm:hidden space-y-2.5">
+  <div class="sm:hidden space-y-2">
     {broker.accountTiers.map((tier) => (
-      <div class="rounded-[4px] border border-[#E5E7EB] bg-[#F8FAFC] p-3 space-y-1.5 text-[13px]">
+      <div class="rounded-[4px] border border-[#E5E7EB] bg-[#F8FAFC] p-3 space-y-1 text-[13px]">
         <div class="flex items-center justify-between gap-2">
           <span class="font-bold text-[#1C1C1C]">{tier.name}</span>
           <span class={`tabular-mono text-[12px] font-bold ${tier.eligible ? 'text-[#16803C]' : 'text-[#C32022]'}`}>
             {tier.xauRebateLabel[locale]}
           </span>
         </div>
-        <p class="text-[12px] text-[#333333]">
-          {tier.spreadInfo[locale]} · {ui.colCommission}: <span class="tabular-mono">{tier.commissionInfo[locale]}</span>
-        </p>
-        <p class="text-[12px] text-[#5F5F5F] leading-snug">{tier.note[locale]}</p>
+        <div class="flex items-center justify-between gap-2 text-[12px]">
+          <span class="text-[#333333] tabular-mono">{tier.spreadInfo[locale]} · {tier.commissionInfo[locale]}</span>
+          <span class="text-[#5F5F5F] font-medium shrink-0">{tier.note[locale]}</span>
+        </div>
       </div>
     ))}
   </div>

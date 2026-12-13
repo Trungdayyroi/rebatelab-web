@@ -44,54 +44,54 @@
   "accountTiers": [
     {
       "name": "Premium",
-      "spreadInfo": { "vi": "Từ 1.2 pip (spread gốc sàn)", "en": "From 1.2 pips (original spread)" },
-      "commissionInfo": { "vi": "$0", "en": "$0" },
-      "xauRebateLabel": { "vi": "$5.85 / lot (Vàng XAU)", "en": "$5.85 / lot (XAU/USD)" },
+      "spreadInfo": { "vi": "Từ 1.2 pip", "en": "From 1.2 pips" },
+      "commissionInfo": { "vi": "Phí $0", "en": "$0 fee" },
+      "xauRebateLabel": { "vi": "$5.85/lot (XAU)", "en": "$5.85/lot (XAU)" },
       "calcXauRatePerLot": 5.85,
       "typicalCostUsdPerLot": 24.0,
       "eligible": true,
       "note": {
-        "vi": "Nạp tối thiểu $0, giữ nguyên spread gốc của sàn HFM không cộng phí ẩn.",
-        "en": "$0 min deposit on original HFM spreads with zero added markup."
+        "vi": "Phổ biến · Nạp từ $0",
+        "en": "Popular · $0 min"
       }
     },
     {
       "name": "Zero",
       "spreadInfo": { "vi": "Từ 0.0 pip", "en": "From 0.0 pips" },
-      "commissionInfo": { "vi": "$3/chiều FX ($6/lot)", "en": "$3/side FX ($6/lot RT)" },
-      "xauRebateLabel": { "vi": "Tới $5.85 / lot Vàng", "en": "Up to $5.85 / lot Gold" },
+      "commissionInfo": { "vi": "$3/chiều FX", "en": "$3/side FX" },
+      "xauRebateLabel": { "vi": "Tới $5.85/lot (XAU)", "en": "Up to $5.85/lot (XAU)" },
       "calcXauRatePerLot": 5.85,
       "typicalCostUsdPerLot": 16.0,
       "eligible": true,
       "note": {
-        "vi": "Tối ưu cho scalping Vàng & Forex: spread sát 0 kết hợp hoàn phí đều hằng ngày.",
-        "en": "Ideal for Gold & FX scalpers combining tight spreads with daily rebates."
+        "vi": "Scalping · Spread 0",
+        "en": "Scalping · Raw 0"
       }
     },
     {
       "name": "Pro",
-      "spreadInfo": { "vi": "Từ 0.5 pip (nạp min $100)", "en": "From 0.5 pips ($100 min deposit)" },
-      "commissionInfo": { "vi": "$0", "en": "$0" },
-      "xauRebateLabel": { "vi": "Theo biểu phí Pro", "en": "Pro schedule" },
+      "spreadInfo": { "vi": "Từ 0.5 pip", "en": "From 0.5 pips" },
+      "commissionInfo": { "vi": "Phí $0 · Min $100", "en": "$0 fee · $100 min" },
+      "xauRebateLabel": { "vi": "Tới $11.70/lot", "en": "Up to $11.70/lot" },
       "calcXauRatePerLot": 3.2,
       "typicalCostUsdPerLot": 15.0,
       "eligible": true,
       "note": {
-        "vi": "Spread thấp không tính phí commission riêng, tối ưu chi phí ròng.",
-        "en": "Tighter spreads with zero separate commission for balanced net costs."
+        "vi": "Khối lượng lớn",
+        "en": "High volume"
       }
     },
     {
       "name": "Cent",
-      "spreadInfo": { "vi": "Từ 1.2 pip (đơn vị Cent)", "en": "From 1.2 pips (Cent units)" },
-      "commissionInfo": { "vi": "$0", "en": "$0" },
-      "xauRebateLabel": { "vi": "Tỷ lệ tương đương theo lot Cent", "en": "Proportional per Cent lot" },
+      "spreadInfo": { "vi": "Từ 1.2 pip", "en": "From 1.2 pips" },
+      "commissionInfo": { "vi": "Phí $0", "en": "$0 fee" },
+      "xauRebateLabel": { "vi": "Theo tỷ lệ Cent", "en": "Cent lot ratio" },
       "calcXauRatePerLot": 0.06,
       "typicalCostUsdPerLot": 0.24,
       "eligible": true,
       "note": {
-        "vi": "Nạp tối thiểu $0, phù hợp người mới hoặc chạy EA vốn nhỏ.",
-        "en": "$0 min deposit, suitable for beginners or low-capital EA testing."
+        "vi": "Vốn nhỏ · Test EA",
+        "en": "Low capital · EA"
       }
     }
   ],

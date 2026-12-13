@@ -38,10 +38,10 @@ const payload = JSON.stringify({
   data-multi-rebate-calc={payload}
 >
   <div class="cf-section-head">
-    <h2 id="mbc-heading" class="text-[18px] font-bold text-[#1C1C1C]">
+    <h2 id="mbc-heading" class="text-[17px] sm:text-[19px] font-bold text-[#1C1C1C]">
       {locale === 'vi'
-        ? 'So Sánh Tiền Hoàn Phí 3 Sàn Theo Khối Lượng Vàng (XAU/USD)'
-        : 'Compare Monthly & Annual XAU/USD Cashback Across All 3 Brokers'}
+        ? 'Máy Tính Hoàn Phí Forex 3 Sàn (Exness · XM · HFM)'
+        : '3-Broker Forex Rebate Calculator (Exness · XM · HFM)'}
     </h2>
   </div>
 
@@ -199,6 +199,8 @@ const payload = JSON.stringify({
     });
 
     box.querySelectorAll<HTMLButtonElement>('[data-copy-code]').forEach((btn) => {
+      if (btn.dataset.copyBound === '1') return;
+      btn.dataset.copyBound = '1';
       btn.addEventListener('click', async () => {
         const code = btn.dataset.copyCode || '';
         const span = btn.querySelector('span');

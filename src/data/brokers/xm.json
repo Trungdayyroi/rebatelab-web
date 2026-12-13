@@ -44,41 +44,41 @@
   "accountTiers": [
     {
       "name": "Standard",
-      "spreadInfo": { "vi": "Từ 1.6 pip (~$27/lot XAU)", "en": "From 1.6 pips (~$27/lot XAU)" },
-      "commissionInfo": { "vi": "$0", "en": "$0" },
-      "xauRebateLabel": { "vi": "$5.85 / lot (Vàng XAU)", "en": "$5.85 / lot (XAU/USD)" },
+      "spreadInfo": { "vi": "Từ 1.6 pip", "en": "From 1.6 pips" },
+      "commissionInfo": { "vi": "Phí $0", "en": "$0 fee" },
+      "xauRebateLabel": { "vi": "$5.85/lot (XAU)", "en": "$5.85/lot (XAU)" },
       "calcXauRatePerLot": 5.85,
       "typicalCostUsdPerLot": 27.0,
       "eligible": true,
       "note": {
-        "vi": "Hoàn cố định cao trên Vàng và Forex chính, tự động trả về Ví My Wallet mỗi sáng.",
-        "en": "Strong fixed cashback on Gold and major FX, credited every morning to My Wallet."
+        "vi": "Hoàn Vàng cao nhất",
+        "en": "Top Gold cashback"
       }
     },
     {
       "name": "Ultra Low",
-      "spreadInfo": { "vi": "Từ 0.8 pip (miễn swap nhiều mã)", "en": "From 0.8 pips (swap-free majors)" },
-      "commissionInfo": { "vi": "$0", "en": "$0" },
+      "spreadInfo": { "vi": "Từ 0.8 pip", "en": "From 0.8 pips" },
+      "commissionInfo": { "vi": "Phí $0 · Free Swap", "en": "$0 fee · Swap-free" },
       "xauRebateLabel": { "vi": "Theo biểu phí Ultra Low", "en": "Ultra Low schedule" },
       "calcXauRatePerLot": 2.9,
       "typicalCostUsdPerLot": 16.0,
       "eligible": true,
       "note": {
-        "vi": "Spread gốc thấp hơn Standard rõ rệt; hợp trader giữ lệnh hoặc tối ưu chi phí ròng.",
-        "en": "Significantly tighter base spreads than Standard; ideal for net-cost optimization."
+        "vi": "Giữ lệnh · Spread thấp",
+        "en": "Swing · Low spread"
       }
     },
     {
       "name": "Shares",
-      "spreadInfo": { "vi": "Theo sàn cổ phiếu niêm yết", "en": "Exchange-based pricing" },
-      "commissionInfo": { "vi": "Theo biểu phí cổ phiếu", "en": "Per share schedule" },
-      "xauRebateLabel": { "vi": "Không áp dụng hoàn phí", "en": "Not eligible for rebates" },
+      "spreadInfo": { "vi": "Giá sàn niêm yết", "en": "Exchange pricing" },
+      "commissionInfo": { "vi": "Theo mã CP", "en": "Per share" },
+      "xauRebateLabel": { "vi": "Không hoàn phí", "en": "Not eligible" },
       "calcXauRatePerLot": 0,
       "typicalCostUsdPerLot": 10.0,
       "eligible": false,
       "note": {
-        "vi": "Tài khoản Shares không nằm trong chương trình XM Auto Rebate.",
-        "en": "XM Shares accounts are excluded from automated IB cashback."
+        "vi": "Cổ phiếu thực",
+        "en": "Real stocks"
       }
     }
   ],
